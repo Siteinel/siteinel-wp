@@ -1,0 +1,15 @@
+{
+    "preset": "laravel",
+    "notPath": [
+        "siteinel.php",
+        "uninstall.php",
+        "index.php"
+    ],
+    "exclude": [
+        "admin",
+        "includes",
+        "public",
+        "languages",
+        "bin"
+    ]
+}

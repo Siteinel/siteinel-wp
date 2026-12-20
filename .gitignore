@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+.idea/
+.vscode/
+vendor/
+node_modules/
+.phpunit.result.cache
+
+# Personal and AI tool settings stay on your computer.
+/.claude/
+/.cursor/
+/.githooks/
+/.aiexclude
+/.aiignore
+/.cursorignore
+/.geminiignore

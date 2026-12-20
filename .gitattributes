@@ -1,0 +1,11 @@
+# Development files: not part of the released plugin (bin/build-zip.sh uses git archive).
+/.* export-ignore
+/bin export-ignore
+/tests export-ignore
+/README.md export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml export-ignore
+/pint.json export-ignore
+/includes/class-siteinel-demo-seed.php export-ignore

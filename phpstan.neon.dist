@@ -1,0 +1,14 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - siteinel.php
+        - uninstall.php
+        - includes
+        - admin
+        - public
+        - gate
+    bootstrapFiles:
+        - tests/phpstan-bootstrap.php

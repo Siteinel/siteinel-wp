@@ -1,0 +1,199 @@
+/**
+ * Siteinel settings screen. Everything is scoped to .siteinel-admin so no other admin screen
+ * is affected. Colors follow the Excellent InGenuity palette used by the Siteinel dashboard.
+ */
+.siteinel-admin {
+	--si-teal: #376a6f;
+	--si-teal-dark: #1c474a;
+	--si-orange: #f57923;
+	--si-orange-dark: #c96418;
+	--si-canvas: #f3f6f6;
+	color: var(--si-teal-dark);
+	max-width: 960px;
+}
+
+.siteinel-admin h1,
+.siteinel-admin h2 {
+	color: var(--si-teal-dark);
+}
+
+.siteinel-admin h2 {
+	margin-top: 2em;
+	padding-bottom: 0.35em;
+	border-bottom: 2px solid var(--si-canvas);
+}
+
+.siteinel-admin .button-primary {
+	background: var(--si-orange);
+	border-color: var(--si-orange-dark);
+}
+
+.siteinel-admin .button-primary:hover,
+.siteinel-admin .button-primary:focus {
+	background: var(--si-orange-dark);
+	border-color: var(--si-orange-dark);
+}
+
+.siteinel-admin .button-secondary,
+.siteinel-admin .button:not(.button-primary) {
+	color: var(--si-teal);
+	border-color: var(--si-teal);
+}
+
+/* WordPress gives a disabled box nearly the color of the page. */
+.siteinel-admin #siteinel_setup_code:disabled {
+	background: #dcdcde;
+	border-color: #c3c4c7;
+	cursor: not-allowed;
+}
+
+.siteinel-admin .siteinel-sync {
+	max-width: 640px;
+}
+
+.siteinel-admin .siteinel-sync th {
+	width: 40%;
+	font-weight: 600;
+}
+
+.siteinel-admin .siteinel-card {
+	background: var(--si-canvas);
+	border-left: 4px solid var(--si-orange);
+	border-radius: 6px;
+	padding: 0.5em 1.25em 1em;
+	margin: 1em 0;
+}
+
+.siteinel-admin .siteinel-inline {
+	display: inline-block;
+	margin-left: 0.75em;
+}
+
+.siteinel-admin .notice.inline {
+	max-width: 640px;
+}
+
+/* AI visits: totals and graph (settings screen and dashboard widget). */
+.siteinel-activity {
+	--si-suspected: #008b9c;
+	--si-challenged: #d9610f;
+	--si-blocked: #5b3fa8;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 1em 1.25em;
+	color: #1d2327;
+}
+
+#siteinel_activity .siteinel-activity {
+	border: 0;
+	padding: 0;
+}
+
+.siteinel-activity .siteinel-activity-summary {
+	margin: 0 0 0.75em;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.siteinel-activity-totals {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.siteinel-activity-totals th,
+.siteinel-activity-totals td {
+	padding: 0.4em 0.5em;
+	text-align: right;
+}
+
+.siteinel-activity-totals thead th {
+	color: #50575e;
+	font-weight: 400;
+}
+
+.siteinel-activity-totals tbody th {
+	text-align: left;
+	font-weight: 400;
+}
+
+.siteinel-activity-totals td {
+	font-size: 1.5em;
+	font-weight: 600;
+}
+
+.siteinel-activity-totals tbody tr {
+	border-top: 1px solid #f0f0f1;
+}
+
+.siteinel-key {
+	display: inline-block;
+	width: 16px;
+	height: 3px;
+	margin-right: 8px;
+	border-radius: 2px;
+	vertical-align: middle;
+}
+
+.siteinel-key-suspected { background: var(--si-suspected); }
+.siteinel-key-challenged { background: var(--si-challenged); }
+.siteinel-key-blocked { background: var(--si-blocked); }
+
+.siteinel-activity-periods {
+	margin: 1em 0 0.5em;
+}
+
+.siteinel-activity .siteinel-activity-periods .button[aria-pressed="true"] {
+	background: var(--si-teal);
+	color: #fff;
+}
+
+.siteinel-activity-chart {
+	position: relative;
+}
+
+.siteinel-activity-chart svg {
+	display: block;
+	max-width: 100%;
+}
+
+.siteinel-activity-chart text {
+	fill: #50575e;
+	font-size: 12px;
+}
+
+.siteinel-grid { stroke: #f0f0f1; }
+.siteinel-axis { stroke: #c3c4c7; }
+.siteinel-hair { stroke: #8c8f94; }
+.siteinel-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.siteinel-line-suspected { stroke: var(--si-suspected); }
+.siteinel-line-challenged { stroke: var(--si-challenged); }
+.siteinel-line-blocked { stroke: var(--si-blocked); }
+.siteinel-dot { stroke: #fff; stroke-width: 2; }
+.siteinel-dot-suspected { fill: var(--si-suspected); }
+.siteinel-dot-challenged { fill: var(--si-challenged); }
+.siteinel-dot-blocked { fill: var(--si-blocked); }
+
+.siteinel-tip {
+	position: absolute;
+	top: 8px;
+	padding: 8px 10px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.siteinel-tip-title {
+	color: #50575e;
+}
+
+.siteinel-activity-table {
+	margin: 0.5em 0;
+}
+
+.siteinel-activity-table summary {
+	cursor: pointer;
+}

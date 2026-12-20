@@ -1,0 +1,42 @@
+{
+    "name": "siteinel/wp-plugin",
+    "description": "Siteinel for WordPress: block and challenge AI bots by IP.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "James Johnson",
+            "homepage": "https://siteinel.app"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "laravel/pint": "^1.18",
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Siteinel\\WP\\Core\\": "lib/siteinel-core/",
+            "Siteinel\\WP\\Gate\\": "gate/",
+            "Siteinel\\WP\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
