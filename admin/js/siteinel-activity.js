@@ -160,13 +160,19 @@
 			buttons.forEach( function ( button ) {
 				button.setAttribute( 'aria-pressed', String( button.getAttribute( 'data-period' ) === chosen ) );
 			} );
-			draw( box, names, data[ chosen ] );
-			table( box, names, data[ chosen ] );
+			box.querySelectorAll( '[data-numbers]' ).forEach( function ( numbers ) {
+				numbers.hidden = numbers.getAttribute( 'data-numbers' ) !== chosen;
+			} );
+			if ( box.querySelector( '.siteinel-activity-chart' ) ) {
+				draw( box, names, data[ chosen ] );
+				table( box, names, data[ chosen ] );
+			}
 		}
 
 		box.querySelectorAll( '[hidden]' ).forEach( function ( part ) {
 			part.hidden = false;
 		} );
+		box.classList.add( 'siteinel-activity-live' );
 		buttons.forEach( function ( button ) {
 			button.addEventListener( 'click', function () {
 				chosen = button.getAttribute( 'data-period' );

@@ -209,7 +209,7 @@ class Siteinel_Challenge_Preview {
 		return self::with_banner(
 			'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $title ) . '</title>'
 			. '<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f6f8;color:#1d2330;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}main{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:2rem;max-width:28rem;width:90%}h1{font-size:1.25rem;margin:0 0 .5rem}a{color:#1d4ed8}</style></head><body><main><h1>'
-			. esc_html( $title ) . '</h1><p>' . esc_html( $text ) . '</p><p><a href="' . esc_url( admin_url( 'options-general.php?page=siteinel#siteinel-try' ) ) . '">' . esc_html__( 'Back to Siteinel settings', 'siteinel' ) . '</a></p></main></body></html>'
+			. esc_html( $title ) . '</h1><p>' . esc_html( $text ) . '</p><p><a href="' . esc_url( admin_url( 'options-general.php?page=siteinel&tab=protection#siteinel-try' ) ) . '">' . esc_html__( 'Back to Siteinel settings', 'siteinel' ) . '</a></p></main></body></html>'
 		);
 	}
 }

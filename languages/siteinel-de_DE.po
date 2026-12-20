@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Siteinel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:19-0700\n"
+"POT-Creation-Date: 2026-12-20 06:31-0700\n"
 "PO-Revision-Date: 2026-12-17 16:30-0700\n"
 "Last-Translator: Siteinel\n"
 "Language-Team: German\n"
@@ -14,418 +14,790 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin/class-siteinel-admin.php:105 admin/class-siteinel-admin.php:106
+#: admin/class-siteinel-admin.php:112 admin/class-siteinel-admin.php:113
 msgid "Siteinel"
 msgstr "Siteinel"
 
-#: admin/class-siteinel-admin.php:152
-msgid "Enter a setup code to connect."
-msgstr "Geben Sie zum Verbinden einen Einrichtungscode ein."
+#: admin/class-siteinel-admin.php:127
+msgid "Overview"
+msgstr "Übersicht"
 
-#: admin/class-siteinel-admin.php:157
-msgid "That is not a setup code. It looks like BCDF-2345."
-msgstr "Das ist kein Einrichtungscode. Er sieht so aus: BCDF-2345."
+#: admin/class-siteinel-admin.php:128
+msgid "Protection"
+msgstr "Schutz"
+
+#: admin/class-siteinel-admin.php:129
+msgid "Connection"
+msgstr "Verbindung"
 
 #: admin/class-siteinel-admin.php:163
-msgid "Could not determine this site hostname."
-msgstr "Der Hostname dieser Website konnte nicht ermittelt werden."
+msgid "Free plan"
+msgstr "Kostenloser Tarif"
 
-#: admin/class-siteinel-admin.php:197
-msgid "Connected to Siteinel."
-msgstr "Mit Siteinel verbunden."
-
-#: admin/partials/siteinel-activity.php:20
-msgid "Visits"
-msgstr "Besuche"
-
-#: admin/partials/siteinel-activity.php:38
-msgid "No suspected AI visits in the last 30 days."
-msgstr "Keine verdächtigen KI-Besuche in den letzten 30 Tagen."
-
-#: admin/partials/siteinel-activity.php:40
-msgid "Period shown in the graph"
-msgstr "Im Diagramm gezeigter Zeitraum"
-
-#: admin/partials/siteinel-activity.php:46
-msgid "Show the graph as a table"
-msgstr "Diagramm als Tabelle anzeigen"
-
-#: admin/partials/siteinel-activity.php:48
-msgid "Suspected: every request that looked like AI or a bot. Challenged and blocked are part of it: the ones that got a captcha, or 403 Forbidden."
-msgstr "Verdächtig: jede Anfrage, die nach KI oder einem Bot aussah. „Challenge gestellt“ und „Blockiert“ sind darin enthalten: die Anfragen, die ein Captcha oder 403 Forbidden erhielten."
-
-#: admin/partials/siteinel-admin-display.php:42
-msgid "AI visits"
-msgstr "KI-Besuche"
-
-#: admin/partials/siteinel-admin-display.php:47
-msgid "Get updates with a free Siteinel account"
-msgstr "Updates mit einem kostenlosen Siteinel-Konto erhalten"
-
-#: admin/partials/siteinel-admin-display.php:48
-msgid "Without an account, Siteinel protects you with the list of AI companies bundled in this release only. A free account updates that list once a year and lets your site help flag new crawlers. Paid plans add the AI crawlers of big platforms such as Meta and Google, frequent updates, push delivery and stronger challenges."
-msgstr "Ohne Konto schützt Siteinel Sie nur mit der Liste von KI-Unternehmen, die in dieser Version enthalten ist. Ein kostenloses Konto aktualisiert diese Liste einmal im Jahr und lässt Ihre Website helfen, neue Crawler zu melden. Bezahltarife ergänzen die KI-Crawler großer Plattformen wie Meta und Google, häufige Updates, Push-Zustellung und stärkere Challenges."
-
-#: admin/partials/siteinel-admin-display.php:50
-msgid "Create a free account"
-msgstr "Kostenloses Konto erstellen"
-
-#: admin/partials/siteinel-admin-display.php:54
-msgid "Not now"
-msgstr "Nicht jetzt"
-
-#. translators: 1: hostname, 2: plan slug
-#: admin/partials/siteinel-admin-display.php:66
-#, php-format
-msgid "Connected as %1$s (%2$s)."
-msgstr "Verbunden als %1$s (%2$s)."
-
-#: admin/partials/siteinel-admin-display.php:68
+#: admin/class-siteinel-admin.php:169
 msgid "unknown plan"
 msgstr "unbekannter Tarif"
 
-#: admin/partials/siteinel-admin-display.php:72
-msgid "Open your Siteinel account"
-msgstr "Ihr Siteinel-Konto öffnen"
-
-#: admin/partials/siteinel-admin-display.php:72
-#: admin/partials/siteinel-admin-display.php:154
-msgid "(opens in a new tab)"
-msgstr "(öffnet in einem neuen Tab)"
-
 #. translators: %s: human time diff
-#: admin/partials/siteinel-admin-display.php:81
+#: admin/class-siteinel-admin.php:180
 #, php-format
 msgid "%s ago"
 msgstr "vor %s"
 
-#: admin/partials/siteinel-admin-display.php:81
+#: admin/class-siteinel-admin.php:180
 msgid "never"
 msgstr "nie"
 
-#: admin/partials/siteinel-admin-display.php:86
-msgid "Account refreshed."
-msgstr "Konto aktualisiert."
+#: admin/class-siteinel-admin.php:192
+#: admin/partials/siteinel-tab-overview.php:111
+msgid "Details"
+msgstr "Details"
 
-#: admin/partials/siteinel-admin-display.php:88
-msgid "Could not reach Siteinel. Protection keeps running on the local list."
-msgstr "Siteinel war nicht erreichbar. Der Schutz läuft mit der lokalen Liste weiter."
+#: admin/class-siteinel-admin.php:195
+msgid ""
+"The last connection to Siteinel failed. Protection keeps running on the "
+"local list."
+msgstr ""
+"Die letzte Verbindung zu Siteinel ist fehlgeschlagen. Der Schutz läuft mit "
+"der lokalen Liste weiter."
 
-#: admin/partials/siteinel-admin-display.php:91
-msgid "Sync"
-msgstr "Synchronisierung"
+#: admin/class-siteinel-admin.php:198
+msgid "Your Siteinel plan is not active."
+msgstr "Ihr Siteinel-Tarif ist nicht aktiv."
 
-#: admin/partials/siteinel-admin-display.php:94
-msgid "Plan"
-msgstr "Tarif"
+#: admin/class-siteinel-admin.php:202
+msgid ""
+"Your site has its own robots.txt file, so Siteinel cannot add the decoys to "
+"it. Add a few lines yourself."
+msgstr ""
+"Ihre Website hat eine eigene robots.txt-Datei, daher kann Siteinel die Köder "
+"dort nicht eintragen. Fügen Sie einige Zeilen selbst hinzu."
 
-#: admin/partials/siteinel-admin-display.php:95
-msgid "IP and user agent list version"
-msgstr "Version der IP- und User-Agent-Liste"
+#: admin/class-siteinel-admin.php:202
+msgid "Show the lines"
+msgstr "Zeilen anzeigen"
 
-#: admin/partials/siteinel-admin-display.php:95
-msgid "bundled baseline"
-msgstr "mitgelieferte Basisliste"
+#: admin/class-siteinel-admin.php:248
+msgid "Enter a setup code to connect."
+msgstr "Geben Sie zum Verbinden einen Einrichtungscode ein."
 
-#: admin/partials/siteinel-admin-display.php:96
-msgid "Last list pull"
-msgstr "Letzter Listenabruf"
+#: admin/class-siteinel-admin.php:253
+msgid "That is not a setup code. It looks like BCDF-2345."
+msgstr "Das ist kein Einrichtungscode. Er sieht so aus: BCDF-2345."
 
-#: admin/partials/siteinel-admin-display.php:97
-msgid "Last push received"
-msgstr "Letzter empfangener Push"
+#: admin/class-siteinel-admin.php:259
+msgid "Could not determine this site hostname."
+msgstr "Der Hostname dieser Website konnte nicht ermittelt werden."
 
-#: admin/partials/siteinel-admin-display.php:98
-msgid "Last behavior report"
-msgstr "Letzter Verhaltensbericht"
+#: admin/class-siteinel-admin.php:293
+msgid "Connected to Siteinel."
+msgstr "Mit Siteinel verbunden."
 
-#: admin/partials/siteinel-admin-display.php:99
-msgid "Account checked"
-msgstr "Konto geprüft"
+#: admin/partials/siteinel-activity.php:20
+msgid "AI visits"
+msgstr "KI-Besuche"
 
-#: admin/partials/siteinel-admin-display.php:101
-msgid "Last behavior report error"
-msgstr "Letzter Fehler beim Verhaltensbericht"
+#: admin/partials/siteinel-activity.php:21
+msgid "Period"
+msgstr "Zeitraum"
 
-#: admin/partials/siteinel-admin-display.php:104
-msgid "Last connection error"
-msgstr "Letzter Verbindungsfehler"
+#: admin/partials/siteinel-activity.php:42
+msgid "No suspected AI visits in the last 30 days."
+msgstr "Keine verdächtigen KI-Besuche in den letzten 30 Tagen."
 
-#: admin/partials/siteinel-admin-display.php:111
-msgid "Refresh account"
-msgstr "Konto aktualisieren"
+#: admin/partials/siteinel-activity.php:47
+msgid "What the numbers mean"
+msgstr "Was die Zahlen bedeuten"
 
-#: admin/partials/siteinel-admin-display.php:118
-msgid "Push delivery"
-msgstr "Push-Zustellung"
+#: admin/partials/siteinel-activity.php:49
+msgid ""
+"Checked: every request Siteinel looked at. Passed: the ones it let through, "
+"also when they were suspected. Pages that a CDN answers itself are not "
+"counted."
+msgstr ""
+"Geprüft: jede Anfrage, die Siteinel angesehen hat. Durchgelassen: die "
+"Anfragen, die weiter durften, auch wenn sie verdächtig waren. Seiten, die "
+"ein CDN selbst ausliefert, werden nicht gezählt."
 
-#: admin/partials/siteinel-admin-display.php:120
-msgid "Paid plans receive list updates by signed push to this site. The test asks Siteinel to send one now and reports what happened. It never changes your other plugins or firewall settings."
-msgstr "Bezahltarife erhalten Listen-Updates per signiertem Push an diese Website. Der Test bittet Siteinel, jetzt einen zu senden, und meldet, was passiert ist. Er ändert nie Ihre anderen Plugins oder Firewall-Einstellungen."
+#. translators: %s: date
+#: admin/partials/siteinel-activity.php:54
+#, php-format
+msgid "Checked and passed visits are counted since %s."
+msgstr "Geprüfte und durchgelassene Besuche werden seit dem %s gezählt."
 
-#: admin/partials/siteinel-admin-display.php:125
-msgid "Push received. Updates will reach this site as soon as they are published."
-msgstr "Push empfangen. Updates erreichen diese Website, sobald sie veröffentlicht werden."
+#: admin/partials/siteinel-activity.php:59
+msgid ""
+"Suspected: every request that looked like AI or a bot. Challenged and "
+"blocked are part of it: the ones that got a captcha, or 403 Forbidden."
+msgstr ""
+"Verdächtig: jede Anfrage, die nach KI oder einem Bot aussah. „Challenge "
+"gestellt“ und „Blockiert“ sind darin enthalten: die Anfragen, die ein "
+"Captcha oder 403 Forbidden erhielten."
 
-#: admin/partials/siteinel-admin-display.php:127
-msgid "The test push did not get through."
-msgstr "Der Test-Push ist nicht durchgekommen."
+#: admin/partials/siteinel-activity.php:62
+msgid "Show the graph as a table"
+msgstr "Diagramm als Tabelle anzeigen"
 
-#: admin/partials/siteinel-admin-display.php:130
-msgid "How to allow Siteinel pushes"
-msgstr "So erlauben Sie Pushes von Siteinel"
+#: admin/partials/siteinel-admin-display.php:33
+#: admin/partials/siteinel-tab-overview.php:137
+msgid "No account"
+msgstr "Kein Konto"
 
-#: admin/partials/siteinel-admin-display.php:135
-msgid "Allow requests from these Siteinel addresses to the push route:"
-msgstr "Erlauben Sie Anfragen von diesen Siteinel-Adressen an die Push-Route:"
+#: admin/partials/siteinel-admin-display.php:34
+msgid "Open your Siteinel account"
+msgstr "Ihr Siteinel-Konto öffnen"
 
-#: admin/partials/siteinel-admin-display.php:138
-msgid "Need a hand? Priority setup help is included with Guardian and Sentinel."
-msgstr "Brauchen Sie Hilfe? Bevorzugte Einrichtungshilfe ist in Guardian und Sentinel enthalten."
+#: admin/partials/siteinel-admin-display.php:34
+msgid "Sign in"
+msgstr "Anmelden"
 
-#: admin/partials/siteinel-admin-display.php:145
-msgid "Send a test push"
-msgstr "Test-Push senden"
+#: admin/partials/siteinel-admin-display.php:34
+#: admin/partials/siteinel-tab-connection.php:78
+#: admin/partials/siteinel-tab-overview.php:71
+msgid "(opens in a new tab)"
+msgstr "(öffnet in einem neuen Tab)"
 
-#: admin/partials/siteinel-admin-display.php:148
-msgid "Your plan pulls updates on its schedule. Push delivery comes with the paid plans."
-msgstr "Ihr Tarif ruft Updates nach seinem Zeitplan ab. Push-Zustellung ist in den Bezahltarifen enthalten."
+#: admin/partials/siteinel-admin-display.php:51
+msgid ""
+"Siteinel does not track your visitors and sets no tracking cookies, also not "
+"for the behavior check."
+msgstr ""
+"Siteinel verfolgt Ihre Besucher nicht und setzt keine Tracking-Cookies, auch "
+"nicht für die Verhaltensprüfung."
 
-#: admin/partials/siteinel-admin-display.php:151
-msgid "Enter the one-time setup code from your Siteinel account (Domains → Setup code). Codes expire in 24 hours."
-msgstr "Geben Sie den einmaligen Einrichtungscode aus Ihrem Siteinel-Konto ein (Domains → Einrichtungscode). Codes laufen nach 24 Stunden ab."
+#: admin/partials/siteinel-admin-display.php:52
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
 
-#: admin/partials/siteinel-admin-display.php:153
-msgid "No account yet? Siteinel works without one."
-msgstr "Noch kein Konto? Siteinel funktioniert auch ohne."
+#: admin/partials/siteinel-admin-display.php:54
+msgid "Suggested text for your own policy"
+msgstr "Textvorschlag für Ihre eigene Datenschutzerklärung"
 
-#: admin/partials/siteinel-admin-display.php:154
-msgid "Get an account"
-msgstr "Konto erstellen"
+#. translators: %s: hostname
+#: admin/partials/siteinel-setup-code.php:20
+#, php-format
+msgid "Setup code for %s"
+msgstr "Einrichtungscode für %s"
 
-#: admin/partials/siteinel-admin-display.php:163
-msgid "Setup code"
-msgstr "Einrichtungscode"
-
-#: admin/partials/siteinel-admin-display.php:166
-msgid "This site is connected. Press Reconnect to enter a new code."
-msgstr "Diese Website ist verbunden. Klicken Sie auf „Neu verbinden“, um einen neuen Code einzugeben."
-
-#: admin/partials/siteinel-admin-display.php:166
-msgid "Code from your Siteinel account, such as BCDF-2345."
-msgstr "Code aus Ihrem Siteinel-Konto, z. B. BCDF-2345."
-
-#: admin/partials/siteinel-admin-display.php:170
-msgid "This site"
-msgstr "Diese Website"
-
-#: admin/partials/siteinel-admin-display.php:177
-msgid "Reconnect"
-msgstr "Neu verbinden"
-
-#: admin/partials/siteinel-admin-display.php:179
+#: admin/partials/siteinel-setup-code.php:25
 msgid "Connect"
 msgstr "Verbinden"
 
-#: admin/partials/siteinel-admin-display.php:181
+#: admin/partials/siteinel-setup-code.php:27
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: admin/partials/siteinel-admin-display.php:188
-msgid "Protection"
-msgstr "Schutz"
+#: admin/partials/siteinel-setup-code.php:30
+msgid "Code from your Siteinel account, such as BCDF-2345."
+msgstr "Code aus Ihrem Siteinel-Konto, z. B. BCDF-2345."
 
-#: admin/partials/siteinel-admin-display.php:193
-msgid "URLs closed to AI bots"
-msgstr "Für KI-Bots gesperrte URLs"
+#: admin/partials/siteinel-tab-connection.php:25
+msgid "Siteinel drop-in installed"
+msgstr "Siteinel-Drop-in installiert"
 
-#: admin/partials/siteinel-admin-display.php:196
-msgid "Bots that identify themselves as AI (GPTBot, ClaudeBot, PerplexityBot and others) always get 403 Forbidden on these URLs. One rule per line, written as in robots.txt: \"/\" is the whole site, \"/members/\" is that section, \"/*.pdf$\" is every PDF. Leave empty to turn this check off. Posts on these URLs are also kept out of feeds, search, archives and the REST API for these bots."
-msgstr "Bots, die sich als KI zu erkennen geben (GPTBot, ClaudeBot, PerplexityBot und andere), erhalten auf diesen URLs immer 403 Forbidden. Eine Regel pro Zeile, geschrieben wie in robots.txt: \"/\" ist die ganze Website, \"/members/\" ist dieser Bereich, \"/*.pdf$\" ist jede PDF-Datei. Leer lassen, um diese Prüfung auszuschalten. Beiträge unter diesen URLs werden für diese Bots auch aus Feeds, Suche, Archiven und der REST API herausgehalten."
+#: admin/partials/siteinel-tab-connection.php:26
+msgid "Siteinel runs before your cache plugin"
+msgstr "Siteinel läuft vor Ihrem Cache-Plugin"
 
-#: admin/partials/siteinel-admin-display.php:200
-msgid "URLs open to AI bots"
-msgstr "Für KI-Bots offene URLs"
+#: admin/partials/siteinel-tab-connection.php:27
+msgid "Owned by another plugin; Siteinel could not add its check"
+msgstr ""
+"Gehört zu einem anderen Plugin; Siteinel konnte seine Prüfung nicht "
+"hinzufügen"
 
-#: admin/partials/siteinel-admin-display.php:203
-msgid "Exceptions: pages, routes or API endpoints AI bots may use, for example \"/blog/\" or \"/wp-json/wp/v2/posts\". When a URL matches both lists, the longer rule wins. Addresses listed for bad behavior are still challenged here."
-msgstr "Ausnahmen: Seiten, Routen oder API-Endpunkte, die KI-Bots nutzen dürfen, zum Beispiel \"/blog/\" oder \"/wp-json/wp/v2/posts\". Passt eine URL zu beiden Listen, gilt die längere Regel. Adressen, die wegen schlechten Verhaltens gelistet sind, erhalten hier trotzdem eine Challenge."
+#: admin/partials/siteinel-tab-connection.php:28
+msgid "Not needed: no page cache found"
+msgstr "Nicht nötig: kein Seitencache gefunden"
 
-#: admin/partials/siteinel-admin-display.php:207
+#: admin/partials/siteinel-tab-connection.php:32
+msgid "Account refreshed."
+msgstr "Konto aktualisiert."
+
+#: admin/partials/siteinel-tab-connection.php:34
+msgid "Could not reach Siteinel. Protection keeps running on the local list."
+msgstr ""
+"Siteinel war nicht erreichbar. Der Schutz läuft mit der lokalen Liste weiter."
+
+#. translators: %s: hostname
+#: admin/partials/siteinel-tab-connection.php:45
+#, php-format
+msgid "Connected as %s"
+msgstr "Verbunden als %s"
+
+#: admin/partials/siteinel-tab-connection.php:51
+msgid "Account checked"
+msgstr "Konto geprüft"
+
+#: admin/partials/siteinel-tab-connection.php:58
+msgid "Refresh account"
+msgstr "Konto aktualisieren"
+
+#: admin/partials/siteinel-tab-connection.php:61
+msgid "Reconnect"
+msgstr "Neu verbinden"
+
+#: admin/partials/siteinel-tab-connection.php:74
+msgid "Connect your account"
+msgstr "Konto verbinden"
+
+#: admin/partials/siteinel-tab-connection.php:75
+#: admin/partials/siteinel-tab-overview.php:96
+msgid ""
+"Enter the one-time setup code from your Siteinel account (Domains → Setup "
+"code). Codes expire in 24 hours."
+msgstr ""
+"Geben Sie den einmaligen Einrichtungscode aus Ihrem Siteinel-Konto ein "
+"(Domains → Einrichtungscode). Codes laufen nach 24 Stunden ab."
+
+#: admin/partials/siteinel-tab-connection.php:77
+msgid "No account yet? Siteinel works without one."
+msgstr "Noch kein Konto? Siteinel funktioniert auch ohne."
+
+#: admin/partials/siteinel-tab-connection.php:78
+msgid "Get an account"
+msgstr "Konto erstellen"
+
+#: admin/partials/siteinel-tab-connection.php:88
+msgid "Sync"
+msgstr "Synchronisierung"
+
+#: admin/partials/siteinel-tab-connection.php:91
+msgid "IP and user agent list version"
+msgstr "Version der IP- und User-Agent-Liste"
+
+#: admin/partials/siteinel-tab-connection.php:91
+msgid "bundled baseline"
+msgstr "mitgelieferte Basisliste"
+
+#: admin/partials/siteinel-tab-connection.php:92
+#: admin/partials/siteinel-tab-overview.php:58
+msgid "Last list pull"
+msgstr "Letzter Listenabruf"
+
+#: admin/partials/siteinel-tab-connection.php:93
+#: admin/partials/siteinel-tab-overview.php:59
+msgid "Last push received"
+msgstr "Letzter empfangener Push"
+
+#: admin/partials/siteinel-tab-connection.php:94
+#: admin/partials/siteinel-tab-overview.php:60
+msgid "Last behavior report"
+msgstr "Letzter Verhaltensbericht"
+
+#: admin/partials/siteinel-tab-connection.php:96
+msgid "Last behavior report error"
+msgstr "Letzter Fehler beim Verhaltensbericht"
+
+#: admin/partials/siteinel-tab-connection.php:99
+msgid "Last connection error"
+msgstr "Letzter Verbindungsfehler"
+
+#: admin/partials/siteinel-tab-connection.php:102
+msgid "Key id"
+msgstr "Schlüssel-ID"
+
+#: admin/partials/siteinel-tab-connection.php:110
+msgid "Page cache"
+msgstr "Seitencache"
+
+#: admin/partials/siteinel-tab-connection.php:113
+msgid "Early check (must-use loader)"
+msgstr "Frühe Prüfung (Must-Use-Loader)"
+
+#: admin/partials/siteinel-tab-connection.php:113
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Installed"
+msgstr "Installiert"
+
+#: admin/partials/siteinel-tab-connection.php:113
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+#: admin/partials/siteinel-tab-connection.php:114
+msgid "advanced-cache.php"
+msgstr "advanced-cache.php"
+
+#: admin/partials/siteinel-tab-connection.php:115
+msgid "Cache plugin detected"
+msgstr "Erkanntes Cache-Plugin"
+
+#: admin/partials/siteinel-tab-connection.php:115
+msgid "None"
+msgstr "Keines"
+
+#: admin/partials/siteinel-tab-connection.php:121
+msgid ""
+"Using Cloudflare or another CDN? See the Siteinel FAQ for the cache bypass "
+"rules."
+msgstr ""
+"Nutzen Sie Cloudflare oder ein anderes CDN? Die Regeln zum Umgehen des "
+"Caches finden Sie in den Siteinel-FAQ."
+
+#: admin/partials/siteinel-tab-connection.php:130
+msgid "Push delivery"
+msgstr "Push-Zustellung"
+
+#: admin/partials/siteinel-tab-connection.php:131
+msgid ""
+"Paid plans receive list updates by signed push to this site. The test asks "
+"Siteinel to send one now and reports what happened. It never changes your "
+"other plugins or firewall settings."
+msgstr ""
+"Bezahltarife erhalten Listen-Updates per signiertem Push an diese Website. "
+"Der Test bittet Siteinel, jetzt einen zu senden, und meldet, was passiert "
+"ist. Er ändert nie Ihre anderen Plugins oder Firewall-Einstellungen."
+
+#: admin/partials/siteinel-tab-connection.php:131
+msgid ""
+"Your plan pulls updates on its schedule. Push delivery comes with the paid "
+"plans."
+msgstr ""
+"Ihr Tarif ruft Updates nach seinem Zeitplan ab. Push-Zustellung ist in den "
+"Bezahltarifen enthalten."
+
+#: admin/partials/siteinel-tab-connection.php:137
+msgid "Send a test push"
+msgstr "Test-Push senden"
+
+#: admin/partials/siteinel-tab-connection.php:142
+msgid ""
+"Push received. Updates will reach this site as soon as they are published."
+msgstr ""
+"Push empfangen. Updates erreichen diese Website, sobald sie veröffentlicht "
+"werden."
+
+#: admin/partials/siteinel-tab-connection.php:146
+msgid "The test push did not get through."
+msgstr "Der Test-Push ist nicht durchgekommen."
+
+#: admin/partials/siteinel-tab-connection.php:149
+msgid "How to allow Siteinel pushes"
+msgstr "So erlauben Sie Pushes von Siteinel"
+
+#: admin/partials/siteinel-tab-connection.php:153
+msgid "Allow requests from these Siteinel addresses to the push route:"
+msgstr "Erlauben Sie Anfragen von diesen Siteinel-Adressen an die Push-Route:"
+
+#: admin/partials/siteinel-tab-connection.php:155
+msgid ""
+"Need a hand? Priority setup help is included with Guardian and Sentinel."
+msgstr ""
+"Brauchen Sie Hilfe? Bevorzugte Einrichtungshilfe ist in Guardian und "
+"Sentinel enthalten."
+
+#. translators: %s: directory path
+#: admin/partials/siteinel-tab-overview.php:26
+#: includes/class-siteinel-gate-sync.php:101
+#, php-format
+msgid ""
+"Siteinel is not protecting this site: it cannot write to %s. Make that "
+"folder writable."
+msgstr ""
+"Siteinel schützt diese Website nicht: Es kann nicht in %s schreiben. Machen "
+"Sie diesen Ordner beschreibbar."
+
+#: admin/partials/siteinel-tab-overview.php:28
+msgid ""
+"Siteinel works without an account, with the list of AI companies that came "
+"with this release. Connect an account to keep that list up to date."
+msgstr ""
+"Siteinel funktioniert ohne Konto, mit der Liste der KI-Unternehmen aus "
+"dieser Version. Verbinden Sie ein Konto, um die Liste aktuell zu halten."
+
+#: admin/partials/siteinel-tab-overview.php:30
+msgid ""
+"The list that came with this release is in use until the first update "
+"arrives."
+msgstr ""
+"Bis zur ersten Aktualisierung wird die Liste aus dieser Version verwendet."
+
+#. translators: %s: time, such as "5 minutes ago"
+#: admin/partials/siteinel-tab-overview.php:33
+#, php-format
+msgid "The bot list was updated %s."
+msgstr "Letzte Aktualisierung der Bot-Liste: %s."
+
+#: admin/partials/siteinel-tab-overview.php:34
+msgid "New versions arrive as soon as they are published."
+msgstr "Neue Versionen kommen an, sobald sie veröffentlicht werden."
+
+#: admin/partials/siteinel-tab-overview.php:34
+msgid "Your plan pulls updates on its schedule."
+msgstr "Ihr Tarif ruft Aktualisierungen nach seinem Zeitplan ab."
+
+#: admin/partials/siteinel-tab-overview.php:39
+#: admin/partials/siteinel-tab-overview.php:46
+msgid "Off"
+msgstr "Aus"
+
+#: admin/partials/siteinel-tab-overview.php:41
+msgid "Closed on some URLs"
+msgstr "Auf einigen URLs gesperrt"
+
+#: admin/partials/siteinel-tab-overview.php:43
+msgid "Closed on the whole site"
+msgstr "Auf der ganzen Website gesperrt"
+
+#: admin/partials/siteinel-tab-overview.php:43
+msgid "Closed, with exceptions"
+msgstr "Gesperrt, mit Ausnahmen"
+
+#: admin/partials/siteinel-tab-overview.php:46
+msgid "On"
+msgstr "An"
+
+#: admin/partials/siteinel-tab-overview.php:50
+msgid "AI bots"
+msgstr "KI-Bots"
+
+#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-protection.php:53
 msgid "Confirmed bots"
 msgstr "Bestätigte Bots"
 
-#: admin/partials/siteinel-admin-display.php:210
-msgid "Show a hard challenge (recommended)"
-msgstr "Schwere Challenge anzeigen (empfohlen)"
+#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-overview.php:54
+#: includes/class-siteinel-challenge-preview.php:71
+msgid "Blocked: 403 Forbidden"
+msgstr "Blockiert: 403 Forbidden"
 
-#: admin/partials/siteinel-admin-display.php:211
-msgid "Block with 403 Forbidden"
-msgstr "Mit 403 Forbidden blockieren"
+#: admin/partials/siteinel-tab-overview.php:51
+msgid "Hard challenge"
+msgstr "Schwere Challenge"
 
-#: admin/partials/siteinel-admin-display.php:213
-msgid "Applies only to addresses Siteinel has confirmed as bots (confidence 95% or more). Other addresses are allowed or challenged, not blocked."
-msgstr "Gilt nur für Adressen, die Siteinel als Bots bestätigt hat (Konfidenz 95 % oder mehr). Andere Adressen werden zugelassen oder erhalten eine Challenge, werden aber nicht blockiert."
-
-#: admin/partials/siteinel-admin-display.php:217
-msgid "Web search engines"
-msgstr "Websuchmaschinen"
-
-#: admin/partials/siteinel-admin-display.php:221
-msgid "Block web search engines"
-msgstr "Websuchmaschinen blockieren"
-
-#: admin/partials/siteinel-admin-display.php:222
-msgid "Off by default: Google, Bing, Amazon search (Amzn-SearchBot, Amzn-User) and other search engines are let through. When on, they get 403 Forbidden on every URL except robots.txt, and your pages will drop out of search results."
-msgstr "Standardmäßig aus: Google, Bing, die Amazon-Suche (Amzn-SearchBot, Amzn-User) und andere Suchmaschinen werden durchgelassen. Wenn aktiviert, erhalten sie auf jeder URL außer robots.txt 403 Forbidden, und Ihre Seiten verschwinden aus den Suchergebnissen."
-
-#: admin/partials/siteinel-admin-display.php:226
+#: admin/partials/siteinel-tab-overview.php:52
+#: admin/partials/siteinel-tab-protection.php:61
 msgid "Behavior check"
 msgstr "Verhaltensprüfung"
 
-#: admin/partials/siteinel-admin-display.php:229
-msgid "Show a captcha to visitors that behave like a bot"
-msgstr "Besuchern, die sich wie ein Bot verhalten, ein Captcha zeigen"
-
-#: admin/partials/siteinel-admin-display.php:230
-msgid "Catches agents that hide behind a normal browser name and an unlisted address: very fast reading, missing browser headers, opening decoys, or a browser driven by software. Adds a small script to your pages that sends four numbers and the page path to your own site. It never reads text, keystrokes or form data."
-msgstr "Erkennt Agents, die sich hinter einem normalen Browsernamen und einer nicht gelisteten Adresse verstecken: sehr schnelles Lesen, fehlende Browser-Header, das Öffnen von Ködern oder ein von Software gesteuerter Browser. Fügt Ihren Seiten ein kleines Skript hinzu, das vier Zahlen und den Seitenpfad an Ihre eigene Website sendet. Es liest nie Text, Tastatureingaben oder Formulardaten."
-
-#: admin/partials/siteinel-admin-display.php:234
+#: admin/partials/siteinel-tab-overview.php:53
+#: admin/partials/siteinel-tab-protection.php:68
 msgid "AI honeypot"
 msgstr "KI-Honeypot"
 
-#: admin/partials/siteinel-admin-display.php:237
-msgid "Serve decoy URLs that only AI agents look for"
-msgstr "Köder-URLs bereitstellen, nach denen nur KI-Agents suchen"
+#: admin/partials/siteinel-tab-overview.php:54
+msgid "Web search engines"
+msgstr "Websuchmaschinen"
+
+#: admin/partials/siteinel-tab-overview.php:54
+msgid "Let through"
+msgstr "Durchgelassen"
+
+#: admin/partials/siteinel-tab-overview.php:57
+msgid "Account"
+msgstr "Konto"
+
+#: admin/partials/siteinel-tab-overview.php:59
+#: admin/partials/siteinel-tab-overview.php:139
+msgid "Paid plans"
+msgstr "Bezahlte Tarife"
+
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Early check"
+msgstr "Frühe Prüfung"
+
+#: admin/partials/siteinel-tab-overview.php:67
+msgid "Your site is guarded"
+msgstr "Ihre Website ist geschützt"
+
+#: admin/partials/siteinel-tab-overview.php:67
+msgid "Your site is not guarded"
+msgstr "Ihre Website ist nicht geschützt"
+
+#: admin/partials/siteinel-tab-overview.php:71
+msgid "Create a free account"
+msgstr "Kostenloses Konto erstellen"
+
+#: admin/partials/siteinel-tab-overview.php:73
+#: admin/partials/siteinel-tab-protection.php:87
+msgid "See what a bot sees"
+msgstr "Sehen, was ein Bot sieht"
+
+#: admin/partials/siteinel-tab-overview.php:74
+msgid "Change protection"
+msgstr "Schutz ändern"
+
+#: admin/partials/siteinel-tab-overview.php:95
+msgid "Already have an account?"
+msgstr "Sie haben schon ein Konto?"
+
+#: admin/partials/siteinel-tab-overview.php:111
+msgid "Change"
+msgstr "Ändern"
+
+#: admin/partials/siteinel-tab-overview.php:125
+msgid "What an account adds"
+msgstr "Was ein Konto zusätzlich bietet"
+
+#: admin/partials/siteinel-tab-overview.php:129
+msgid "Not now"
+msgstr "Nicht jetzt"
+
+#: admin/partials/siteinel-tab-overview.php:138
+msgid "Free account"
+msgstr "Kostenloses Konto"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Bot list"
+msgstr "Bot-Liste"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Comes with each release"
+msgstr "In jeder Version enthalten"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Updated once a year"
+msgstr "Einmal im Jahr aktualisiert"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Updated often, sent by push"
+msgstr "Häufig aktualisiert, per Push gesendet"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "AI crawlers"
+msgstr "KI-Crawler"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "AI companies"
+msgstr "KI-Unternehmen"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "Also big platforms such as Meta and Google"
+msgstr "Auch große Plattformen wie Meta und Google"
+
+#: admin/partials/siteinel-tab-overview.php:145
+msgid "Challenge"
+msgstr "Challenge"
+
+#: admin/partials/siteinel-tab-overview.php:145
+#: includes/class-siteinel-challenge-preview.php:55
+msgid "Basic captcha"
+msgstr "Einfaches Captcha"
+
+#: admin/partials/siteinel-tab-overview.php:145
+msgid "Dynamic: light, medium and hard"
+msgstr "Dynamisch: leicht, mittel und schwer"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "Helps flag new crawlers"
+msgstr "Hilft, neue Crawler zu melden"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "No"
+msgstr "Nein"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "Yes"
+msgstr "Ja"
+
+#: admin/partials/siteinel-tab-protection.php:34
+msgid "AI bots that say who they are"
+msgstr "KI-Bots, die sich zu erkennen geben"
+
+#: admin/partials/siteinel-tab-protection.php:35
+msgid ""
+"GPTBot, ClaudeBot, PerplexityBot and others. Write one rule per line, as in "
+"robots.txt. When a URL matches both lists, the longer rule wins."
+msgstr ""
+"GPTBot, ClaudeBot, PerplexityBot und andere. Eine Regel pro Zeile, wie in "
+"robots.txt. Passt eine URL zu beiden Listen, gilt die längere Regel."
+
+#: admin/partials/siteinel-tab-protection.php:38
+msgid "URLs closed to AI bots"
+msgstr "Für KI-Bots gesperrte URLs"
+
+#: admin/partials/siteinel-tab-protection.php:40
+msgid ""
+"They always get 403 Forbidden here: \"/\" is the whole site, \"/members/\" "
+"is that section, \"/*.pdf$\" is every PDF. Posts on these URLs are also kept "
+"out of feeds, search, archives and the REST API for these bots. Leave empty "
+"to turn this check off."
+msgstr ""
+"Hier erhalten sie immer 403 Forbidden: \"/\" ist die ganze Website, \"/"
+"members/\" ist dieser Bereich, \"/*.pdf$\" ist jedes PDF. Beiträge auf "
+"diesen URLs erscheinen für diese Bots auch nicht in Feeds, Suche, Archiven "
+"und der REST-API. Leer lassen, um diese Prüfung auszuschalten."
+
+#: admin/partials/siteinel-tab-protection.php:43
+msgid "URLs open to AI bots"
+msgstr "Für KI-Bots offene URLs"
+
+#: admin/partials/siteinel-tab-protection.php:45
+msgid ""
+"Exceptions: pages, routes or API endpoints they may use, for example \"/blog/"
+"\" or \"/wp-json/wp/v2/posts\". Addresses listed for bad behavior are still "
+"challenged here."
+msgstr ""
+"Ausnahmen: Seiten, Routen oder API-Endpunkte, die sie nutzen dürfen, zum "
+"Beispiel \"/blog/\" oder \"/wp-json/wp/v2/posts\". Adressen, die wegen "
+"schlechten Verhaltens auf der Liste stehen, erhalten hier trotzdem eine "
+"Challenge."
+
+#: admin/partials/siteinel-tab-protection.php:51
+msgid "Bots that hide"
+msgstr "Bots, die sich verstecken"
+
+#: admin/partials/siteinel-tab-protection.php:54
+msgid ""
+"Applies only to addresses Siteinel has confirmed as bots (confidence 95% or "
+"more). Other addresses are allowed or challenged, not blocked."
+msgstr ""
+"Gilt nur für Adressen, die Siteinel als Bots bestätigt hat (Konfidenz 95 % "
+"oder mehr). Andere Adressen werden zugelassen oder erhalten eine Challenge, "
+"werden aber nicht blockiert."
+
+#: admin/partials/siteinel-tab-protection.php:56
+msgid "Show a hard challenge (recommended)"
+msgstr "Schwere Challenge anzeigen (empfohlen)"
+
+#: admin/partials/siteinel-tab-protection.php:56
+msgid "A person listed by mistake can still get in."
+msgstr "Wer irrtümlich auf der Liste steht, kommt trotzdem hinein."
+
+#: admin/partials/siteinel-tab-protection.php:57
+msgid "Block with 403 Forbidden"
+msgstr "Mit 403 Forbidden blockieren"
+
+#: admin/partials/siteinel-tab-protection.php:57
+msgid "Nobody at these addresses gets in."
+msgstr "Niemand mit diesen Adressen kommt hinein."
+
+#: admin/partials/siteinel-tab-protection.php:61
+msgid ""
+"Shows a captcha to visitors that behave like a bot: very fast reading, "
+"missing browser headers, opening decoys, or a browser driven by software. "
+"Adds a small script to your pages that sends four numbers and the page path "
+"to your own site. It never reads text, keystrokes or form data."
+msgstr ""
+"Zeigt Besuchern, die sich wie ein Bot verhalten, ein Captcha: sehr schnelles "
+"Lesen, fehlende Browser-Header, Öffnen von Ködern oder ein von Software "
+"gesteuerter Browser. Fügt Ihren Seiten ein kleines Skript hinzu, das vier "
+"Zahlen und den Seitenpfad an Ihre eigene Website sendet. Es liest nie Texte, "
+"Tastatureingaben oder Formulardaten."
 
 #. translators: %s: list of URLs
-#: admin/partials/siteinel-admin-display.php:242
+#: admin/partials/siteinel-tab-protection.php:71
 #, php-format
-msgid "Decoys: %s. They contain nothing real, are closed to crawlers in robots.txt, and never replace a page or file your site already has at that address. With a Siteinel account, agents that open them are reported. URLs you opened to AI above get no decoy."
-msgstr "Köder: %s. Sie enthalten nichts Echtes, sind in robots.txt für Crawler gesperrt und ersetzen nie eine Seite oder Datei, die Ihre Website unter dieser Adresse bereits hat. Mit einem Siteinel-Konto werden Agents gemeldet, die sie öffnen. URLs, die Sie oben für KI geöffnet haben, erhalten keinen Köder."
+msgid ""
+"Serves decoy URLs that only AI agents look for: %s. They contain nothing "
+"real, are closed to crawlers in robots.txt, and never replace a page or file "
+"of your site. With a Siteinel account, agents that open them are reported. "
+"URLs you opened to AI above get no decoy."
+msgstr ""
+"Stellt Köder-URLs bereit, nach denen nur KI-Agenten suchen: %s. Sie "
+"enthalten nichts Echtes, sind in robots.txt für Crawler gesperrt und "
+"ersetzen nie eine Seite oder Datei Ihrer Website. Mit einem Siteinel-Konto "
+"werden Agenten gemeldet, die sie öffnen. URLs, die Sie oben für KI geöffnet "
+"haben, erhalten keinen Köder."
 
-#: admin/partials/siteinel-admin-display.php:250
-msgid "Your site has its own robots.txt file, which Siteinel does not change. Add these lines to it, so that well-behaved crawlers stay away from the decoys:"
-msgstr "Ihre Website hat eine eigene robots.txt-Datei, die Siteinel nicht ändert. Fügen Sie ihr diese Zeilen hinzu, damit sich gut erzogene Crawler von den Ködern fernhalten:"
+#: admin/partials/siteinel-tab-protection.php:78
+msgid ""
+"Your site has its own robots.txt file, which Siteinel does not change. Add "
+"these lines to it, so that well-behaved crawlers stay away from the decoys:"
+msgstr ""
+"Ihre Website hat eine eigene robots.txt-Datei, die Siteinel nicht ändert. "
+"Fügen Sie ihr diese Zeilen hinzu, damit sich gut erzogene Crawler von den "
+"Ködern fernhalten:"
 
-#: admin/partials/siteinel-admin-display.php:257
-msgid "Dashboard"
-msgstr "Dashboard"
+#: admin/partials/siteinel-tab-protection.php:88
+msgid ""
+"Opens a simulated suspected visit in a new tab. You can solve the challenge "
+"yourself. Nothing is recorded and your own access does not change."
+msgstr ""
+"Öffnet einen simulierten verdächtigen Besuch in einem neuen Tab. Sie können "
+"die Challenge selbst lösen. Nichts wird erfasst, und Ihr eigener Zugang "
+"ändert sich nicht."
 
-#: admin/partials/siteinel-admin-display.php:260
-msgid "Show AI visits on the WordPress dashboard"
-msgstr "KI-Besuche im WordPress-Dashboard anzeigen"
-
-#: admin/partials/siteinel-admin-display.php:264
-msgid "Visitor IP source"
-msgstr "Quelle der Besucher-IP"
-
-#: admin/partials/siteinel-admin-display.php:269
-msgid "Direct connection (REMOTE_ADDR)"
-msgstr "Direkte Verbindung (REMOTE_ADDR)"
-
-#: admin/partials/siteinel-admin-display.php:270
-msgid "Cloudflare (CF-Connecting-IP)"
-msgstr "Cloudflare (CF-Connecting-IP)"
-
-#: admin/partials/siteinel-admin-display.php:271
-msgid "Reverse proxy / load balancer (X-Forwarded-For)"
-msgstr "Reverse Proxy / Load Balancer (X-Forwarded-For)"
-
-#: admin/partials/siteinel-admin-display.php:272
-msgid "Nginx proxy (X-Real-IP)"
-msgstr "Nginx-Proxy (X-Real-IP)"
-
-#: admin/partials/siteinel-admin-display.php:279
-msgid "Only change this if your site is behind that CDN or proxy. Otherwise visitors could fake their address with the header."
-msgstr "Ändern Sie dies nur, wenn Ihre Website hinter diesem CDN oder Proxy liegt. Andernfalls könnten Besucher ihre Adresse mit dem Header fälschen."
-
-#: admin/partials/siteinel-admin-display.php:283
-msgid "Save protection settings"
-msgstr "Schutzeinstellungen speichern"
-
-#: admin/partials/siteinel-admin-display.php:286
-msgid "See what a suspected AI visitor sees"
-msgstr "Sehen, was ein verdächtiger KI-Besucher sieht"
-
-#: admin/partials/siteinel-admin-display.php:287
-msgid "Opens a simulated suspected visit in a new tab. You can solve the challenge yourself. Nothing is recorded and your own access does not change."
-msgstr "Öffnet einen simulierten verdächtigen Besuch in einem neuen Tab. Sie können die Challenge selbst lösen. Nichts wird erfasst, und Ihr eigener Zugang ändert sich nicht."
-
-#: admin/partials/siteinel-admin-display.php:291
+#: admin/partials/siteinel-tab-protection.php:91
 msgid "Response"
 msgstr "Reaktion"
 
 #. translators: %s: challenge level
-#: admin/partials/siteinel-admin-display.php:294
+#: admin/partials/siteinel-tab-protection.php:96
 #, php-format
 msgid "%s (paid plans)"
 msgstr "%s (Bezahltarife)"
 
-#: admin/partials/siteinel-admin-display.php:297
+#: admin/partials/siteinel-tab-protection.php:99
 msgid "Try it in a new tab"
 msgstr "In einem neuen Tab ausprobieren"
 
-#: admin/partials/siteinel-admin-display.php:301
-msgid "Page cache"
-msgstr "Seitencache"
+#: admin/partials/siteinel-tab-protection.php:105
+msgid "Search engines and site setup"
+msgstr "Suchmaschinen und Einrichtung der Website"
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Early check (must-use loader)"
-msgstr "Frühe Prüfung (Must-Use-Loader)"
+#: admin/partials/siteinel-tab-protection.php:107
+msgid "Block web search engines"
+msgstr "Websuchmaschinen blockieren"
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Installed"
-msgstr "Installiert"
+#: admin/partials/siteinel-tab-protection.php:107
+msgid ""
+"Off by default: Google, Bing, Amazon search (Amzn-SearchBot, Amzn-User) and "
+"other search engines are let through."
+msgstr ""
+"Standardmäßig aus: Google, Bing, die Amazon-Suche (Amzn-SearchBot, Amzn-"
+"User) und andere Suchmaschinen werden durchgelassen."
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Not installed"
-msgstr "Nicht installiert"
+#: admin/partials/siteinel-tab-protection.php:108
+msgid ""
+"Your pages will drop out of search results: search engines get 403 Forbidden "
+"on every URL except robots.txt."
+msgstr ""
+"Ihre Seiten verschwinden aus den Suchergebnissen: Suchmaschinen erhalten auf "
+"jeder URL außer robots.txt 403 Forbidden."
 
-#: admin/partials/siteinel-admin-display.php:305
-msgid "advanced-cache.php"
-msgstr "advanced-cache.php"
+#: admin/partials/siteinel-tab-protection.php:110
+msgid "Show AI visits on the WordPress dashboard"
+msgstr "KI-Besuche im WordPress-Dashboard anzeigen"
 
-#: admin/partials/siteinel-admin-display.php:308
-msgid "Siteinel drop-in installed"
-msgstr "Siteinel-Drop-in installiert"
+#: admin/partials/siteinel-tab-protection.php:110
+msgid "Adds a box with the numbers and the graph."
+msgstr "Fügt ein Feld mit den Zahlen und dem Diagramm hinzu."
 
-#: admin/partials/siteinel-admin-display.php:309
-msgid "Siteinel runs before your cache plugin"
-msgstr "Siteinel läuft vor Ihrem Cache-Plugin"
+#: admin/partials/siteinel-tab-protection.php:113
+msgid "Visitor IP source"
+msgstr "Quelle der Besucher-IP"
 
-#: admin/partials/siteinel-admin-display.php:310
-msgid "Owned by another plugin; Siteinel could not add its check"
-msgstr "Gehört zu einem anderen Plugin; Siteinel konnte seine Prüfung nicht hinzufügen"
+#: admin/partials/siteinel-tab-protection.php:114
+msgid ""
+"Only change this if your site is behind that CDN or proxy. Otherwise "
+"visitors could fake their address with the header."
+msgstr ""
+"Ändern Sie dies nur, wenn Ihre Website hinter diesem CDN oder Proxy liegt. "
+"Andernfalls könnten Besucher ihre Adresse mit dem Header fälschen."
 
-#: admin/partials/siteinel-admin-display.php:311
-msgid "Not needed: no page cache found"
-msgstr "Nicht nötig: kein Seitencache gefunden"
+#: admin/partials/siteinel-tab-protection.php:119
+msgid "Direct connection (REMOTE_ADDR)"
+msgstr "Direkte Verbindung (REMOTE_ADDR)"
 
-#: admin/partials/siteinel-admin-display.php:316
-msgid "Cache plugin detected"
-msgstr "Erkanntes Cache-Plugin"
+#: admin/partials/siteinel-tab-protection.php:120
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr "Cloudflare (CF-Connecting-IP)"
 
-#: admin/partials/siteinel-admin-display.php:316
-msgid "None"
-msgstr "Keines"
+#: admin/partials/siteinel-tab-protection.php:121
+msgid "Reverse proxy / load balancer (X-Forwarded-For)"
+msgstr "Reverse Proxy / Load Balancer (X-Forwarded-For)"
 
-#: admin/partials/siteinel-admin-display.php:323
-msgid "Using Cloudflare or another CDN? See the Siteinel FAQ for the cache bypass rules."
-msgstr "Nutzen Sie Cloudflare oder ein anderes CDN? Die Regeln zum Umgehen des Caches finden Sie in den Siteinel-FAQ."
+#: admin/partials/siteinel-tab-protection.php:122
+msgid "Nginx proxy (X-Real-IP)"
+msgstr "Nginx-Proxy (X-Real-IP)"
 
-#: admin/partials/siteinel-admin-display.php:327
-msgid "Siteinel does not track your visitors and sets no tracking cookies, also not for the behavior check."
-msgstr "Siteinel verfolgt Ihre Besucher nicht und setzt keine Tracking-Cookies, auch nicht für die Verhaltensprüfung."
+#: admin/partials/siteinel-tab-protection.php:133
+msgid "Everything is saved"
+msgstr "Alles ist gespeichert"
 
-#: admin/partials/siteinel-admin-display.php:328
-msgid "Privacy policy"
-msgstr "Datenschutzerklärung"
+#: admin/partials/siteinel-tab-protection.php:133
+msgid "You have unsaved changes"
+msgstr "Es gibt nicht gespeicherte Änderungen"
 
-#: admin/partials/siteinel-admin-display.php:330
-msgid "Suggested text for your own policy"
-msgstr "Textvorschlag für Ihre eigene Datenschutzerklärung"
+#: admin/partials/siteinel-tab-protection.php:134
+msgid "Undo changes"
+msgstr "Änderungen verwerfen"
+
+#: admin/partials/siteinel-tab-protection.php:135
+msgid "Save protection settings"
+msgstr "Schutzeinstellungen speichern"
 
 #: includes/class-siteinel-activity.php:35
 msgid "Siteinel: AI visits"
@@ -435,27 +807,36 @@ msgstr "Siteinel: KI-Besuche"
 msgid "Siteinel settings"
 msgstr "Siteinel-Einstellungen"
 
-#: includes/class-siteinel-activity.php:54
+#: includes/class-siteinel-activity.php:57
 msgid "Suspected"
 msgstr "Verdächtig"
 
-#: includes/class-siteinel-activity.php:55
+#: includes/class-siteinel-activity.php:58
 msgid "Challenged"
 msgstr "Challenge gestellt"
 
-#: includes/class-siteinel-activity.php:56
+#: includes/class-siteinel-activity.php:59
 msgid "Blocked"
 msgstr "Blockiert"
 
-#: includes/class-siteinel-activity.php:59
+#: includes/class-siteinel-activity.php:62
+msgid "Checked"
+msgstr "Geprüft"
+
+#: includes/class-siteinel-activity.php:63
+msgctxt "visits"
+msgid "Passed"
+msgstr "Durchgelassen"
+
+#: includes/class-siteinel-activity.php:66
 msgid "24 hours"
 msgstr "24 Stunden"
 
-#: includes/class-siteinel-activity.php:60
+#: includes/class-siteinel-activity.php:67
 msgid "7 days"
 msgstr "7 Tage"
 
-#: includes/class-siteinel-activity.php:61
+#: includes/class-siteinel-activity.php:68
 msgid "30 days"
 msgstr "30 Tage"
 
@@ -464,12 +845,16 @@ msgid "Push updates are part of the paid plans."
 msgstr "Push-Updates sind Teil der Bezahltarife."
 
 #: includes/class-siteinel-admin-tools.php:61
-msgid "Siteinel could not be reached to start the test. Protection keeps running on the local list."
-msgstr "Siteinel war nicht erreichbar, um den Test zu starten. Der Schutz läuft mit der lokalen Liste weiter."
+msgid ""
+"Siteinel could not be reached to start the test. Protection keeps running on "
+"the local list."
+msgstr ""
+"Siteinel war nicht erreichbar, um den Test zu starten. Der Schutz läuft mit "
+"der lokalen Liste weiter."
 
 #: includes/class-siteinel-admin-tools.php:94
 #: includes/class-siteinel-challenge-preview.php:82
-#: includes/class-siteinel-sync.php:264
+#: includes/class-siteinel-sync.php:263
 msgid "You do not have permission to do that."
 msgstr "Sie haben keine Berechtigung dazu."
 
@@ -485,10 +870,6 @@ msgstr "Anfrage an Siteinel fehlgeschlagen."
 msgid "Every minute (Siteinel)"
 msgstr "Jede Minute (Siteinel)"
 
-#: includes/class-siteinel-challenge-preview.php:55
-msgid "Basic captcha"
-msgstr "Einfaches Captcha"
-
 #: includes/class-siteinel-challenge-preview.php:59
 msgid "Dynamic challenge: light"
 msgstr "Dynamische Challenge: leicht"
@@ -501,53 +882,70 @@ msgstr "Dynamische Challenge: mittel"
 msgid "Dynamic challenge: hard"
 msgstr "Dynamische Challenge: schwer"
 
-#: includes/class-siteinel-challenge-preview.php:71
-msgid "Blocked: 403 Forbidden"
-msgstr "Blockiert: 403 Forbidden"
-
 #: includes/class-siteinel-challenge-preview.php:114
 msgid "Not part of your plan"
 msgstr "Nicht in Ihrem Tarif enthalten"
 
 #: includes/class-siteinel-challenge-preview.php:114
-msgid "Dynamic challenges come with the paid plans. Suspected visitors to your site get the basic captcha."
-msgstr "Dynamische Challenges sind in den Bezahltarifen enthalten. Verdächtige Besucher Ihrer Website erhalten das einfache Captcha."
+msgid ""
+"Dynamic challenges come with the paid plans. Suspected visitors to your site "
+"get the basic captcha."
+msgstr ""
+"Dynamische Challenges sind in den Bezahltarifen enthalten. Verdächtige "
+"Besucher Ihrer Website erhalten das einfache Captcha."
 
 #: includes/class-siteinel-challenge-preview.php:117
 msgid "Access denied."
 msgstr "Zugriff verweigert."
 
 #: includes/class-siteinel-challenge-preview.php:117
-msgid "This is all a blocked visitor gets: one line of text, with status 403 Forbidden."
-msgstr "Mehr bekommt ein blockierter Besucher nicht zu sehen: eine Zeile Text, mit Status 403 Forbidden."
+msgid ""
+"This is all a blocked visitor gets: one line of text, with status 403 "
+"Forbidden."
+msgstr ""
+"Mehr bekommt ein blockierter Besucher nicht zu sehen: eine Zeile Text, mit "
+"Status 403 Forbidden."
 
 #: includes/class-siteinel-challenge-preview.php:132
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
 #: includes/class-siteinel-challenge-preview.php:132
-msgid "Siteinel has no configuration on this site yet. Open the settings page once and try again."
-msgstr "Siteinel hat auf dieser Website noch keine Konfiguration. Öffnen Sie einmal die Einstellungsseite und versuchen Sie es erneut."
+msgid ""
+"Siteinel has no configuration on this site yet. Open the settings page once "
+"and try again."
+msgstr ""
+"Siteinel hat auf dieser Website noch keine Konfiguration. Öffnen Sie einmal "
+"die Einstellungsseite und versuchen Sie es erneut."
 
 #: includes/class-siteinel-challenge-preview.php:171
 msgid "Siteinel did not answer"
 msgstr "Siteinel hat nicht geantwortet"
 
 #: includes/class-siteinel-challenge-preview.php:171
-msgid "When this happens to a real visitor, your site shows the basic captcha instead, so people always have a way in."
-msgstr "Wenn dies bei einem echten Besucher passiert, zeigt Ihre Website stattdessen das einfache Captcha, damit Menschen immer einen Weg hinein haben."
+msgid ""
+"When this happens to a real visitor, your site shows the basic captcha "
+"instead, so people always have a way in."
+msgstr ""
+"Wenn dies bei einem echten Besucher passiert, zeigt Ihre Website stattdessen "
+"das einfache Captcha, damit Menschen immer einen Weg hinein haben."
 
 #: includes/class-siteinel-challenge-preview.php:190
 msgid "Passed"
 msgstr "Bestanden"
 
 #: includes/class-siteinel-challenge-preview.php:190
-msgid "A real visitor would now see the page they asked for and would not be asked again for a while."
-msgstr "Ein echter Besucher würde jetzt die angeforderte Seite sehen und eine Weile nicht erneut gefragt werden."
+msgid ""
+"A real visitor would now see the page they asked for and would not be asked "
+"again for a while."
+msgstr ""
+"Ein echter Besucher würde jetzt die angeforderte Seite sehen und eine Weile "
+"nicht erneut gefragt werden."
 
 #: includes/class-siteinel-challenge-preview.php:200
 msgid "Preview: what a suspected AI visitor sees. Nothing here is recorded."
-msgstr "Vorschau: was ein verdächtiger KI-Besucher sieht. Hier wird nichts erfasst."
+msgstr ""
+"Vorschau: was ein verdächtiger KI-Besucher sieht. Hier wird nichts erfasst."
 
 #: includes/class-siteinel-challenge-preview.php:212
 msgid "Back to Siteinel settings"
@@ -555,65 +953,85 @@ msgstr "Zurück zu den Siteinel-Einstellungen"
 
 #: includes/class-siteinel-core-bridge.php:53
 msgid "Siteinel: the bundled core library is missing. Reinstall the plugin."
-msgstr "Siteinel: Die mitgelieferte Kernbibliothek fehlt. Installieren Sie das Plugin neu."
+msgstr ""
+"Siteinel: Die mitgelieferte Kernbibliothek fehlt. Installieren Sie das "
+"Plugin neu."
 
 #: includes/class-siteinel-early-loader.php:222
-msgid "Siteinel could not add its early check to wp-content/advanced-cache.php (not writable). Cached pages may be served to flagged visitors. Make the file writable or see the Siteinel FAQ."
-msgstr "Siteinel konnte seine frühe Prüfung nicht zu wp-content/advanced-cache.php hinzufügen (nicht beschreibbar). Markierten Besuchern werden möglicherweise Seiten aus dem Cache ausgeliefert. Machen Sie die Datei beschreibbar oder lesen Sie die Siteinel-FAQ."
+msgid ""
+"Siteinel could not add its early check to wp-content/advanced-cache.php (not "
+"writable). Cached pages may be served to flagged visitors. Make the file "
+"writable or see the Siteinel FAQ."
+msgstr ""
+"Siteinel konnte seine frühe Prüfung nicht zu wp-content/advanced-cache.php "
+"hinzufügen (nicht beschreibbar). Markierten Besuchern werden möglicherweise "
+"Seiten aus dem Cache ausgeliefert. Machen Sie die Datei beschreibbar oder "
+"lesen Sie die Siteinel-FAQ."
 
 #: includes/class-siteinel-early-loader.php:225
-msgid "LiteSpeed server cache can serve pages before PHP runs. Exclude visitors with the siteinel_allow cookie from the cache and see the Siteinel FAQ for the recommended LiteSpeed/CDN rules."
-msgstr "Der LiteSpeed-Servercache kann Seiten ausliefern, bevor PHP läuft. Schließen Sie Besucher mit dem Cookie siteinel_allow vom Cache aus und lesen Sie die Siteinel-FAQ für die empfohlenen LiteSpeed-/CDN-Regeln."
+msgid ""
+"LiteSpeed server cache can serve pages before PHP runs. Exclude visitors "
+"with the siteinel_allow cookie from the cache and see the Siteinel FAQ for "
+"the recommended LiteSpeed/CDN rules."
+msgstr ""
+"Der LiteSpeed-Servercache kann Seiten ausliefern, bevor PHP läuft. Schließen "
+"Sie Besucher mit dem Cookie siteinel_allow vom Cache aus und lesen Sie die "
+"Siteinel-FAQ für die empfohlenen LiteSpeed-/CDN-Regeln."
 
 #: includes/class-siteinel-early-loader.php:228
-msgid "Siteinel could not install its early-boot loader (wp-content is not writable). Protection still runs, but later in the request."
-msgstr "Siteinel konnte seinen Early-Boot-Loader nicht installieren (wp-content ist nicht beschreibbar). Der Schutz läuft weiterhin, aber später in der Anfrage."
-
-#. translators: %s: directory path
-#: includes/class-siteinel-gate-sync.php:101
-#, php-format
-msgid "Siteinel is not protecting this site: it cannot write to %s. Make that folder writable."
-msgstr "Siteinel schützt diese Website nicht: Es kann nicht in %s schreiben. Machen Sie diesen Ordner beschreibbar."
+msgid ""
+"Siteinel could not install its early-boot loader (wp-content is not "
+"writable). Protection still runs, but later in the request."
+msgstr ""
+"Siteinel konnte seinen Early-Boot-Loader nicht installieren (wp-content ist "
+"nicht beschreibbar). Der Schutz läuft weiterhin, aber später in der Anfrage."
 
 #: includes/class-siteinel-https.php:73
-msgid "Siteinel cannot tell that you are using https, so it does not redirect http visitors and serves no decoys. Ask your host or CDN to send the X-Forwarded-Proto header."
-msgstr "Siteinel kann nicht erkennen, dass Sie https verwenden, und leitet daher http-Besucher nicht um und stellt keine Köder bereit. Bitten Sie Ihren Hoster oder Ihr CDN, den Header X-Forwarded-Proto zu senden."
+msgid ""
+"Siteinel cannot tell that you are using https, so it does not redirect http "
+"visitors and serves no decoys. Ask your host or CDN to send the X-Forwarded-"
+"Proto header."
+msgstr ""
+"Siteinel kann nicht erkennen, dass Sie https verwenden, und leitet daher "
+"http-Besucher nicht um und stellt keine Köder bereit. Bitten Sie Ihren "
+"Hoster oder Ihr CDN, den Header X-Forwarded-Proto zu senden."
 
 #: includes/class-siteinel-https.php:74
-msgid "Siteinel needs https. Until this site uses it, bots are still blocked, but visitors are not redirected to https and no decoys are served. Install a certificate at your host, then change both addresses under Settings → General to https."
-msgstr "Siteinel benötigt https. Bis diese Website es verwendet, werden Bots weiterhin blockiert, aber Besucher werden nicht auf https umgeleitet und es werden keine Köder bereitgestellt. Installieren Sie bei Ihrem Hoster ein Zertifikat und ändern Sie dann beide Adressen unter Einstellungen → Allgemein auf https."
+msgid ""
+"Siteinel needs https. Until this site uses it, bots are still blocked, but "
+"visitors are not redirected to https and no decoys are served. Install a "
+"certificate at your host, then change both addresses under Settings → "
+"General to https."
+msgstr ""
+"Siteinel benötigt https. Bis diese Website es verwendet, werden Bots "
+"weiterhin blockiert, aber Besucher werden nicht auf https umgeleitet und es "
+"werden keine Köder bereitgestellt. Installieren Sie bei Ihrem Hoster ein "
+"Zertifikat und ändern Sie dann beide Adressen unter Einstellungen → "
+"Allgemein auf https."
 
-#: includes/class-siteinel-settings.php:31
-msgid "This site uses Siteinel to keep AI bots out. It checks the IP address, user agent and behavior of each visit on our own server. It does not track visitors and sets no tracking cookies. After somebody passes a captcha, the cookie \"siteinel_allow\" remembers this for about 30 minutes."
-msgstr "Diese Website verwendet Siteinel, um KI-Bots fernzuhalten. Es prüft die IP-Adresse, den User-Agent und das Verhalten jedes Besuchs auf unserem eigenen Server. Es verfolgt keine Besucher und setzt keine Tracking-Cookies. Nachdem jemand ein Captcha gelöst hat, merkt sich das Cookie \"siteinel_allow\" dies für etwa 30 Minuten."
+#: includes/class-siteinel-settings.php:30
+msgid ""
+"This site uses Siteinel to keep AI bots out. It checks the IP address, user "
+"agent and behavior of each visit on our own server. It does not track "
+"visitors and sets no tracking cookies. After somebody passes a captcha, the "
+"cookie \"siteinel_allow\" remembers this for about 30 minutes."
+msgstr ""
+"Diese Website verwendet Siteinel, um KI-Bots fernzuhalten. Es prüft die IP-"
+"Adresse, den User-Agent und das Verhalten jedes Besuchs auf unserem eigenen "
+"Server. Es verfolgt keine Besucher und setzt keine Tracking-Cookies. Nachdem "
+"jemand ein Captcha gelöst hat, merkt sich das Cookie \"siteinel_allow\" dies "
+"für etwa 30 Minuten."
+
+#: includes/class-siteinel-settings.php:32
+msgid ""
+"Suspicious visits are reported to Siteinel (Excellent InGenuity LLC): IP "
+"address, user agent, page path and time, never cookies, form data or names. "
+"The reports are deleted after 90 days."
+msgstr ""
+"Verdächtige Besuche werden an Siteinel (Excellent InGenuity LLC) gemeldet: "
+"IP-Adresse, User-Agent, Seitenpfad und Uhrzeit, nie Cookies, Formulardaten "
+"oder Namen. Die Meldungen werden nach 90 Tagen gelöscht."
 
 #: includes/class-siteinel-settings.php:33
-msgid "Suspicious visits are reported to Siteinel (Excellent InGenuity LLC): IP address, user agent, page path and time, never cookies, form data or names. The reports are deleted after 90 days."
-msgstr "Verdächtige Besuche werden an Siteinel (Excellent InGenuity LLC) gemeldet: IP-Adresse, User-Agent, Seitenpfad und Uhrzeit, nie Cookies, Formulardaten oder Namen. Die Meldungen werden nach 90 Tagen gelöscht."
-
-#: includes/class-siteinel-settings.php:34
 msgid "Privacy policy of Siteinel"
 msgstr "Datenschutzerklärung von Siteinel"
-
-#: includes/class-siteinel-activity.php
-msgid "Checked"
-msgstr "Geprüft"
-
-#: admin/partials/siteinel-activity.php
-#, php-format
-msgid "Last 24 hours: %1$s checked, %2$s passed, %3$s stopped."
-msgstr "Letzte 24 Stunden: %1$s geprüft, %2$s durchgelassen, %3$s aufgehalten."
-
-#: admin/partials/siteinel-activity.php
-msgid "Checked: every request Siteinel looked at. Passed: the ones it let through, also when they were suspected. Pages that a CDN answers itself are not counted."
-msgstr "Geprüft: jede Anfrage, die Siteinel angesehen hat. Durchgelassen: die Anfragen, die weiter durften, auch wenn sie verdächtig waren. Seiten, die ein CDN selbst ausliefert, werden nicht gezählt."
-
-#: admin/partials/siteinel-activity.php
-#, php-format
-msgid "Checked and passed visits are counted since %s."
-msgstr "Geprüfte und durchgelassene Besuche werden seit dem %s gezählt."
-
-#: includes/class-siteinel-activity.php
-msgctxt "visits"
-msgid "Passed"
-msgstr "Durchgelassen"

@@ -43,7 +43,7 @@ class Siteinel_Admin_Tools {
 	public static function handle_push_test() {
 		self::guard( 'siteinel_push_test' );
 		set_transient( self::PUSH_TEST_TRANSIENT, self::run_push_test(), 10 * MINUTE_IN_SECONDS );
-		self::back();
+		self::back( '&tab=connection#siteinel-push' );
 	}
 
 	/**
@@ -97,10 +97,11 @@ class Siteinel_Admin_Tools {
 	}
 
 	/**
+	 * @param string $tab Rest of the address: the tab to open.
 	 * @return void
 	 */
-	private static function back() {
-		wp_safe_redirect( admin_url( 'options-general.php?page=siteinel' ) );
+	private static function back( $tab = '' ) {
+		wp_safe_redirect( admin_url( 'options-general.php?page=siteinel' . $tab ) );
 		exit;
 	}
 }

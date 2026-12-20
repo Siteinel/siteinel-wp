@@ -1,136 +1,689 @@
 /**
- * Siteinel settings screen. Everything is scoped to .siteinel-admin so no other admin screen
- * is affected. Colors follow the Excellent InGenuity palette used by the Siteinel dashboard.
+ * Siteinel settings screen and dashboard box. Everything is scoped to .siteinel-admin, so no other
+ * admin screen is affected. Orange is for what needs attention, the open tab and the lantern.
  */
 .siteinel-admin {
+	--si-ink: #1c474a;
 	--si-teal: #376a6f;
-	--si-teal-dark: #1c474a;
+	--si-mute: #4f6567;
+	--si-line: #d5dfdf;
+	--si-hair: #e3eaea;
+	--si-field: #849799;
+	--si-ground: #f0f4f4;
 	--si-orange: #f57923;
-	--si-orange-dark: #c96418;
-	--si-canvas: #f3f6f6;
-	color: var(--si-teal-dark);
-	max-width: 960px;
-}
-
-.siteinel-admin h1,
-.siteinel-admin h2 {
-	color: var(--si-teal-dark);
-}
-
-.siteinel-admin h2 {
-	margin-top: 2em;
-	padding-bottom: 0.35em;
-	border-bottom: 2px solid var(--si-canvas);
-}
-
-.siteinel-admin .button-primary {
-	background: var(--si-orange);
-	border-color: var(--si-orange-dark);
-}
-
-.siteinel-admin .button-primary:hover,
-.siteinel-admin .button-primary:focus {
-	background: var(--si-orange-dark);
-	border-color: var(--si-orange-dark);
-}
-
-.siteinel-admin .button-secondary,
-.siteinel-admin .button:not(.button-primary) {
-	color: var(--si-teal);
-	border-color: var(--si-teal);
-}
-
-/* WordPress gives a disabled box nearly the color of the page. */
-.siteinel-admin #siteinel_setup_code:disabled {
-	background: #dcdcde;
-	border-color: #c3c4c7;
-	cursor: not-allowed;
-}
-
-.siteinel-admin .siteinel-sync {
-	max-width: 640px;
-}
-
-.siteinel-admin .siteinel-sync th {
-	width: 40%;
-	font-weight: 600;
-}
-
-.siteinel-admin .siteinel-card {
-	background: var(--si-canvas);
-	border-left: 4px solid var(--si-orange);
-	border-radius: 6px;
-	padding: 0.5em 1.25em 1em;
-	margin: 1em 0;
-}
-
-.siteinel-admin .siteinel-inline {
-	display: inline-block;
-	margin-left: 0.75em;
-}
-
-.siteinel-admin .notice.inline {
-	max-width: 640px;
-}
-
-/* AI visits: totals and graph (settings screen and dashboard widget). */
-.siteinel-activity {
 	--si-suspected: #008b9c;
 	--si-challenged: #d9610f;
 	--si-blocked: #5b3fa8;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 6px;
-	padding: 1em 1.25em;
-	color: #1d2327;
-}
-
-#siteinel_activity .siteinel-activity {
-	border: 0;
-	padding: 0;
-}
-
-.siteinel-activity .siteinel-activity-summary {
-	margin: 0 0 0.75em;
+	color: var(--si-ink);
 	font-size: 14px;
+	line-height: 1.5;
+}
+
+.siteinel-admin *,
+.siteinel-admin *::before,
+.siteinel-admin *::after {
+	box-sizing: border-box;
+}
+
+.siteinel-admin [hidden] {
+	display: none !important;
+}
+
+.siteinel-admin h2,
+.siteinel-admin h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--si-ink);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.siteinel-admin p {
+	max-width: 75ch;
+	margin: 0;
+	color: var(--si-mute);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.siteinel-admin h2 + p {
+	margin-top: 4px;
+}
+
+.siteinel-admin a {
+	color: var(--si-teal);
+}
+
+.siteinel-admin a:hover {
+	color: var(--si-ink);
+}
+
+.siteinel-admin code,
+.siteinel-admin pre,
+.siteinel-admin textarea.code {
+	color: var(--si-ink);
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.siteinel-admin code {
+	padding: 0;
+	background: none;
+	overflow-wrap: anywhere;
+}
+
+.siteinel-admin :is(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid var(--si-orange);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* The screen fills the space WordPress leaves around its own pages. */
+.siteinel-screen.wrap {
+	min-height: calc(100vh - 32px);
+	margin: 0;
+	margin-inline-start: -20px;
+	padding-bottom: 48px;
+	background: var(--si-ground);
+}
+
+.siteinel-header {
+	padding: 20px 32px 0;
+	border-bottom: 1px solid var(--si-line);
+	background: #fff;
+}
+
+.siteinel-brand {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 14px;
+	align-items: center;
+	max-width: 1040px;
+}
+
+.siteinel-brand img {
+	display: block;
+}
+
+.siteinel-screen .siteinel-brand h1 {
+	margin: 0;
+	padding: 0;
+	color: var(--si-ink);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.siteinel-plan {
+	padding: 5px 10px;
+	border-radius: 4px;
+	background: var(--si-ground);
+	font-size: 13px;
 	font-weight: 600;
 }
 
-.siteinel-activity-totals {
+.siteinel-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	margin-top: 10px;
+}
+
+.siteinel-tabs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	border-bottom: 3px solid transparent;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.siteinel-tabs a[aria-current] {
+	border-color: var(--si-orange);
+	color: var(--si-ink);
+}
+
+.siteinel-main {
+	max-width: 1104px;
+	padding: 24px 32px 0;
+}
+
+.siteinel-main,
+.siteinel-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* Where WordPress puts its notices: no gap of its own. */
+.siteinel-main > .wp-header-end {
+	margin: 0 0 -20px;
+	border: 0;
+	visibility: hidden;
+}
+
+.siteinel-main > .notice,
+.siteinel-main > .settings-error {
+	margin: 0;
+}
+
+.siteinel-grow {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.siteinel-card {
+	min-width: 0;
+	padding: 24px;
+	border: 1px solid var(--si-line);
+	border-radius: 10px;
+	background: #fff;
+}
+
+.siteinel-card > * + * {
+	margin-top: 12px;
+}
+
+.siteinel-card > :not(h2) + p {
+	margin-top: 12px;
+}
+
+.siteinel-card-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.siteinel-card-head > div:first-child {
+	flex: 1 1 320px;
+}
+
+.siteinel-split,
+.siteinel-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 20px 24px;
+	align-items: start;
+}
+
+.siteinel-card.siteinel-split > * {
+	margin-top: 0;
+}
+
+.siteinel-columns {
+	gap: 20px;
+}
+
+.siteinel-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* Buttons. White on the brand's orange is hard to read, so the main ones are teal. */
+.siteinel-admin .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid var(--si-teal);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--si-teal);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	white-space: normal;
+}
+
+.siteinel-admin .button:hover,
+.siteinel-admin .button:focus {
+	border-color: var(--si-ink);
+	background: var(--si-ground);
+	color: var(--si-ink);
+}
+
+.siteinel-admin .button-primary,
+.siteinel-admin .button[aria-pressed="true"] {
+	background: var(--si-teal);
+	color: #fff;
+}
+
+.siteinel-admin .button-primary:hover,
+.siteinel-admin .button-primary:focus,
+.siteinel-admin .button[aria-pressed="true"]:is(:hover, :focus) {
+	background: var(--si-ink);
+	color: #fff;
+}
+
+.siteinel-admin .siteinel-light {
+	border-color: #fff;
+	color: var(--si-ink);
+}
+
+.siteinel-admin .siteinel-ghost {
+	border-color: #9db6b8;
+	background: transparent;
+	color: #fff;
+}
+
+.siteinel-admin .siteinel-ghost:hover,
+.siteinel-admin .siteinel-ghost:focus {
+	border-color: #fff;
+	background: var(--si-teal);
+	color: #fff;
+}
+
+.siteinel-admin .button-link {
+	min-height: 44px;
+	color: var(--si-teal);
+}
+
+/* Overview */
+.siteinel-hero {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 32px;
+	align-items: center;
+	padding: 28px;
+	border-radius: 10px;
+	background: var(--si-ink);
+}
+
+.siteinel-hero > .siteinel-grow {
+	flex-basis: 380px;
+}
+
+.siteinel-admin .siteinel-hero h2 {
+	color: #fff;
+	font-size: 26px;
+	font-weight: 700;
+}
+
+.siteinel-admin .siteinel-hero p {
+	max-width: 60ch;
+	margin: 8px 0 18px;
+	color: #d3e0e0;
+	font-size: 15px;
+}
+
+.siteinel-tiles {
+	flex: none;
+}
+
+.siteinel-tiles rect { fill: #fff; opacity: 0.05; }
+.siteinel-tiles .siteinel-tile-1 { opacity: 0.09; }
+.siteinel-tiles .siteinel-tile-2 { opacity: 0.14; }
+.siteinel-tiles .siteinel-tile-lit { fill: var(--si-orange); opacity: 1; }
+.siteinel-hero-off .siteinel-tile-lit { fill: #fff; opacity: 0.14; }
+
+.siteinel-note {
+	padding: 12px 16px;
+	border: 1px solid #e9b189;
+	border-radius: 8px;
+	background: #fff5ec;
+}
+
+.siteinel-admin .siteinel-note,
+.siteinel-admin .siteinel-note p {
+	max-width: none;
+	color: var(--si-ink);
+}
+
+.siteinel-note > p + p {
+	margin-top: 8px;
+}
+
+.siteinel-note.siteinel-split > * {
+	margin: 0;
+}
+
+.siteinel-note pre {
+	overflow-x: auto;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: #fff;
+	line-height: 1.6;
+}
+
+.siteinel-note-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+}
+
+.siteinel-note-row > .siteinel-grow {
+	flex-basis: 240px;
+}
+
+.siteinel-note-good {
+	border-color: transparent;
+	background: #e6f0ef;
+}
+
+.siteinel-lamp {
+	display: inline-block;
+	flex: none;
+	width: 12px;
+	height: 12px;
+	margin-inline-end: 4px;
+	border-radius: 2px;
+	background: var(--si-teal);
+}
+
+.siteinel-lamp-off { background: #b4c2c3; }
+.siteinel-lamp-alert { background: var(--si-orange); }
+
+.siteinel-admin .siteinel-states {
+	margin: 14px 0 0;
+}
+
+.siteinel-states li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	padding: 11px 0;
+	border-top: 1px solid var(--si-hair);
+}
+
+.siteinel-states li:last-child {
+	padding-bottom: 0;
+}
+
+.siteinel-state {
+	color: var(--si-mute);
+	text-align: end;
+}
+
+.siteinel-scroll {
+	overflow-x: auto;
+}
+
+.siteinel-table {
 	width: 100%;
 	border-collapse: collapse;
 }
 
-.siteinel-activity-totals th,
-.siteinel-activity-totals td {
-	padding: 0.4em 0.5em;
-	text-align: right;
+.siteinel-compare {
+	min-width: 620px;
 }
 
-.siteinel-activity-totals thead th {
-	color: #50575e;
+.siteinel-table :is(th, td) {
+	padding: 10px 12px 10px 0;
+	border-bottom: 1px solid var(--si-hair);
+	color: var(--si-ink);
+	font-size: 14px;
 	font-weight: 400;
+	line-height: 1.45;
+	text-align: start;
+	vertical-align: top;
 }
 
-.siteinel-activity-totals tbody th {
-	text-align: left;
-	font-weight: 400;
-}
-
-.siteinel-activity-totals td {
-	font-size: 1.5em;
+.siteinel-table thead th {
 	font-weight: 600;
 }
 
-.siteinel-activity-totals tbody tr {
-	border-top: 1px solid #f0f0f1;
+.siteinel-table tbody th {
+	width: 42%;
+	color: var(--si-mute);
+}
+
+.siteinel-compare tbody th {
+	width: 22%;
+}
+
+.siteinel-table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+/* Fields */
+.siteinel-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.siteinel-admin :is(.siteinel-field, .siteinel-switch-row) label,
+.siteinel-admin legend {
+	padding: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.siteinel-admin :is(input[type="text"], select, textarea) {
+	width: 100%;
+	max-width: none;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--si-field);
+	border-radius: 6px;
+	color: var(--si-ink);
+	font-size: 14px;
+}
+
+.siteinel-admin select {
+	padding-inline-end: 28px;
+}
+
+.siteinel-admin textarea.code {
+	padding: 10px 12px;
+	line-height: 1.6;
+	resize: vertical;
+}
+
+.siteinel-admin .siteinel-actions > :is(input, select) {
+	flex: 1 1 200px;
+	width: auto;
+}
+
+.siteinel-admin #siteinel_setup_code {
+	max-width: 360px;
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-size: 16px;
+}
+
+.siteinel-choices {
+	min-width: 0;
+	padding: 0 0 20px;
+}
+
+.siteinel-choices .siteinel-split {
+	gap: 12px;
+	align-items: stretch;
+	margin-top: 12px;
+}
+
+.siteinel-choice {
+	display: flex;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--si-field);
+	border-radius: 8px;
+	color: var(--si-mute);
+}
+
+.siteinel-choice strong {
+	display: block;
+	color: var(--si-ink);
+	font-weight: 600;
+}
+
+.siteinel-admin .siteinel-choice input {
+	flex: none;
+	margin: 2px 0 0;
+	border-color: var(--si-field);
+}
+
+.siteinel-admin .siteinel-choice input:checked {
+	border-color: var(--si-teal);
+	background-color: var(--si-teal);
+}
+
+.siteinel-admin .siteinel-choice input:checked::before {
+	background-color: #fff;
+}
+
+.siteinel-choice:has(:checked) {
+	border-color: var(--si-teal);
+	box-shadow: 0 0 0 1px var(--si-teal);
+}
+
+.siteinel-switch-row {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+	padding: 18px 0;
+	border-top: 1px solid var(--si-hair);
+}
+
+.siteinel-switch-row.siteinel-split {
+	display: grid;
+	padding-bottom: 0;
+}
+
+.siteinel-card > .siteinel-switch-row,
+.siteinel-card > .siteinel-search,
+.siteinel-card > #siteinel-honeypot {
+	margin-top: 0;
+}
+
+.siteinel-card > h2 + :is(.siteinel-search, .siteinel-switch-row) {
+	margin-top: 18px;
+}
+
+#siteinel-honeypot > .siteinel-switch-row:last-child {
+	padding-bottom: 0;
+}
+
+.siteinel-switch-row p {
+	margin-top: 4px;
+}
+
+.siteinel-admin input.siteinel-switch {
+	position: relative;
+	flex: none;
+	width: 44px;
+	min-width: 44px;
+	height: 24px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	background: #6f8284;
+	box-shadow: none;
+	appearance: none;
+	cursor: pointer;
+}
+
+.siteinel-admin input.siteinel-switch::before,
+.siteinel-admin input.siteinel-switch:checked::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 2px;
+	inset-inline-start: 2px;
+	float: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.siteinel-admin input.siteinel-switch:checked {
+	background: var(--si-teal);
+}
+
+.siteinel-admin input.siteinel-switch:checked::before {
+	inset-inline-start: 22px;
+}
+
+.siteinel-admin .siteinel-search-warning {
+	display: none;
+	margin-bottom: 18px;
+}
+
+.siteinel-search:has(.siteinel-switch:checked) .siteinel-search-warning {
+	display: block;
+}
+
+.siteinel-save {
+	position: sticky;
+	z-index: 1;
+	bottom: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 14px 18px;
+	border-radius: 10px;
+	background: var(--si-ink);
+}
+
+.siteinel-admin .siteinel-save p {
+	flex-basis: 180px;
+	max-width: none;
+	color: #fff;
+	font-weight: 600;
+}
+
+/* AI visits: on the overview and in the dashboard box. */
+.siteinel-activity > * + * {
+	margin-top: 16px;
+}
+
+.siteinel-activity-periods {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.siteinel-admin .siteinel-activity-periods .button {
+	padding: 0 12px;
+	font-size: 13px;
+}
+
+.siteinel-activity-live .siteinel-period-name {
+	display: none;
+}
+
+.siteinel-numbers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: 16px;
+	margin: 0;
+}
+
+.siteinel-numbers dt {
+	color: var(--si-mute);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.siteinel-numbers dd {
+	margin: 0;
+	color: var(--si-ink);
+	font-size: 30px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1.2;
 }
 
 .siteinel-key {
 	display: inline-block;
 	width: 16px;
-	height: 3px;
-	margin-right: 8px;
+	height: 4px;
+	margin-inline-end: 7px;
 	border-radius: 2px;
 	vertical-align: middle;
 }
@@ -138,15 +691,6 @@
 .siteinel-key-suspected { background: var(--si-suspected); }
 .siteinel-key-challenged { background: var(--si-challenged); }
 .siteinel-key-blocked { background: var(--si-blocked); }
-
-.siteinel-activity-periods {
-	margin: 1em 0 0.5em;
-}
-
-.siteinel-activity .siteinel-activity-periods .button[aria-pressed="true"] {
-	background: var(--si-teal);
-	color: #fff;
-}
 
 .siteinel-activity-chart {
 	position: relative;
@@ -158,14 +702,14 @@
 }
 
 .siteinel-activity-chart text {
-	fill: #50575e;
+	fill: var(--si-mute);
 	font-size: 12px;
 }
 
-.siteinel-grid { stroke: #f0f0f1; }
-.siteinel-axis { stroke: #c3c4c7; }
+.siteinel-grid { stroke: var(--si-hair); }
+.siteinel-axis { stroke: var(--si-field); }
 .siteinel-hair { stroke: #8c8f94; }
-.siteinel-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.siteinel-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .siteinel-line-suspected { stroke: var(--si-suspected); }
 .siteinel-line-challenged { stroke: var(--si-challenged); }
 .siteinel-line-blocked { stroke: var(--si-blocked); }
@@ -178,22 +722,63 @@
 	position: absolute;
 	top: 8px;
 	padding: 8px 10px;
+	border: 1px solid var(--si-line);
+	border-radius: 6px;
 	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 	white-space: nowrap;
 	pointer-events: none;
 }
 
 .siteinel-tip-title {
-	color: #50575e;
+	color: var(--si-mute);
 }
 
-.siteinel-activity-table {
-	margin: 0.5em 0;
-}
-
-.siteinel-activity-table summary {
+.siteinel-activity-more summary {
+	color: var(--si-teal);
+	font-weight: 600;
 	cursor: pointer;
+}
+
+.siteinel-activity .siteinel-activity-more > * + * {
+	margin-top: 8px;
+}
+
+.siteinel-activity > .siteinel-activity-more + .siteinel-activity-more {
+	margin-top: 8px;
+}
+
+/* The box has a title bar of its own. */
+#siteinel_activity .siteinel-card-head h2 {
+	display: none;
+}
+
+#siteinel_activity .siteinel-numbers {
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+#siteinel_activity .siteinel-numbers dd {
+	font-size: 24px;
+}
+
+#siteinel_activity .siteinel-activity + p {
+	margin-top: 12px;
+}
+
+@media screen and (max-width: 782px) {
+	.siteinel-screen.wrap {
+		margin-inline: -10px 0;
+	}
+
+	.siteinel-header {
+		padding: 16px 16px 0;
+	}
+
+	.siteinel-main {
+		padding: 16px 16px 0;
+	}
+
+	.siteinel-tiles {
+		display: none;
+	}
 }

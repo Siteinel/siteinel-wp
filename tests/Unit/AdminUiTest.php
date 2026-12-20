@@ -4,6 +4,7 @@ use Brain\Monkey\Functions;
 use Siteinel\WP\Core\Api\ApiClient;
 use Siteinel\WP\Core\Api\ClientConfig;
 use Siteinel\WP\Core\State\InMemoryStateStore;
+use Siteinel\WP\Gate\Config;
 
 beforeEach(function (): void {
     $GLOBALS['siteinel_test_options'] = ['siteinel_connected' => true, 'siteinel_domain' => 'example.com', 'siteinel_plan' => 'scout'];
@@ -22,19 +23,18 @@ afterEach(function (): void {
     Siteinel_Sync::$client = null;
 });
 
-test('the settings screen renders every section without errors', function (bool $connected, string $plan): void {
-    $GLOBALS['siteinel_test_options']['siteinel_connected'] = $connected;
-    $GLOBALS['siteinel_test_options']['siteinel_plan'] = $plan;
-    // Even when the App knows a newer version: updates come from WordPress.org only.
-    $GLOBALS['siteinel_test_options']['siteinel_sync_status'] = ['plugin_version' => '9.0.0'];
+/** Everything the settings screen needs from WordPress. Returns what a tab prints. */
+function settingsTab(string $tab): string
+{
     foreach (['wp_nonce_field', 'settings_fields', 'settings_errors'] as $fn) {
         Functions\when($fn)->justReturn('');
     }
-    Functions\when('submit_button')->alias(function ($text = 'Save'): void {
-        echo '<button>'.$text.'</button>';
+    Functions\when('checked')->alias(function ($v, $c = true): void {
+        echo $v == $c ? "checked='checked'" : '';
     });
-    Functions\when('checked')->alias(fn ($v, $c = true) => $v == $c ? ' checked' : '');
-    Functions\when('selected')->alias(fn ($v, $c = true) => $v == $c ? ' selected' : '');
+    Functions\when('selected')->alias(function ($v, $c = true): void {
+        echo $v == $c ? "selected='selected'" : '';
+    });
     Functions\when('disabled')->alias(function ($v): void {
         echo $v ? "disabled='disabled'" : '';
     });
@@ -56,26 +56,112 @@ test('the settings screen renders every section without errors', function (bool 
     Functions\when('current_user_can')->justReturn(true);
     Functions\when('plugin_dir_path')->alias(fn ($f) => dirname($f).'/');
 
-    ob_start();
-    require dirname(__DIR__, 2).'/admin/partials/siteinel-admin-display.php';
-    $html = (string) ob_get_clean();
+    Functions\when('wp_kses')->returnArg();
+    Functions\when('plugin_dir_url')->justReturn('https://example.com/wp-content/plugins/siteinel/admin/');
+    $_GET['tab'] = $tab;
 
-    expect($html)->toContain('Protection')->toContain('URLs closed to AI bots')->toContain('Visitor IP source')->toContain('Page cache')->not->toContain('<b>x</b>')->not->toContain('API base')->not->toContain('api_base');
-    // Usable on every plan: WordPress.org allows no feature that only payment unlocks.
-    expect(preg_match('/<input type="checkbox" name="siteinel_block_search_engines"[^>]*>/', $html, $box))->toBe(1)
-        ->and($box[0])->not->toContain('disabled')
-        ->and($html)->toContain('Block web search engines')->not->toContain('paid account is required')
-        ->and($html)->not->toContain('9.0.0')->not->toContain('is available.');
-    if ($connected && $plan === 'scout') {
-        expect($html)->toContain('Send a test push')->toContain('192.0.2.10');
+    ob_start();
+    try {
+        require dirname(__DIR__, 2).'/admin/partials/siteinel-admin-display.php';
+    } finally {
+        $html = (string) ob_get_clean();
+        unset($_GET['tab']);
     }
-    // The code box is gray while the site is connected.
-    expect(preg_match('/<input name="siteinel_setup_code"[^>]* disabled /', $html))->toBe($connected ? 1 : 0)
-        ->and(str_contains($html, 'siteinel_reconnect=1'))->toBe($connected);
+
+    return $html;
+}
+
+test('every tab of the settings screen renders without errors', function (bool $connected, string $plan): void {
+    $GLOBALS['siteinel_test_options']['siteinel_connected'] = $connected;
+    $GLOBALS['siteinel_test_options']['siteinel_plan'] = $plan;
+    // Even when the App knows a newer version: updates come from WordPress.org only.
+    $GLOBALS['siteinel_test_options']['siteinel_sync_status'] = ['plugin_version' => '9.0.0'];
+    $overview = settingsTab('overview');
+    $protection = settingsTab('protection');
+    $connection = settingsTab('connection');
+
+    foreach (['overview' => $overview, 'protection' => $protection, 'connection' => $connection] as $tab => $html) {
+        expect($html)->not->toContain('API base')->not->toContain('api_base')->not->toContain('<b>x</b>')->not->toContain('9.0.0')->not->toContain('is available.')
+            ->and(preg_match_all('/aria-current="page"/', $html))->toBe(1)
+            ->and(preg_match('/<a href="([^"]*)" aria-current="page"/', $html, $open))->toBe(1)
+            ->and(str_contains($open[1], 'tab='.$tab))->toBe($tab !== 'overview');
+    }
+    expect($overview)->toContain('AI visits')->and($connection)->toContain('Page cache');
+
+    // Usable on every plan: WordPress.org allows no feature that only payment unlocks.
+    expect(preg_match('/<input type="checkbox" name="siteinel_block_search_engines"[^>]*>/', $protection, $box))->toBe(1)
+        ->and($box[0])->not->toContain('disabled')
+        ->and($protection)->toContain('Block web search engines')->not->toContain('paid account is required');
+    expect(str_contains($connection, 'Send a test push'))->toBe($plan === 'scout')
+        ->and(str_contains($connection, '192.0.2.10'))->toBe($plan === 'scout');
+    // A connected site needs no code: the box opens with Reconnect.
+    expect(str_contains($connection, 'name="siteinel_setup_code"'))->toBe(! $connected)
+        ->and(str_contains($overview, 'name="siteinel_setup_code"'))->toBe(! $connected)
+        ->and(str_contains($connection, 'siteinel_reconnect=1'))->toBe($connected);
     if (! $connected) {
-        expect($html)->toContain('Create a free account')->toContain('href="https://siteinel.app/signup" target="_blank" rel="noopener">Get an account');
+        expect($overview)->toContain('Create a free account')->toContain('What an account adds')
+            ->and($connection)->toContain('href="https://siteinel.app/signup" target="_blank" rel="noopener">Get an account');
     }
 })->with([[true, 'scout'], [true, 'free_account'], [false, 'no_account']]);
+
+test('the one form of the protection tab sends every setting', function (): void {
+    $html = settingsTab('protection');
+    expect(preg_match('~<form method="post" action="options.php".*?</form>~s', $html, $form))->toBe(1)
+        // A form in a form would end the outer one, and the settings after it would not be saved.
+        ->and(substr_count($form[0], '<form'))->toBe(1);
+    $names = (new ReflectionClass(Siteinel_Settings::class))->getConstants();
+    foreach (['BLOCK_CONFIRMED', 'IP_HEADER', 'BLOCK_SEARCH_ENGINES', 'AI_DISALLOWED_PATHS', 'AI_ALLOWED_PATHS', 'BEHAVIOR_CHECK', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
+        expect($form[0])->toContain('name="'.$names[$setting].'"');
+    }
+    // WordPress saves a missing field as empty, so a switch that is off has to send 0, before the box.
+    foreach (['BLOCK_SEARCH_ENGINES', 'BEHAVIOR_CHECK', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
+        expect($form[0])->toMatch('~<input type="hidden" name="'.$names[$setting].'" value="0" />\s*<input type="checkbox" name="'.$names[$setting].'"~');
+    }
+    expect($html)->toMatch('~<select name="level"[^>]* form="siteinel-try-form"~');
+});
+
+test('an unknown tab opens the overview', function (mixed $tab): void {
+    Functions\when('sanitize_key')->returnArg();
+    Functions\when('wp_unslash')->returnArg();
+    $_GET['tab'] = $tab;
+    try {
+        expect(Siteinel_Admin::tab())->toBe('overview');
+    } finally {
+        unset($_GET['tab']);
+    }
+})->with(['', 'nope', '../../wp-config', [['protection']]]);
+
+test('the overview says what needs attention', function (array $sync, bool $connected, string $cache, array $tabs): void {
+    $GLOBALS['siteinel_test_options']['siteinel_connected'] = $connected;
+    Functions\when('admin_url')->returnArg();
+    Functions\when('home_url')->justReturn('https://example.com');
+    Functions\when('wp_parse_url')->alias(fn ($u, $c = -1) => parse_url($u, $c));
+
+    expect(array_map(fn (array $row): string => $row['url'], Siteinel_Admin::attention($sync, $cache)))->toBe($tabs);
+})->with([
+    'all is well' => [['status' => 'active', 'last_error' => null], true, '', []],
+    'no connection' => [['last_error' => 'timeout'], true, '', ['options-general.php?page=siteinel&tab=connection']],
+    'plan ended' => [['status' => 'canceled'], true, '', ['options-general.php?page=siteinel&tab=connection']],
+    'old errors of an account that is gone' => [['status' => 'canceled', 'last_error' => 'timeout'], false, '', []],
+    'page cache' => [[], false, 'Not writable.', ['options-general.php?page=siteinel&tab=connection#siteinel-cache']],
+]);
+
+test('a plan that ended is not promised updates', function (?string $status, bool $promised): void {
+    $GLOBALS['siteinel_test_options']['siteinel_sync_status'] = ['plan' => 'scout', 'status' => $status, 'last_pull_at' => 1_700_000_000];
+    Config::write(['enabled' => true]);
+
+    expect(str_contains(settingsTab('overview'), 'New versions arrive as soon as they are published.'))->toBe($promised);
+})->with([['active', true], [null, true], ['canceled', false]]);
+
+test('the overview does not call a site guarded when the gate is off', function (bool $enabled): void {
+    Config::write(['enabled' => $enabled]);
+    try {
+        $html = settingsTab('overview');
+        expect(str_contains($html, 'Your site is guarded'))->toBe($enabled)->and(str_contains($html, 'Your site is not guarded'))->toBe(! $enabled);
+    } finally {
+        Config::write(['enabled' => true]);
+    }
+})->with([true, false]);
 
 test('the owner gets a privacy text that mentions reports only when the site sends them', function (bool $connected): void {
     $text = '';

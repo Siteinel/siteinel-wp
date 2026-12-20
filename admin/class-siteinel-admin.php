@@ -87,6 +87,9 @@ class Siteinel_Admin {
 		}
 
 		wp_enqueue_script( $this->siteinel, plugin_dir_url( __FILE__ ) . 'js/siteinel-activity.js', array(), $this->version, true );
+		if ( 'settings_page_siteinel' === $hook_suffix ) {
+			wp_enqueue_script( $this->siteinel . '-settings', plugin_dir_url( __FILE__ ) . 'js/siteinel-settings.js', array(), $this->version, true );
+		}
 	}
 
 	/**
@@ -112,6 +115,97 @@ class Siteinel_Admin {
 			'siteinel',
 			array( $this, 'render_settings_page' )
 		);
+	}
+
+	/**
+	 * Tabs of the settings screen: key => label.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function tabs() {
+		return array(
+			'overview'   => __( 'Overview', 'siteinel' ),
+			'protection' => __( 'Protection', 'siteinel' ),
+			'connection' => __( 'Connection', 'siteinel' ),
+		);
+	}
+
+	/**
+	 * The open tab.
+	 *
+	 * @return string
+	 */
+	public static function tab() {
+		$tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+
+		return isset( self::tabs()[ $tab ] ) ? $tab : 'overview';
+	}
+
+	/**
+	 * Address of a tab.
+	 *
+	 * @param string $tab    Tab key.
+	 * @param string $anchor Optional id to jump to.
+	 * @return string
+	 */
+	public static function url( $tab = 'overview', $anchor = '' ) {
+		return admin_url( 'options-general.php?page=siteinel' . ( 'overview' === $tab ? '' : '&tab=' . $tab ) . ( '' === $anchor ? '' : '#' . $anchor ) );
+	}
+
+	/**
+	 * Plan name as people know it.
+	 *
+	 * @param string $plan Plan slug.
+	 * @return string
+	 */
+	public static function plan_label( $plan ) {
+		$names = array(
+			'free_account' => __( 'Free plan', 'siteinel' ),
+			'scout'        => 'Scout',
+			'guardian'     => 'Guardian',
+			'sentinel'     => 'Sentinel',
+		);
+
+		return $names[ $plan ] ?? ( in_array( $plan, array( '', 'no_account' ), true ) ? __( 'unknown plan', 'siteinel' ) : $plan );
+	}
+
+	/**
+	 * A moment as "5 minutes ago".
+	 *
+	 * @param mixed $time Unix time, or null.
+	 * @return string
+	 */
+	public static function ago( $time ) {
+		/* translators: %s: human time diff */
+		return is_int( $time ) && $time > 0 ? sprintf( __( '%s ago', 'siteinel' ), human_time_diff( $time ) ) : __( 'never', 'siteinel' );
+	}
+
+	/**
+	 * What the owner should look at, as rows for the overview.
+	 *
+	 * @param array<string, mixed> $sync  Sync status.
+	 * @param string               $cache Cache notice, or ''.
+	 * @return list<array{text: string, url: string, label: string}>
+	 */
+	public static function attention( array $sync, $cache ) {
+		$rows    = array();
+		$details = __( 'Details', 'siteinel' );
+		if ( get_option( 'siteinel_connected' ) ) {
+			if ( ! empty( $sync['last_error'] ) ) {
+				$rows[] = array( 'text' => __( 'The last connection to Siteinel failed. Protection keeps running on the local list.', 'siteinel' ), 'url' => self::url( 'connection' ), 'label' => $details );
+			}
+			if ( ! empty( $sync['status'] ) && 'active' !== $sync['status'] ) {
+				$rows[] = array( 'text' => __( 'Your Siteinel plan is not active.', 'siteinel' ), 'url' => self::url( 'connection' ), 'label' => $details );
+			}
+		}
+		if ( '' !== Siteinel_Honeypot::missing_robots_lines() ) {
+			$rows[] = array( 'text' => __( 'Your site has its own robots.txt file, so Siteinel cannot add the decoys to it. Add a few lines yourself.', 'siteinel' ), 'url' => self::url( 'protection', 'siteinel-honeypot' ), 'label' => __( 'Show the lines', 'siteinel' ) );
+		}
+		if ( '' !== $cache ) {
+			$rows[] = array( 'text' => $cache, 'url' => self::url( 'connection', 'siteinel-cache' ), 'label' => $details );
+		}
+
+		return $rows;
 	}
 
 	/**

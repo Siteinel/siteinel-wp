@@ -4,7 +4,7 @@ Tags: security, ai, bots, crawler, captcha
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,11 +118,16 @@ No. `wp-admin`, `wp-login.php` and `wp-cron.php` are never gated (`admin-ajax.ph
 
 == Screenshots ==
 
-1. What Siteinel did: visits suspected, challenged and blocked. Example numbers.
-2. Protection settings: choose what AI bots may read.
+1. Overview: whether your site is guarded, and what Siteinel did. Example numbers.
+2. Protection: choose what AI bots may read, and what happens to bots that hide.
 3. The quick check a suspected visitor gets. A person can pass it.
 
 == Changelog ==
+
+= 1.1.0 =
+* New settings screen with three tabs. Overview: whether your site is guarded, what needs attention, and AI visits. Protection: every setting, grouped by what it does. Connection: account, updates and page cache.
+* The AI visits box shows the numbers of the period you choose, together with the graph.
+* Says when protection settings are not saved yet, and warns before you block web search engines.
 
 = 1.0.2 =
 * The AI visits box also shows how many requests were checked and how many passed. On the dashboard it is at the top, unless you have arranged your boxes.

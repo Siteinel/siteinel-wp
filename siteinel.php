@@ -16,7 +16,7 @@
  * Plugin Name:       Siteinel
  * Plugin URI:        https://siteinel.app/
  * Description:       Block and challenge AI bots before they read your site. A service by Excellent InGenuity LLC.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      8.4
  * Author:            Excellent InGenuity LLC
@@ -36,7 +36,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Currently plugin version.
  * Uses SemVer - https://semver.org
  */
-define( 'SITEINEL_VERSION', '1.0.2' );
+define( 'SITEINEL_VERSION', '1.1.0' );
 
 /**
  * The code that runs during plugin activation.

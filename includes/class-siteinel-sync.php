@@ -268,7 +268,7 @@ class Siteinel_Sync {
 		if ( $ok ) {
 			self::pull_list( true );
 		}
-		wp_safe_redirect( add_query_arg( 'siteinel_refreshed', $ok ? '1' : '0', admin_url( 'options-general.php?page=siteinel' ) ) );
+		wp_safe_redirect( add_query_arg( 'siteinel_refreshed', $ok ? '1' : '0', admin_url( 'options-general.php?page=siteinel&tab=connection' ) ) );
 		exit;
 	}
 

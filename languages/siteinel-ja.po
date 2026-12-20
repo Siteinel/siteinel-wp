@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Siteinel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:19-0700\n"
+"POT-Creation-Date: 2026-12-20 06:31-0700\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: Siteinel\n"
 "Language-Team: Japanese\n"
@@ -14,418 +14,783 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: admin/class-siteinel-admin.php:105 admin/class-siteinel-admin.php:106
+#: admin/class-siteinel-admin.php:112 admin/class-siteinel-admin.php:113
 msgid "Siteinel"
 msgstr "Siteinel"
 
-#: admin/class-siteinel-admin.php:152
-msgid "Enter a setup code to connect."
-msgstr "接続するにはセットアップコードを入力してください。"
+#: admin/class-siteinel-admin.php:127
+msgid "Overview"
+msgstr "概要"
 
-#: admin/class-siteinel-admin.php:157
-msgid "That is not a setup code. It looks like BCDF-2345."
-msgstr "これはセットアップコードではありません。セットアップコードは BCDF-2345 のような形式です。"
+#: admin/class-siteinel-admin.php:128
+msgid "Protection"
+msgstr "保護"
+
+#: admin/class-siteinel-admin.php:129
+msgid "Connection"
+msgstr "接続"
 
 #: admin/class-siteinel-admin.php:163
-msgid "Could not determine this site hostname."
-msgstr "このサイトのホスト名を特定できませんでした。"
+msgid "Free plan"
+msgstr "無料プラン"
 
-#: admin/class-siteinel-admin.php:197
-msgid "Connected to Siteinel."
-msgstr "Siteinel に接続しました。"
-
-#: admin/partials/siteinel-activity.php:20
-msgid "Visits"
-msgstr "訪問"
-
-#: admin/partials/siteinel-activity.php:38
-msgid "No suspected AI visits in the last 30 days."
-msgstr "過去30日間に AI の疑いがある訪問はありません。"
-
-#: admin/partials/siteinel-activity.php:40
-msgid "Period shown in the graph"
-msgstr "グラフに表示する期間"
-
-#: admin/partials/siteinel-activity.php:46
-msgid "Show the graph as a table"
-msgstr "グラフを表として表示"
-
-#: admin/partials/siteinel-activity.php:48
-msgid "Suspected: every request that looked like AI or a bot. Challenged and blocked are part of it: the ones that got a captcha, or 403 Forbidden."
-msgstr "疑わしい：AI またはボットと思われるすべてのリクエストです。チャレンジとブロックはその一部で、それぞれ CAPTCHA が表示されたもの、403 Forbidden が返されたものです。"
-
-#: admin/partials/siteinel-admin-display.php:42
-msgid "AI visits"
-msgstr "AI の訪問"
-
-#: admin/partials/siteinel-admin-display.php:47
-msgid "Get updates with a free Siteinel account"
-msgstr "無料の Siteinel アカウントで更新を受け取る"
-
-#: admin/partials/siteinel-admin-display.php:48
-msgid "Without an account, Siteinel protects you with the list of AI companies bundled in this release only. A free account updates that list once a year and lets your site help flag new crawlers. Paid plans add the AI crawlers of big platforms such as Meta and Google, frequent updates, push delivery and stronger challenges."
-msgstr "アカウントがない場合、Siteinel はこのリリースに同梱された AI 企業のリストのみで保護します。無料アカウントではこのリストが年1回更新され、サイトが新しいクローラーの検出に協力できるようになります。有料プランでは、Meta や Google などの大手プラットフォームの AI クローラー、頻繁な更新、プッシュ配信、より強力なチャレンジが追加されます。"
-
-#: admin/partials/siteinel-admin-display.php:50
-msgid "Create a free account"
-msgstr "無料アカウントを作成"
-
-#: admin/partials/siteinel-admin-display.php:54
-msgid "Not now"
-msgstr "後で"
-
-#. translators: 1: hostname, 2: plan slug
-#: admin/partials/siteinel-admin-display.php:66
-#, php-format
-msgid "Connected as %1$s (%2$s)."
-msgstr "%1$s として接続済み（%2$s）。"
-
-#: admin/partials/siteinel-admin-display.php:68
+#: admin/class-siteinel-admin.php:169
 msgid "unknown plan"
 msgstr "不明なプラン"
 
-#: admin/partials/siteinel-admin-display.php:72
-msgid "Open your Siteinel account"
-msgstr "Siteinel アカウントを開く"
-
-#: admin/partials/siteinel-admin-display.php:72
-#: admin/partials/siteinel-admin-display.php:154
-msgid "(opens in a new tab)"
-msgstr "（新しいタブで開きます）"
-
 #. translators: %s: human time diff
-#: admin/partials/siteinel-admin-display.php:81
+#: admin/class-siteinel-admin.php:180
 #, php-format
 msgid "%s ago"
 msgstr "%s前"
 
-#: admin/partials/siteinel-admin-display.php:81
+#: admin/class-siteinel-admin.php:180
 msgid "never"
 msgstr "なし"
 
-#: admin/partials/siteinel-admin-display.php:86
-msgid "Account refreshed."
-msgstr "アカウント情報を更新しました。"
+#: admin/class-siteinel-admin.php:192
+#: admin/partials/siteinel-tab-overview.php:111
+msgid "Details"
+msgstr "詳細"
 
-#: admin/partials/siteinel-admin-display.php:88
-msgid "Could not reach Siteinel. Protection keeps running on the local list."
-msgstr "Siteinel に接続できませんでした。保護はローカルのリストで引き続き動作します。"
+#: admin/class-siteinel-admin.php:195
+msgid ""
+"The last connection to Siteinel failed. Protection keeps running on the "
+"local list."
+msgstr ""
+"前回の Siteinel への接続に失敗しました。保護はローカルのリストで継続します。"
 
-#: admin/partials/siteinel-admin-display.php:91
-msgid "Sync"
-msgstr "同期"
+#: admin/class-siteinel-admin.php:198
+msgid "Your Siteinel plan is not active."
+msgstr "Siteinel プランが有効ではありません。"
 
-#: admin/partials/siteinel-admin-display.php:94
-msgid "Plan"
-msgstr "プラン"
+#: admin/class-siteinel-admin.php:202
+msgid ""
+"Your site has its own robots.txt file, so Siteinel cannot add the decoys to "
+"it. Add a few lines yourself."
+msgstr ""
+"サイトに独自の robots.txt ファイルがあるため、Siteinel はおとりを追記できませ"
+"ん。数行をご自身で追加してください。"
 
-#: admin/partials/siteinel-admin-display.php:95
-msgid "IP and user agent list version"
-msgstr "IP と User-Agent リストのバージョン"
+#: admin/class-siteinel-admin.php:202
+msgid "Show the lines"
+msgstr "追加する行を表示"
 
-#: admin/partials/siteinel-admin-display.php:95
-msgid "bundled baseline"
-msgstr "同梱の基本リスト"
+#: admin/class-siteinel-admin.php:248
+msgid "Enter a setup code to connect."
+msgstr "接続するにはセットアップコードを入力してください。"
 
-#: admin/partials/siteinel-admin-display.php:96
-msgid "Last list pull"
-msgstr "最終リスト取得"
+#: admin/class-siteinel-admin.php:253
+msgid "That is not a setup code. It looks like BCDF-2345."
+msgstr ""
+"これはセットアップコードではありません。セットアップコードは BCDF-2345 のよう"
+"な形式です。"
 
-#: admin/partials/siteinel-admin-display.php:97
-msgid "Last push received"
-msgstr "最終プッシュ受信"
+#: admin/class-siteinel-admin.php:259
+msgid "Could not determine this site hostname."
+msgstr "このサイトのホスト名を特定できませんでした。"
 
-#: admin/partials/siteinel-admin-display.php:98
-msgid "Last behavior report"
-msgstr "最終行動レポート"
+#: admin/class-siteinel-admin.php:293
+msgid "Connected to Siteinel."
+msgstr "Siteinel に接続しました。"
 
-#: admin/partials/siteinel-admin-display.php:99
-msgid "Account checked"
-msgstr "アカウント確認日時"
+#: admin/partials/siteinel-activity.php:20
+msgid "AI visits"
+msgstr "AI の訪問"
 
-#: admin/partials/siteinel-admin-display.php:101
-msgid "Last behavior report error"
-msgstr "最終行動レポートのエラー"
+#: admin/partials/siteinel-activity.php:21
+msgid "Period"
+msgstr "期間"
 
-#: admin/partials/siteinel-admin-display.php:104
-msgid "Last connection error"
-msgstr "最終接続エラー"
+#: admin/partials/siteinel-activity.php:42
+msgid "No suspected AI visits in the last 30 days."
+msgstr "過去30日間に AI の疑いがある訪問はありません。"
 
-#: admin/partials/siteinel-admin-display.php:111
-msgid "Refresh account"
-msgstr "アカウント情報を更新"
+#: admin/partials/siteinel-activity.php:47
+msgid "What the numbers mean"
+msgstr "数値の意味"
 
-#: admin/partials/siteinel-admin-display.php:118
-msgid "Push delivery"
-msgstr "プッシュ配信"
+#: admin/partials/siteinel-activity.php:49
+msgid ""
+"Checked: every request Siteinel looked at. Passed: the ones it let through, "
+"also when they were suspected. Pages that a CDN answers itself are not "
+"counted."
+msgstr ""
+"確認済み：Siteinel が確認したすべてのリクエストです。通過：疑わしいものも含め"
+"て通したリクエストです。CDN が直接返したページは数えません。"
 
-#: admin/partials/siteinel-admin-display.php:120
-msgid "Paid plans receive list updates by signed push to this site. The test asks Siteinel to send one now and reports what happened. It never changes your other plugins or firewall settings."
-msgstr "有料プランでは、署名付きプッシュでこのサイトにリスト更新が届きます。テストでは Siteinel に今すぐ1件送信するよう依頼し、結果を表示します。他のプラグインやファイアウォールの設定が変更されることはありません。"
+#. translators: %s: date
+#: admin/partials/siteinel-activity.php:54
+#, php-format
+msgid "Checked and passed visits are counted since %s."
+msgstr "確認済みと通過の件数は %s から数えています。"
 
-#: admin/partials/siteinel-admin-display.php:125
-msgid "Push received. Updates will reach this site as soon as they are published."
-msgstr "プッシュを受信しました。更新は公開され次第、このサイトに届きます。"
+#: admin/partials/siteinel-activity.php:59
+msgid ""
+"Suspected: every request that looked like AI or a bot. Challenged and "
+"blocked are part of it: the ones that got a captcha, or 403 Forbidden."
+msgstr ""
+"疑わしい：AI またはボットと思われるすべてのリクエストです。チャレンジとブロッ"
+"クはその一部で、それぞれ CAPTCHA が表示されたもの、403 Forbidden が返されたも"
+"のです。"
 
-#: admin/partials/siteinel-admin-display.php:127
-msgid "The test push did not get through."
-msgstr "テストプッシュが届きませんでした。"
+#: admin/partials/siteinel-activity.php:62
+msgid "Show the graph as a table"
+msgstr "グラフを表として表示"
 
-#: admin/partials/siteinel-admin-display.php:130
-msgid "How to allow Siteinel pushes"
-msgstr "Siteinel のプッシュを許可する方法"
+#: admin/partials/siteinel-admin-display.php:33
+#: admin/partials/siteinel-tab-overview.php:137
+msgid "No account"
+msgstr "アカウントなし"
 
-#: admin/partials/siteinel-admin-display.php:135
-msgid "Allow requests from these Siteinel addresses to the push route:"
-msgstr "次の Siteinel のアドレスからプッシュ用ルートへのリクエストを許可してください："
+#: admin/partials/siteinel-admin-display.php:34
+msgid "Open your Siteinel account"
+msgstr "Siteinel アカウントを開く"
 
-#: admin/partials/siteinel-admin-display.php:138
-msgid "Need a hand? Priority setup help is included with Guardian and Sentinel."
-msgstr "お困りですか？Guardian と Sentinel には優先セットアップサポートが含まれています。"
+#: admin/partials/siteinel-admin-display.php:34
+msgid "Sign in"
+msgstr "ログイン"
 
-#: admin/partials/siteinel-admin-display.php:145
-msgid "Send a test push"
-msgstr "テストプッシュを送信"
+#: admin/partials/siteinel-admin-display.php:34
+#: admin/partials/siteinel-tab-connection.php:78
+#: admin/partials/siteinel-tab-overview.php:71
+msgid "(opens in a new tab)"
+msgstr "（新しいタブで開きます）"
 
-#: admin/partials/siteinel-admin-display.php:148
-msgid "Your plan pulls updates on its schedule. Push delivery comes with the paid plans."
-msgstr "現在のプランでは、スケジュールに沿って更新を取得します。プッシュ配信は有料プランで利用できます。"
+#: admin/partials/siteinel-admin-display.php:51
+msgid ""
+"Siteinel does not track your visitors and sets no tracking cookies, also not "
+"for the behavior check."
+msgstr ""
+"Siteinel は訪問者を追跡せず、トラッキング Cookie も設定しません。行動チェック"
+"でも同様です。"
 
-#: admin/partials/siteinel-admin-display.php:151
-msgid "Enter the one-time setup code from your Siteinel account (Domains → Setup code). Codes expire in 24 hours."
-msgstr "Siteinel アカウントで発行した1回限りのセットアップコード（ドメイン → セットアップコード）を入力してください。コードの有効期限は24時間です。"
+#: admin/partials/siteinel-admin-display.php:52
+msgid "Privacy policy"
+msgstr "プライバシーポリシー"
 
-#: admin/partials/siteinel-admin-display.php:153
-msgid "No account yet? Siteinel works without one."
-msgstr "アカウントをお持ちでなくても、Siteinel は動作します。"
+#: admin/partials/siteinel-admin-display.php:54
+msgid "Suggested text for your own policy"
+msgstr "ご自身のポリシー用の推奨文"
 
-#: admin/partials/siteinel-admin-display.php:154
-msgid "Get an account"
-msgstr "アカウントを取得"
+#. translators: %s: hostname
+#: admin/partials/siteinel-setup-code.php:20
+#, php-format
+msgid "Setup code for %s"
+msgstr "%s のセットアップコード"
 
-#: admin/partials/siteinel-admin-display.php:163
-msgid "Setup code"
-msgstr "セットアップコード"
-
-#: admin/partials/siteinel-admin-display.php:166
-msgid "This site is connected. Press Reconnect to enter a new code."
-msgstr "このサイトは接続済みです。新しいコードを入力するには「再接続」を押してください。"
-
-#: admin/partials/siteinel-admin-display.php:166
-msgid "Code from your Siteinel account, such as BCDF-2345."
-msgstr "Siteinel アカウントで発行したコード（例：BCDF-2345）。"
-
-#: admin/partials/siteinel-admin-display.php:170
-msgid "This site"
-msgstr "このサイト"
-
-#: admin/partials/siteinel-admin-display.php:177
-msgid "Reconnect"
-msgstr "再接続"
-
-#: admin/partials/siteinel-admin-display.php:179
+#: admin/partials/siteinel-setup-code.php:25
 msgid "Connect"
 msgstr "接続"
 
-#: admin/partials/siteinel-admin-display.php:181
+#: admin/partials/siteinel-setup-code.php:27
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: admin/partials/siteinel-admin-display.php:188
-msgid "Protection"
-msgstr "保護"
+#: admin/partials/siteinel-setup-code.php:30
+msgid "Code from your Siteinel account, such as BCDF-2345."
+msgstr "Siteinel アカウントで発行したコード（例：BCDF-2345）。"
 
-#: admin/partials/siteinel-admin-display.php:193
-msgid "URLs closed to AI bots"
-msgstr "AI ボットに閉じる URL"
+#: admin/partials/siteinel-tab-connection.php:25
+msgid "Siteinel drop-in installed"
+msgstr "Siteinel のドロップインをインストール済み"
 
-#: admin/partials/siteinel-admin-display.php:196
-msgid "Bots that identify themselves as AI (GPTBot, ClaudeBot, PerplexityBot and others) always get 403 Forbidden on these URLs. One rule per line, written as in robots.txt: \"/\" is the whole site, \"/members/\" is that section, \"/*.pdf$\" is every PDF. Leave empty to turn this check off. Posts on these URLs are also kept out of feeds, search, archives and the REST API for these bots."
-msgstr "AI を名乗るボット（GPTBot、ClaudeBot、PerplexityBot など）は、これらの URL で常に 403 Forbidden を受け取ります。1行に1ルールを robots.txt と同じ形式で記述します。\"/\" はサイト全体、\"/members/\" はそのセクション、\"/*.pdf$\" はすべての PDF です。空欄にするとこのチェックはオフになります。これらの URL 上の投稿は、これらのボットに対してフィード、検索、アーカイブ、REST API からも除外されます。"
+#: admin/partials/siteinel-tab-connection.php:26
+msgid "Siteinel runs before your cache plugin"
+msgstr "Siteinel はキャッシュプラグインより先に実行されます"
 
-#: admin/partials/siteinel-admin-display.php:200
-msgid "URLs open to AI bots"
-msgstr "AI ボットに開放する URL"
+#: admin/partials/siteinel-tab-connection.php:27
+msgid "Owned by another plugin; Siteinel could not add its check"
+msgstr ""
+"別のプラグインが使用中のため、Siteinel はチェックを追加できませんでした"
 
-#: admin/partials/siteinel-admin-display.php:203
-msgid "Exceptions: pages, routes or API endpoints AI bots may use, for example \"/blog/\" or \"/wp-json/wp/v2/posts\". When a URL matches both lists, the longer rule wins. Addresses listed for bad behavior are still challenged here."
-msgstr "例外：AI ボットが利用できるページ、ルート、API エンドポイント（例：\"/blog/\" や \"/wp-json/wp/v2/posts\"）。URL が両方のリストに一致する場合は、長い方のルールが優先されます。不正な行動で登録されたアドレスは、ここでもチャレンジされます。"
+#: admin/partials/siteinel-tab-connection.php:28
+msgid "Not needed: no page cache found"
+msgstr "不要：ページキャッシュが見つかりません"
 
-#: admin/partials/siteinel-admin-display.php:207
+#: admin/partials/siteinel-tab-connection.php:32
+msgid "Account refreshed."
+msgstr "アカウント情報を更新しました。"
+
+#: admin/partials/siteinel-tab-connection.php:34
+msgid "Could not reach Siteinel. Protection keeps running on the local list."
+msgstr ""
+"Siteinel に接続できませんでした。保護はローカルのリストで引き続き動作します。"
+
+#. translators: %s: hostname
+#: admin/partials/siteinel-tab-connection.php:45
+#, php-format
+msgid "Connected as %s"
+msgstr "%s として接続済み"
+
+#: admin/partials/siteinel-tab-connection.php:51
+msgid "Account checked"
+msgstr "アカウント確認日時"
+
+#: admin/partials/siteinel-tab-connection.php:58
+msgid "Refresh account"
+msgstr "アカウント情報を更新"
+
+#: admin/partials/siteinel-tab-connection.php:61
+msgid "Reconnect"
+msgstr "再接続"
+
+#: admin/partials/siteinel-tab-connection.php:74
+msgid "Connect your account"
+msgstr "アカウントを接続"
+
+#: admin/partials/siteinel-tab-connection.php:75
+#: admin/partials/siteinel-tab-overview.php:96
+msgid ""
+"Enter the one-time setup code from your Siteinel account (Domains → Setup "
+"code). Codes expire in 24 hours."
+msgstr ""
+"Siteinel アカウントで発行した1回限りのセットアップコード（ドメイン → セット"
+"アップコード）を入力してください。コードの有効期限は24時間です。"
+
+#: admin/partials/siteinel-tab-connection.php:77
+msgid "No account yet? Siteinel works without one."
+msgstr "アカウントをお持ちでなくても、Siteinel は動作します。"
+
+#: admin/partials/siteinel-tab-connection.php:78
+msgid "Get an account"
+msgstr "アカウントを取得"
+
+#: admin/partials/siteinel-tab-connection.php:88
+msgid "Sync"
+msgstr "同期"
+
+#: admin/partials/siteinel-tab-connection.php:91
+msgid "IP and user agent list version"
+msgstr "IP と User-Agent リストのバージョン"
+
+#: admin/partials/siteinel-tab-connection.php:91
+msgid "bundled baseline"
+msgstr "同梱の基本リスト"
+
+#: admin/partials/siteinel-tab-connection.php:92
+#: admin/partials/siteinel-tab-overview.php:58
+msgid "Last list pull"
+msgstr "最終リスト取得"
+
+#: admin/partials/siteinel-tab-connection.php:93
+#: admin/partials/siteinel-tab-overview.php:59
+msgid "Last push received"
+msgstr "最終プッシュ受信"
+
+#: admin/partials/siteinel-tab-connection.php:94
+#: admin/partials/siteinel-tab-overview.php:60
+msgid "Last behavior report"
+msgstr "最終行動レポート"
+
+#: admin/partials/siteinel-tab-connection.php:96
+msgid "Last behavior report error"
+msgstr "最終行動レポートのエラー"
+
+#: admin/partials/siteinel-tab-connection.php:99
+msgid "Last connection error"
+msgstr "最終接続エラー"
+
+#: admin/partials/siteinel-tab-connection.php:102
+msgid "Key id"
+msgstr "キー ID"
+
+#: admin/partials/siteinel-tab-connection.php:110
+msgid "Page cache"
+msgstr "ページキャッシュ"
+
+#: admin/partials/siteinel-tab-connection.php:113
+msgid "Early check (must-use loader)"
+msgstr "早期チェック（must-use ローダー）"
+
+#: admin/partials/siteinel-tab-connection.php:113
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Installed"
+msgstr "インストール済み"
+
+#: admin/partials/siteinel-tab-connection.php:113
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Not installed"
+msgstr "未インストール"
+
+#: admin/partials/siteinel-tab-connection.php:114
+msgid "advanced-cache.php"
+msgstr "advanced-cache.php"
+
+#: admin/partials/siteinel-tab-connection.php:115
+msgid "Cache plugin detected"
+msgstr "検出されたキャッシュプラグイン"
+
+#: admin/partials/siteinel-tab-connection.php:115
+msgid "None"
+msgstr "なし"
+
+#: admin/partials/siteinel-tab-connection.php:121
+msgid ""
+"Using Cloudflare or another CDN? See the Siteinel FAQ for the cache bypass "
+"rules."
+msgstr ""
+"Cloudflare などの CDN をお使いの場合は、Siteinel の FAQ でキャッシュバイパス"
+"のルールをご確認ください。"
+
+#: admin/partials/siteinel-tab-connection.php:130
+msgid "Push delivery"
+msgstr "プッシュ配信"
+
+#: admin/partials/siteinel-tab-connection.php:131
+msgid ""
+"Paid plans receive list updates by signed push to this site. The test asks "
+"Siteinel to send one now and reports what happened. It never changes your "
+"other plugins or firewall settings."
+msgstr ""
+"有料プランでは、署名付きプッシュでこのサイトにリスト更新が届きます。テストで"
+"は Siteinel に今すぐ1件送信するよう依頼し、結果を表示します。他のプラグインや"
+"ファイアウォールの設定が変更されることはありません。"
+
+#: admin/partials/siteinel-tab-connection.php:131
+msgid ""
+"Your plan pulls updates on its schedule. Push delivery comes with the paid "
+"plans."
+msgstr ""
+"現在のプランでは、スケジュールに沿って更新を取得します。プッシュ配信は有料プ"
+"ランで利用できます。"
+
+#: admin/partials/siteinel-tab-connection.php:137
+msgid "Send a test push"
+msgstr "テストプッシュを送信"
+
+#: admin/partials/siteinel-tab-connection.php:142
+msgid ""
+"Push received. Updates will reach this site as soon as they are published."
+msgstr "プッシュを受信しました。更新は公開され次第、このサイトに届きます。"
+
+#: admin/partials/siteinel-tab-connection.php:146
+msgid "The test push did not get through."
+msgstr "テストプッシュが届きませんでした。"
+
+#: admin/partials/siteinel-tab-connection.php:149
+msgid "How to allow Siteinel pushes"
+msgstr "Siteinel のプッシュを許可する方法"
+
+#: admin/partials/siteinel-tab-connection.php:153
+msgid "Allow requests from these Siteinel addresses to the push route:"
+msgstr ""
+"次の Siteinel のアドレスからプッシュ用ルートへのリクエストを許可してくださ"
+"い："
+
+#: admin/partials/siteinel-tab-connection.php:155
+msgid ""
+"Need a hand? Priority setup help is included with Guardian and Sentinel."
+msgstr ""
+"お困りですか？Guardian と Sentinel には優先セットアップサポートが含まれていま"
+"す。"
+
+#. translators: %s: directory path
+#: admin/partials/siteinel-tab-overview.php:26
+#: includes/class-siteinel-gate-sync.php:101
+#, php-format
+msgid ""
+"Siteinel is not protecting this site: it cannot write to %s. Make that "
+"folder writable."
+msgstr ""
+"Siteinel はこのサイトを保護していません：%s に書き込めません。そのフォルダを"
+"書き込み可能にしてください。"
+
+#: admin/partials/siteinel-tab-overview.php:28
+msgid ""
+"Siteinel works without an account, with the list of AI companies that came "
+"with this release. Connect an account to keep that list up to date."
+msgstr ""
+"Siteinel はアカウントがなくても、このリリースに同梱された AI 企業のリストで動"
+"作します。リストを最新に保つには、アカウントを接続してください。"
+
+#: admin/partials/siteinel-tab-overview.php:30
+msgid ""
+"The list that came with this release is in use until the first update "
+"arrives."
+msgstr "最初の更新が届くまで、このリリースに同梱されたリストを使用します。"
+
+#. translators: %s: time, such as "5 minutes ago"
+#: admin/partials/siteinel-tab-overview.php:33
+#, php-format
+msgid "The bot list was updated %s."
+msgstr "ボットリストの最終更新：%s。"
+
+#: admin/partials/siteinel-tab-overview.php:34
+msgid "New versions arrive as soon as they are published."
+msgstr "新しいバージョンは公開後すぐに届きます。"
+
+#: admin/partials/siteinel-tab-overview.php:34
+msgid "Your plan pulls updates on its schedule."
+msgstr "ご利用のプランは、スケジュールに沿って更新を取得します。"
+
+#: admin/partials/siteinel-tab-overview.php:39
+#: admin/partials/siteinel-tab-overview.php:46
+msgid "Off"
+msgstr "オフ"
+
+#: admin/partials/siteinel-tab-overview.php:41
+msgid "Closed on some URLs"
+msgstr "一部の URL で閉鎖"
+
+#: admin/partials/siteinel-tab-overview.php:43
+msgid "Closed on the whole site"
+msgstr "サイト全体で閉鎖"
+
+#: admin/partials/siteinel-tab-overview.php:43
+msgid "Closed, with exceptions"
+msgstr "例外を除き閉鎖"
+
+#: admin/partials/siteinel-tab-overview.php:46
+msgid "On"
+msgstr "オン"
+
+#: admin/partials/siteinel-tab-overview.php:50
+msgid "AI bots"
+msgstr "AI ボット"
+
+#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-protection.php:53
 msgid "Confirmed bots"
 msgstr "確認済みのボット"
 
-#: admin/partials/siteinel-admin-display.php:210
-msgid "Show a hard challenge (recommended)"
-msgstr "難しいチャレンジを表示（推奨）"
+#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-overview.php:54
+#: includes/class-siteinel-challenge-preview.php:71
+msgid "Blocked: 403 Forbidden"
+msgstr "ブロック：403 Forbidden"
 
-#: admin/partials/siteinel-admin-display.php:211
-msgid "Block with 403 Forbidden"
-msgstr "403 Forbidden でブロック"
+#: admin/partials/siteinel-tab-overview.php:51
+msgid "Hard challenge"
+msgstr "難しいチャレンジ"
 
-#: admin/partials/siteinel-admin-display.php:213
-msgid "Applies only to addresses Siteinel has confirmed as bots (confidence 95% or more). Other addresses are allowed or challenged, not blocked."
-msgstr "Siteinel がボットと確認したアドレス（信頼度95%以上）にのみ適用されます。その他のアドレスは許可またはチャレンジされ、ブロックはされません。"
-
-#: admin/partials/siteinel-admin-display.php:217
-msgid "Web search engines"
-msgstr "ウェブ検索エンジン"
-
-#: admin/partials/siteinel-admin-display.php:221
-msgid "Block web search engines"
-msgstr "ウェブ検索エンジンをブロック"
-
-#: admin/partials/siteinel-admin-display.php:222
-msgid "Off by default: Google, Bing, Amazon search (Amzn-SearchBot, Amzn-User) and other search engines are let through. When on, they get 403 Forbidden on every URL except robots.txt, and your pages will drop out of search results."
-msgstr "初期設定ではオフです。Google、Bing、Amazon 検索（Amzn-SearchBot、Amzn-User）などの検索エンジンは通過できます。オンにすると、robots.txt 以外のすべての URL で 403 Forbidden が返され、ページは検索結果に表示されなくなります。"
-
-#: admin/partials/siteinel-admin-display.php:226
+#: admin/partials/siteinel-tab-overview.php:52
+#: admin/partials/siteinel-tab-protection.php:61
 msgid "Behavior check"
 msgstr "行動チェック"
 
-#: admin/partials/siteinel-admin-display.php:229
-msgid "Show a captcha to visitors that behave like a bot"
-msgstr "ボットのように振る舞う訪問者に CAPTCHA を表示"
-
-#: admin/partials/siteinel-admin-display.php:230
-msgid "Catches agents that hide behind a normal browser name and an unlisted address: very fast reading, missing browser headers, opening decoys, or a browser driven by software. Adds a small script to your pages that sends four numbers and the page path to your own site. It never reads text, keystrokes or form data."
-msgstr "一般的なブラウザ名と未登録のアドレスの陰に隠れたエージェントを検出します。非常に速い読み込み、ブラウザのヘッダーの欠落、おとりへのアクセス、ソフトウェアで操作されたブラウザなどが対象です。ページに小さなスクリプトを追加し、4つの数値とページのパスをご自身のサイトに送信します。テキスト、キー入力、フォームのデータを読み取ることはありません。"
-
-#: admin/partials/siteinel-admin-display.php:234
+#: admin/partials/siteinel-tab-overview.php:53
+#: admin/partials/siteinel-tab-protection.php:68
 msgid "AI honeypot"
 msgstr "AI ハニーポット"
 
-#: admin/partials/siteinel-admin-display.php:237
-msgid "Serve decoy URLs that only AI agents look for"
-msgstr "AI エージェントだけがアクセスするおとりの URL を提供"
+#: admin/partials/siteinel-tab-overview.php:54
+msgid "Web search engines"
+msgstr "ウェブ検索エンジン"
+
+#: admin/partials/siteinel-tab-overview.php:54
+msgid "Let through"
+msgstr "通過を許可"
+
+#: admin/partials/siteinel-tab-overview.php:57
+msgid "Account"
+msgstr "アカウント"
+
+#: admin/partials/siteinel-tab-overview.php:59
+#: admin/partials/siteinel-tab-overview.php:139
+msgid "Paid plans"
+msgstr "有料プラン"
+
+#: admin/partials/siteinel-tab-overview.php:61
+msgid "Early check"
+msgstr "早期チェック"
+
+#: admin/partials/siteinel-tab-overview.php:67
+msgid "Your site is guarded"
+msgstr "サイトは保護されています"
+
+#: admin/partials/siteinel-tab-overview.php:67
+msgid "Your site is not guarded"
+msgstr "サイトは保護されていません"
+
+#: admin/partials/siteinel-tab-overview.php:71
+msgid "Create a free account"
+msgstr "無料アカウントを作成"
+
+#: admin/partials/siteinel-tab-overview.php:73
+#: admin/partials/siteinel-tab-protection.php:87
+msgid "See what a bot sees"
+msgstr "ボットに見える画面を確認"
+
+#: admin/partials/siteinel-tab-overview.php:74
+msgid "Change protection"
+msgstr "保護を変更"
+
+#: admin/partials/siteinel-tab-overview.php:95
+msgid "Already have an account?"
+msgstr "すでにアカウントをお持ちですか？"
+
+#: admin/partials/siteinel-tab-overview.php:111
+msgid "Change"
+msgstr "変更"
+
+#: admin/partials/siteinel-tab-overview.php:125
+msgid "What an account adds"
+msgstr "アカウントで追加される機能"
+
+#: admin/partials/siteinel-tab-overview.php:129
+msgid "Not now"
+msgstr "後で"
+
+#: admin/partials/siteinel-tab-overview.php:138
+msgid "Free account"
+msgstr "無料アカウント"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Bot list"
+msgstr "ボットリスト"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Comes with each release"
+msgstr "各リリースに同梱"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Updated once a year"
+msgstr "年 1 回更新"
+
+#: admin/partials/siteinel-tab-overview.php:143
+msgid "Updated often, sent by push"
+msgstr "頻繁に更新、プッシュで配信"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "AI crawlers"
+msgstr "AI クローラー"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "AI companies"
+msgstr "AI 企業"
+
+#: admin/partials/siteinel-tab-overview.php:144
+msgid "Also big platforms such as Meta and Google"
+msgstr "Meta や Google などの大手プラットフォームも対象"
+
+#: admin/partials/siteinel-tab-overview.php:145
+msgid "Challenge"
+msgstr "チャレンジ"
+
+#: admin/partials/siteinel-tab-overview.php:145
+#: includes/class-siteinel-challenge-preview.php:55
+msgid "Basic captcha"
+msgstr "基本 CAPTCHA"
+
+#: admin/partials/siteinel-tab-overview.php:145
+msgid "Dynamic: light, medium and hard"
+msgstr "動的：軽・中・難"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "Helps flag new crawlers"
+msgstr "新しいクローラーの報告に協力"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "No"
+msgstr "いいえ"
+
+#: admin/partials/siteinel-tab-overview.php:146
+msgid "Yes"
+msgstr "はい"
+
+#: admin/partials/siteinel-tab-protection.php:34
+msgid "AI bots that say who they are"
+msgstr "名乗る AI ボット"
+
+#: admin/partials/siteinel-tab-protection.php:35
+msgid ""
+"GPTBot, ClaudeBot, PerplexityBot and others. Write one rule per line, as in "
+"robots.txt. When a URL matches both lists, the longer rule wins."
+msgstr ""
+"GPTBot、ClaudeBot、PerplexityBot など。robots.txt と同じ書き方で、1 行に 1 つ"
+"のルールを入力します。URL が両方のリストに一致する場合は、長いルールが優先さ"
+"れます。"
+
+#: admin/partials/siteinel-tab-protection.php:38
+msgid "URLs closed to AI bots"
+msgstr "AI ボットに閉じる URL"
+
+#: admin/partials/siteinel-tab-protection.php:40
+msgid ""
+"They always get 403 Forbidden here: \"/\" is the whole site, \"/members/\" "
+"is that section, \"/*.pdf$\" is every PDF. Posts on these URLs are also kept "
+"out of feeds, search, archives and the REST API for these bots. Leave empty "
+"to turn this check off."
+msgstr ""
+"ここでは常に 403 Forbidden を返します：\"/\" はサイト全体、\"/members/\" はそ"
+"のセクション、\"/*.pdf$\" はすべての PDF です。これらの URL の投稿は、該当"
+"ボットに対してフィード、検索、アーカイブ、REST API からも除外されます。空欄に"
+"するとこのチェックは無効になります。"
+
+#: admin/partials/siteinel-tab-protection.php:43
+msgid "URLs open to AI bots"
+msgstr "AI ボットに開放する URL"
+
+#: admin/partials/siteinel-tab-protection.php:45
+msgid ""
+"Exceptions: pages, routes or API endpoints they may use, for example \"/blog/"
+"\" or \"/wp-json/wp/v2/posts\". Addresses listed for bad behavior are still "
+"challenged here."
+msgstr ""
+"例外：利用を許可するページ、ルート、API エンドポイントです。例：\"/blog/\"、"
+"\"/wp-json/wp/v2/posts\"。不正な動作で登録されたアドレスには、ここでもチャレ"
+"ンジが表示されます。"
+
+#: admin/partials/siteinel-tab-protection.php:51
+msgid "Bots that hide"
+msgstr "身元を隠すボット"
+
+#: admin/partials/siteinel-tab-protection.php:54
+msgid ""
+"Applies only to addresses Siteinel has confirmed as bots (confidence 95% or "
+"more). Other addresses are allowed or challenged, not blocked."
+msgstr ""
+"Siteinel がボットと確認したアドレス（信頼度95%以上）にのみ適用されます。その"
+"他のアドレスは許可またはチャレンジされ、ブロックはされません。"
+
+#: admin/partials/siteinel-tab-protection.php:56
+msgid "Show a hard challenge (recommended)"
+msgstr "難しいチャレンジを表示（推奨）"
+
+#: admin/partials/siteinel-tab-protection.php:56
+msgid "A person listed by mistake can still get in."
+msgstr "誤って登録された人も入ることができます。"
+
+#: admin/partials/siteinel-tab-protection.php:57
+msgid "Block with 403 Forbidden"
+msgstr "403 Forbidden でブロック"
+
+#: admin/partials/siteinel-tab-protection.php:57
+msgid "Nobody at these addresses gets in."
+msgstr "これらのアドレスからは誰も入れません。"
+
+#: admin/partials/siteinel-tab-protection.php:61
+msgid ""
+"Shows a captcha to visitors that behave like a bot: very fast reading, "
+"missing browser headers, opening decoys, or a browser driven by software. "
+"Adds a small script to your pages that sends four numbers and the page path "
+"to your own site. It never reads text, keystrokes or form data."
+msgstr ""
+"ボットのように動作する訪問者にキャプチャを表示します：極端に速い閲覧、ブラウ"
+"ザーヘッダーの欠落、おとりへのアクセス、ソフトウェアで操作されたブラウザーな"
+"ど。4 つの数値とページのパスを自分のサイトに送信する小さなスクリプトをページ"
+"に追加します。テキスト、キー入力、フォームデータを読み取ることはありません。"
 
 #. translators: %s: list of URLs
-#: admin/partials/siteinel-admin-display.php:242
+#: admin/partials/siteinel-tab-protection.php:71
 #, php-format
-msgid "Decoys: %s. They contain nothing real, are closed to crawlers in robots.txt, and never replace a page or file your site already has at that address. With a Siteinel account, agents that open them are reported. URLs you opened to AI above get no decoy."
-msgstr "おとり：%s。実際の内容は含まれず、robots.txt でクローラーに対して閉じられており、サイトにすでにある同じアドレスのページやファイルを置き換えることはありません。Siteinel アカウントがあれば、これらを開いたエージェントが報告されます。上記で AI に開放した URL にはおとりは設置されません。"
+msgid ""
+"Serves decoy URLs that only AI agents look for: %s. They contain nothing "
+"real, are closed to crawlers in robots.txt, and never replace a page or file "
+"of your site. With a Siteinel account, agents that open them are reported. "
+"URLs you opened to AI above get no decoy."
+msgstr ""
+"AI エージェントだけが探すおとり URL を提供します：%s。実際の内容は含まれず、"
+"robots.txt でクローラーに閉じられ、サイトのページやファイルを置き換えることは"
+"ありません。Siteinel アカウントがある場合、開いたエージェントは報告されます。"
+"上で AI に開放した URL におとりは置かれません。"
 
-#: admin/partials/siteinel-admin-display.php:250
-msgid "Your site has its own robots.txt file, which Siteinel does not change. Add these lines to it, so that well-behaved crawlers stay away from the decoys:"
-msgstr "このサイトには独自の robots.txt ファイルがあり、Siteinel はそれを変更しません。行儀の良いクローラーがおとりに近づかないよう、次の行を追加してください："
+#: admin/partials/siteinel-tab-protection.php:78
+msgid ""
+"Your site has its own robots.txt file, which Siteinel does not change. Add "
+"these lines to it, so that well-behaved crawlers stay away from the decoys:"
+msgstr ""
+"このサイトには独自の robots.txt ファイルがあり、Siteinel はそれを変更しませ"
+"ん。行儀の良いクローラーがおとりに近づかないよう、次の行を追加してください："
 
-#: admin/partials/siteinel-admin-display.php:257
-msgid "Dashboard"
-msgstr "ダッシュボード"
+#: admin/partials/siteinel-tab-protection.php:88
+msgid ""
+"Opens a simulated suspected visit in a new tab. You can solve the challenge "
+"yourself. Nothing is recorded and your own access does not change."
+msgstr ""
+"疑わしい訪問をシミュレートして新しいタブで開きます。チャレンジをご自身で解く"
+"こともできます。何も記録されず、ご自身のアクセスも変わりません。"
 
-#: admin/partials/siteinel-admin-display.php:260
-msgid "Show AI visits on the WordPress dashboard"
-msgstr "WordPress のダッシュボードに AI の訪問を表示"
-
-#: admin/partials/siteinel-admin-display.php:264
-msgid "Visitor IP source"
-msgstr "訪問者 IP の取得元"
-
-#: admin/partials/siteinel-admin-display.php:269
-msgid "Direct connection (REMOTE_ADDR)"
-msgstr "直接接続（REMOTE_ADDR）"
-
-#: admin/partials/siteinel-admin-display.php:270
-msgid "Cloudflare (CF-Connecting-IP)"
-msgstr "Cloudflare（CF-Connecting-IP）"
-
-#: admin/partials/siteinel-admin-display.php:271
-msgid "Reverse proxy / load balancer (X-Forwarded-For)"
-msgstr "リバースプロキシ / ロードバランサー（X-Forwarded-For）"
-
-#: admin/partials/siteinel-admin-display.php:272
-msgid "Nginx proxy (X-Real-IP)"
-msgstr "Nginx プロキシ（X-Real-IP）"
-
-#: admin/partials/siteinel-admin-display.php:279
-msgid "Only change this if your site is behind that CDN or proxy. Otherwise visitors could fake their address with the header."
-msgstr "サイトがその CDN やプロキシの背後にある場合にのみ変更してください。そうでない場合、訪問者がヘッダーで自分のアドレスを偽装できてしまいます。"
-
-#: admin/partials/siteinel-admin-display.php:283
-msgid "Save protection settings"
-msgstr "保護設定を保存"
-
-#: admin/partials/siteinel-admin-display.php:286
-msgid "See what a suspected AI visitor sees"
-msgstr "AI の疑いがある訪問者に表示される画面を確認"
-
-#: admin/partials/siteinel-admin-display.php:287
-msgid "Opens a simulated suspected visit in a new tab. You can solve the challenge yourself. Nothing is recorded and your own access does not change."
-msgstr "疑わしい訪問をシミュレートして新しいタブで開きます。チャレンジをご自身で解くこともできます。何も記録されず、ご自身のアクセスも変わりません。"
-
-#: admin/partials/siteinel-admin-display.php:291
+#: admin/partials/siteinel-tab-protection.php:91
 msgid "Response"
 msgstr "対応"
 
 #. translators: %s: challenge level
-#: admin/partials/siteinel-admin-display.php:294
+#: admin/partials/siteinel-tab-protection.php:96
 #, php-format
 msgid "%s (paid plans)"
 msgstr "%s（有料プラン）"
 
-#: admin/partials/siteinel-admin-display.php:297
+#: admin/partials/siteinel-tab-protection.php:99
 msgid "Try it in a new tab"
 msgstr "新しいタブで試す"
 
-#: admin/partials/siteinel-admin-display.php:301
-msgid "Page cache"
-msgstr "ページキャッシュ"
+#: admin/partials/siteinel-tab-protection.php:105
+msgid "Search engines and site setup"
+msgstr "検索エンジンとサイトの設定"
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Early check (must-use loader)"
-msgstr "早期チェック（must-use ローダー）"
+#: admin/partials/siteinel-tab-protection.php:107
+msgid "Block web search engines"
+msgstr "ウェブ検索エンジンをブロック"
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Installed"
-msgstr "インストール済み"
+#: admin/partials/siteinel-tab-protection.php:107
+msgid ""
+"Off by default: Google, Bing, Amazon search (Amzn-SearchBot, Amzn-User) and "
+"other search engines are let through."
+msgstr ""
+"初期設定はオフです。Google、Bing、Amazon 検索（Amzn-SearchBot、Amzn-User）な"
+"どの検索エンジンは通過できます。"
 
-#: admin/partials/siteinel-admin-display.php:304
-msgid "Not installed"
-msgstr "未インストール"
+#: admin/partials/siteinel-tab-protection.php:108
+msgid ""
+"Your pages will drop out of search results: search engines get 403 Forbidden "
+"on every URL except robots.txt."
+msgstr ""
+"ページが検索結果から消えます。検索エンジンには robots.txt 以外のすべての URL "
+"で 403 Forbidden を返します。"
 
-#: admin/partials/siteinel-admin-display.php:305
-msgid "advanced-cache.php"
-msgstr "advanced-cache.php"
+#: admin/partials/siteinel-tab-protection.php:110
+msgid "Show AI visits on the WordPress dashboard"
+msgstr "WordPress のダッシュボードに AI の訪問を表示"
 
-#: admin/partials/siteinel-admin-display.php:308
-msgid "Siteinel drop-in installed"
-msgstr "Siteinel のドロップインをインストール済み"
+#: admin/partials/siteinel-tab-protection.php:110
+msgid "Adds a box with the numbers and the graph."
+msgstr "数値とグラフのボックスを追加します。"
 
-#: admin/partials/siteinel-admin-display.php:309
-msgid "Siteinel runs before your cache plugin"
-msgstr "Siteinel はキャッシュプラグインより先に実行されます"
+#: admin/partials/siteinel-tab-protection.php:113
+msgid "Visitor IP source"
+msgstr "訪問者 IP の取得元"
 
-#: admin/partials/siteinel-admin-display.php:310
-msgid "Owned by another plugin; Siteinel could not add its check"
-msgstr "別のプラグインが使用中のため、Siteinel はチェックを追加できませんでした"
+#: admin/partials/siteinel-tab-protection.php:114
+msgid ""
+"Only change this if your site is behind that CDN or proxy. Otherwise "
+"visitors could fake their address with the header."
+msgstr ""
+"サイトがその CDN やプロキシの背後にある場合にのみ変更してください。そうでない"
+"場合、訪問者がヘッダーで自分のアドレスを偽装できてしまいます。"
 
-#: admin/partials/siteinel-admin-display.php:311
-msgid "Not needed: no page cache found"
-msgstr "不要：ページキャッシュが見つかりません"
+#: admin/partials/siteinel-tab-protection.php:119
+msgid "Direct connection (REMOTE_ADDR)"
+msgstr "直接接続（REMOTE_ADDR）"
 
-#: admin/partials/siteinel-admin-display.php:316
-msgid "Cache plugin detected"
-msgstr "検出されたキャッシュプラグイン"
+#: admin/partials/siteinel-tab-protection.php:120
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr "Cloudflare（CF-Connecting-IP）"
 
-#: admin/partials/siteinel-admin-display.php:316
-msgid "None"
-msgstr "なし"
+#: admin/partials/siteinel-tab-protection.php:121
+msgid "Reverse proxy / load balancer (X-Forwarded-For)"
+msgstr "リバースプロキシ / ロードバランサー（X-Forwarded-For）"
 
-#: admin/partials/siteinel-admin-display.php:323
-msgid "Using Cloudflare or another CDN? See the Siteinel FAQ for the cache bypass rules."
-msgstr "Cloudflare などの CDN をお使いの場合は、Siteinel の FAQ でキャッシュバイパスのルールをご確認ください。"
+#: admin/partials/siteinel-tab-protection.php:122
+msgid "Nginx proxy (X-Real-IP)"
+msgstr "Nginx プロキシ（X-Real-IP）"
 
-#: admin/partials/siteinel-admin-display.php:327
-msgid "Siteinel does not track your visitors and sets no tracking cookies, also not for the behavior check."
-msgstr "Siteinel は訪問者を追跡せず、トラッキング Cookie も設定しません。行動チェックでも同様です。"
+#: admin/partials/siteinel-tab-protection.php:133
+msgid "Everything is saved"
+msgstr "すべて保存されています"
 
-#: admin/partials/siteinel-admin-display.php:328
-msgid "Privacy policy"
-msgstr "プライバシーポリシー"
+#: admin/partials/siteinel-tab-protection.php:133
+msgid "You have unsaved changes"
+msgstr "保存されていない変更があります"
 
-#: admin/partials/siteinel-admin-display.php:330
-msgid "Suggested text for your own policy"
-msgstr "ご自身のポリシー用の推奨文"
+#: admin/partials/siteinel-tab-protection.php:134
+msgid "Undo changes"
+msgstr "変更を元に戻す"
+
+#: admin/partials/siteinel-tab-protection.php:135
+msgid "Save protection settings"
+msgstr "保護設定を保存"
 
 #: includes/class-siteinel-activity.php:35
 msgid "Siteinel: AI visits"
@@ -435,27 +800,36 @@ msgstr "Siteinel：AI の訪問"
 msgid "Siteinel settings"
 msgstr "Siteinel の設定"
 
-#: includes/class-siteinel-activity.php:54
+#: includes/class-siteinel-activity.php:57
 msgid "Suspected"
 msgstr "疑わしい"
 
-#: includes/class-siteinel-activity.php:55
+#: includes/class-siteinel-activity.php:58
 msgid "Challenged"
 msgstr "チャレンジ"
 
-#: includes/class-siteinel-activity.php:56
+#: includes/class-siteinel-activity.php:59
 msgid "Blocked"
 msgstr "ブロック"
 
-#: includes/class-siteinel-activity.php:59
+#: includes/class-siteinel-activity.php:62
+msgid "Checked"
+msgstr "確認済み"
+
+#: includes/class-siteinel-activity.php:63
+msgctxt "visits"
+msgid "Passed"
+msgstr "通過"
+
+#: includes/class-siteinel-activity.php:66
 msgid "24 hours"
 msgstr "24時間"
 
-#: includes/class-siteinel-activity.php:60
+#: includes/class-siteinel-activity.php:67
 msgid "7 days"
 msgstr "7日間"
 
-#: includes/class-siteinel-activity.php:61
+#: includes/class-siteinel-activity.php:68
 msgid "30 days"
 msgstr "30日間"
 
@@ -464,12 +838,16 @@ msgid "Push updates are part of the paid plans."
 msgstr "プッシュ更新は有料プランに含まれます。"
 
 #: includes/class-siteinel-admin-tools.php:61
-msgid "Siteinel could not be reached to start the test. Protection keeps running on the local list."
-msgstr "テストを開始するために Siteinel に接続できませんでした。保護はローカルのリストで引き続き動作します。"
+msgid ""
+"Siteinel could not be reached to start the test. Protection keeps running on "
+"the local list."
+msgstr ""
+"テストを開始するために Siteinel に接続できませんでした。保護はローカルのリス"
+"トで引き続き動作します。"
 
 #: includes/class-siteinel-admin-tools.php:94
 #: includes/class-siteinel-challenge-preview.php:82
-#: includes/class-siteinel-sync.php:264
+#: includes/class-siteinel-sync.php:263
 msgid "You do not have permission to do that."
 msgstr "この操作を行う権限がありません。"
 
@@ -485,10 +863,6 @@ msgstr "Siteinel へのリクエストに失敗しました。"
 msgid "Every minute (Siteinel)"
 msgstr "1分ごと（Siteinel）"
 
-#: includes/class-siteinel-challenge-preview.php:55
-msgid "Basic captcha"
-msgstr "基本 CAPTCHA"
-
 #: includes/class-siteinel-challenge-preview.php:59
 msgid "Dynamic challenge: light"
 msgstr "動的チャレンジ：弱"
@@ -501,53 +875,71 @@ msgstr "動的チャレンジ：中"
 msgid "Dynamic challenge: hard"
 msgstr "動的チャレンジ：強"
 
-#: includes/class-siteinel-challenge-preview.php:71
-msgid "Blocked: 403 Forbidden"
-msgstr "ブロック：403 Forbidden"
-
 #: includes/class-siteinel-challenge-preview.php:114
 msgid "Not part of your plan"
 msgstr "ご利用のプランには含まれていません"
 
 #: includes/class-siteinel-challenge-preview.php:114
-msgid "Dynamic challenges come with the paid plans. Suspected visitors to your site get the basic captcha."
-msgstr "動的チャレンジは有料プランで利用できます。サイトへの疑わしい訪問者には基本 CAPTCHA が表示されます。"
+msgid ""
+"Dynamic challenges come with the paid plans. Suspected visitors to your site "
+"get the basic captcha."
+msgstr ""
+"動的チャレンジは有料プランで利用できます。サイトへの疑わしい訪問者には基本 "
+"CAPTCHA が表示されます。"
 
 #: includes/class-siteinel-challenge-preview.php:117
 msgid "Access denied."
 msgstr "アクセスが拒否されました。"
 
 #: includes/class-siteinel-challenge-preview.php:117
-msgid "This is all a blocked visitor gets: one line of text, with status 403 Forbidden."
-msgstr "ブロックされた訪問者に表示されるのはこれだけです：ステータス 403 Forbidden とともに1行のテキストが返されます。"
+msgid ""
+"This is all a blocked visitor gets: one line of text, with status 403 "
+"Forbidden."
+msgstr ""
+"ブロックされた訪問者に表示されるのはこれだけです：ステータス 403 Forbidden と"
+"ともに1行のテキストが返されます。"
 
 #: includes/class-siteinel-challenge-preview.php:132
 msgid "Not available"
 msgstr "利用できません"
 
 #: includes/class-siteinel-challenge-preview.php:132
-msgid "Siteinel has no configuration on this site yet. Open the settings page once and try again."
-msgstr "このサイトにはまだ Siteinel の設定がありません。設定ページを一度開いてから、もう一度お試しください。"
+msgid ""
+"Siteinel has no configuration on this site yet. Open the settings page once "
+"and try again."
+msgstr ""
+"このサイトにはまだ Siteinel の設定がありません。設定ページを一度開いてから、"
+"もう一度お試しください。"
 
 #: includes/class-siteinel-challenge-preview.php:171
 msgid "Siteinel did not answer"
 msgstr "Siteinel から応答がありませんでした"
 
 #: includes/class-siteinel-challenge-preview.php:171
-msgid "When this happens to a real visitor, your site shows the basic captcha instead, so people always have a way in."
-msgstr "実際の訪問者にこれが起きた場合は、代わりに基本 CAPTCHA が表示されるため、人間の訪問者は必ずアクセスできます。"
+msgid ""
+"When this happens to a real visitor, your site shows the basic captcha "
+"instead, so people always have a way in."
+msgstr ""
+"実際の訪問者にこれが起きた場合は、代わりに基本 CAPTCHA が表示されるため、人間"
+"の訪問者は必ずアクセスできます。"
 
 #: includes/class-siteinel-challenge-preview.php:190
 msgid "Passed"
 msgstr "通過"
 
 #: includes/class-siteinel-challenge-preview.php:190
-msgid "A real visitor would now see the page they asked for and would not be asked again for a while."
-msgstr "実際の訪問者には、ここでリクエストしたページが表示され、しばらくの間は再び確認されることはありません。"
+msgid ""
+"A real visitor would now see the page they asked for and would not be asked "
+"again for a while."
+msgstr ""
+"実際の訪問者には、ここでリクエストしたページが表示され、しばらくの間は再び確"
+"認されることはありません。"
 
 #: includes/class-siteinel-challenge-preview.php:200
 msgid "Preview: what a suspected AI visitor sees. Nothing here is recorded."
-msgstr "プレビュー：AI の疑いがある訪問者に表示される画面です。ここでの操作は記録されません。"
+msgstr ""
+"プレビュー：AI の疑いがある訪問者に表示される画面です。ここでの操作は記録され"
+"ません。"
 
 #: includes/class-siteinel-challenge-preview.php:212
 msgid "Back to Siteinel settings"
@@ -555,65 +947,83 @@ msgstr "Siteinel の設定に戻る"
 
 #: includes/class-siteinel-core-bridge.php:53
 msgid "Siteinel: the bundled core library is missing. Reinstall the plugin."
-msgstr "Siteinel：同梱のコアライブラリが見つかりません。プラグインを再インストールしてください。"
+msgstr ""
+"Siteinel：同梱のコアライブラリが見つかりません。プラグインを再インストールし"
+"てください。"
 
 #: includes/class-siteinel-early-loader.php:222
-msgid "Siteinel could not add its early check to wp-content/advanced-cache.php (not writable). Cached pages may be served to flagged visitors. Make the file writable or see the Siteinel FAQ."
-msgstr "Siteinel は wp-content/advanced-cache.php に早期チェックを追加できませんでした（書き込み不可）。フラグ付きの訪問者にキャッシュされたページが表示される可能性があります。ファイルを書き込み可能にするか、Siteinel の FAQ をご覧ください。"
+msgid ""
+"Siteinel could not add its early check to wp-content/advanced-cache.php (not "
+"writable). Cached pages may be served to flagged visitors. Make the file "
+"writable or see the Siteinel FAQ."
+msgstr ""
+"Siteinel は wp-content/advanced-cache.php に早期チェックを追加できませんでし"
+"た（書き込み不可）。フラグ付きの訪問者にキャッシュされたページが表示される可"
+"能性があります。ファイルを書き込み可能にするか、Siteinel の FAQ をご覧くださ"
+"い。"
 
 #: includes/class-siteinel-early-loader.php:225
-msgid "LiteSpeed server cache can serve pages before PHP runs. Exclude visitors with the siteinel_allow cookie from the cache and see the Siteinel FAQ for the recommended LiteSpeed/CDN rules."
-msgstr "LiteSpeed のサーバーキャッシュは、PHP の実行前にページを返すことがあります。siteinel_allow Cookie を持つ訪問者をキャッシュから除外し、推奨される LiteSpeed/CDN のルールについては Siteinel の FAQ をご覧ください。"
+msgid ""
+"LiteSpeed server cache can serve pages before PHP runs. Exclude visitors "
+"with the siteinel_allow cookie from the cache and see the Siteinel FAQ for "
+"the recommended LiteSpeed/CDN rules."
+msgstr ""
+"LiteSpeed のサーバーキャッシュは、PHP の実行前にページを返すことがあります。"
+"siteinel_allow Cookie を持つ訪問者をキャッシュから除外し、推奨される "
+"LiteSpeed/CDN のルールについては Siteinel の FAQ をご覧ください。"
 
 #: includes/class-siteinel-early-loader.php:228
-msgid "Siteinel could not install its early-boot loader (wp-content is not writable). Protection still runs, but later in the request."
-msgstr "Siteinel は早期起動ローダーをインストールできませんでした（wp-content が書き込み不可）。保護は引き続き動作しますが、リクエスト処理の後半で実行されます。"
-
-#. translators: %s: directory path
-#: includes/class-siteinel-gate-sync.php:101
-#, php-format
-msgid "Siteinel is not protecting this site: it cannot write to %s. Make that folder writable."
-msgstr "Siteinel はこのサイトを保護していません：%s に書き込めません。そのフォルダを書き込み可能にしてください。"
+msgid ""
+"Siteinel could not install its early-boot loader (wp-content is not "
+"writable). Protection still runs, but later in the request."
+msgstr ""
+"Siteinel は早期起動ローダーをインストールできませんでした（wp-content が書き"
+"込み不可）。保護は引き続き動作しますが、リクエスト処理の後半で実行されます。"
 
 #: includes/class-siteinel-https.php:73
-msgid "Siteinel cannot tell that you are using https, so it does not redirect http visitors and serves no decoys. Ask your host or CDN to send the X-Forwarded-Proto header."
-msgstr "Siteinel は https が使われていることを判別できないため、http の訪問者をリダイレクトせず、おとりも提供しません。ホスティング会社または CDN に X-Forwarded-Proto ヘッダーを送信するよう依頼してください。"
+msgid ""
+"Siteinel cannot tell that you are using https, so it does not redirect http "
+"visitors and serves no decoys. Ask your host or CDN to send the X-Forwarded-"
+"Proto header."
+msgstr ""
+"Siteinel は https が使われていることを判別できないため、http の訪問者をリダイ"
+"レクトせず、おとりも提供しません。ホスティング会社または CDN に X-Forwarded-"
+"Proto ヘッダーを送信するよう依頼してください。"
 
 #: includes/class-siteinel-https.php:74
-msgid "Siteinel needs https. Until this site uses it, bots are still blocked, but visitors are not redirected to https and no decoys are served. Install a certificate at your host, then change both addresses under Settings → General to https."
-msgstr "Siteinel には https が必要です。このサイトが https を使用するまで、ボットはブロックされますが、訪問者は https にリダイレクトされず、おとりも提供されません。ホスティング会社で証明書をインストールしてから、「設定 → 一般」で両方のアドレスを https に変更してください。"
+msgid ""
+"Siteinel needs https. Until this site uses it, bots are still blocked, but "
+"visitors are not redirected to https and no decoys are served. Install a "
+"certificate at your host, then change both addresses under Settings → "
+"General to https."
+msgstr ""
+"Siteinel には https が必要です。このサイトが https を使用するまで、ボットはブ"
+"ロックされますが、訪問者は https にリダイレクトされず、おとりも提供されませ"
+"ん。ホスティング会社で証明書をインストールしてから、「設定 → 一般」で両方のア"
+"ドレスを https に変更してください。"
 
-#: includes/class-siteinel-settings.php:31
-msgid "This site uses Siteinel to keep AI bots out. It checks the IP address, user agent and behavior of each visit on our own server. It does not track visitors and sets no tracking cookies. After somebody passes a captcha, the cookie \"siteinel_allow\" remembers this for about 30 minutes."
-msgstr "このサイトでは、AI ボットを排除するために Siteinel を使用しています。各訪問の IP アドレス、User-Agent、行動を自社サーバー上でチェックします。訪問者を追跡せず、トラッキング Cookie も設定しません。CAPTCHA を通過すると、Cookie「siteinel_allow」が約30分間そのことを記憶します。"
+#: includes/class-siteinel-settings.php:30
+msgid ""
+"This site uses Siteinel to keep AI bots out. It checks the IP address, user "
+"agent and behavior of each visit on our own server. It does not track "
+"visitors and sets no tracking cookies. After somebody passes a captcha, the "
+"cookie \"siteinel_allow\" remembers this for about 30 minutes."
+msgstr ""
+"このサイトでは、AI ボットを排除するために Siteinel を使用しています。各訪問"
+"の IP アドレス、User-Agent、行動を自社サーバー上でチェックします。訪問者を追"
+"跡せず、トラッキング Cookie も設定しません。CAPTCHA を通過すると、Cookie"
+"「siteinel_allow」が約30分間そのことを記憶します。"
+
+#: includes/class-siteinel-settings.php:32
+msgid ""
+"Suspicious visits are reported to Siteinel (Excellent InGenuity LLC): IP "
+"address, user agent, page path and time, never cookies, form data or names. "
+"The reports are deleted after 90 days."
+msgstr ""
+"疑わしい訪問は Siteinel（Excellent InGenuity LLC）に報告されます。報告される"
+"のは IP アドレス、User-Agent、ページのパス、時刻で、Cookie、フォームのデー"
+"タ、名前は含まれません。レポートは90日後に削除されます。"
 
 #: includes/class-siteinel-settings.php:33
-msgid "Suspicious visits are reported to Siteinel (Excellent InGenuity LLC): IP address, user agent, page path and time, never cookies, form data or names. The reports are deleted after 90 days."
-msgstr "疑わしい訪問は Siteinel（Excellent InGenuity LLC）に報告されます。報告されるのは IP アドレス、User-Agent、ページのパス、時刻で、Cookie、フォームのデータ、名前は含まれません。レポートは90日後に削除されます。"
-
-#: includes/class-siteinel-settings.php:34
 msgid "Privacy policy of Siteinel"
 msgstr "Siteinel のプライバシーポリシー"
-
-#: includes/class-siteinel-activity.php
-msgid "Checked"
-msgstr "確認済み"
-
-#: admin/partials/siteinel-activity.php
-#, php-format
-msgid "Last 24 hours: %1$s checked, %2$s passed, %3$s stopped."
-msgstr "過去 24 時間：確認 %1$s 件、通過 %2$s 件、阻止 %3$s 件。"
-
-#: admin/partials/siteinel-activity.php
-msgid "Checked: every request Siteinel looked at. Passed: the ones it let through, also when they were suspected. Pages that a CDN answers itself are not counted."
-msgstr "確認済み：Siteinel が確認したすべてのリクエストです。通過：疑わしいものも含めて通したリクエストです。CDN が直接返したページは数えません。"
-
-#: admin/partials/siteinel-activity.php
-#, php-format
-msgid "Checked and passed visits are counted since %s."
-msgstr "確認済みと通過の件数は %s から数えています。"
-
-#: includes/class-siteinel-activity.php
-msgctxt "visits"
-msgid "Passed"
-msgstr "通過"
