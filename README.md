@@ -5,6 +5,7 @@
 [![Release](https://github.com/Siteinel/siteinel-wp/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/Siteinel/siteinel-wp/actions/workflows/release.yml)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE.txt)
 [![Support](https://img.shields.io/badge/support-help%40siteinel.com-f57923.svg)](mailto:help@siteinel.com)
+[![Support us](https://img.shields.io/badge/support_us-GitHub_Sponsors-ea4aaa.svg?logo=githubsponsors)](https://github.com/sponsors/InEngine)
 
 Keeps AI bots away from your content, and lets people and search engines through. [Siteinel](https://siteinel.app) is multi-platform: WordPress, Laravel, InEngine and plain PHP. This is the WordPress plugin, which is in beta. [Status of every platform](https://siteinel.app/platforms)
 
@@ -34,25 +35,24 @@ Page caches, CDNs, proxies and common questions: [README.txt](README.txt).
 
 - Help with your site or account: [help@siteinel.com](mailto:help@siteinel.com)
 - A bug or an idea: [open an issue](https://github.com/Siteinel/siteinel-wp/issues). Leave out IP addresses, keys and setup codes.
-- **A security problem, or a way past the protection:** please do not open an issue. Write to [help@siteinel.com](mailto:help@siteinel.com) with "Security" in the subject.
+- **A security problem, or a way past the protection:** please do not open an issue. [Report it privately](https://github.com/Siteinel/siteinel-wp/security/advisories/new), or write to [help@siteinel.com](mailto:help@siteinel.com) with "Security" in the subject.
+
+## Support us
+
+If this plugin helps you, please consider [supporting our open source work](https://github.com/sponsors/InEngine). It goes to InEngine, our open source organization.
 
 ## Contribute
 
-Fork the repository, make a branch from `main`, and open a pull request. Only the maintainer can push to this repository and merge.
+Fork the repository, make a `bug/…` or `feature/…` branch from **`dev`**, not from `main`, and open a pull request into `dev`. Setup, checks and rules are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ```bash
-composer install
-composer test      # Pest
-composer lint      # Pint
-composer analyse   # PHPStan
+git clone https://github.com/YOUR-NAME/siteinel-wp.git siteinel && cd siteinel
+git remote add upstream https://github.com/Siteinel/siteinel-wp.git && git fetch upstream
+git switch -c bug/short-name upstream/dev
+composer install && composer test && composer lint && composer analyse
 ```
 
-- All three have to pass, and a change in behavior needs a test.
-- `lib/siteinel-core` is generated from a package that all Siteinel platforms share. Changes there would be overwritten, so open an issue instead.
-- `gate/` runs before WordPress. Only plain PHP works there, without `mbstring`.
-- Your contribution is licensed under the GPL, like the plugin.
-
-Please follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
+`dev` is where work comes together, and `main` is the released version. Only the maintainer merges and makes releases. Please follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
 
 ## License
 

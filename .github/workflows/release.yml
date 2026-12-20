@@ -1,4 +1,5 @@
-# A merge into main releases the version in siteinel.php, unless it was released before.
+# A push to main releases the version in siteinel.php, unless it was released before.
+# In the public repository the tag has to exist already, and only the owner can make one.
 name: Release
 
 on:
@@ -11,6 +12,7 @@ permissions:
 
 jobs:
   release:
+    if: github.actor == 'excellentingenuity'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
