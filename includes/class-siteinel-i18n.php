@@ -42,6 +42,7 @@ class Siteinel_i18n {
 	 * @return void
 	 */
 	public function load_plugin_textdomain() {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- the translations come with the plugin, also when it is not installed from WordPress.org.
 		load_plugin_textdomain( self::DOMAIN, false, dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/' );
 
 		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();

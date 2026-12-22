@@ -174,3 +174,15 @@ test('one IPv6 network holds one mark, so it cannot push others out or step asid
         ->and($suspects->has('2001:db8:1:2:ffff::1', 1_001))->toBeTrue()
         ->and($suspects->has('2001:db8:1:3::1', 1_001))->toBeFalse();
 });
+
+test('a tool that goes fast gets a captcha, a slow one does not', function (): void {
+    $gate = checkGate('scout');
+    $tool = ['HTTP_USER_AGENT' => 'Go-http-client/2.0', 'HTTP_ACCEPT_LANGUAGE' => null, 'HTTP_SEC_FETCH_MODE' => null];
+    $statuses = [];
+    for ($i = 0; $i < 22; $i++) {
+        $statuses[] = $gate->handle(view('/post-'.$i.'/', $tool), [], [], 1_000_000_000 + $i * 1000)?->status;
+        expect($gate->handle(view('/post-'.$i.'/', ['REMOTE_ADDR' => '8.8.8.8'] + $tool), [], [], 1_000_000_000 + $i * 30_000))->toBeNull();
+    }
+
+    expect(array_filter(array_slice($statuses, 0, 20)))->toBe([])->and($statuses[20])->toBe(403);
+});

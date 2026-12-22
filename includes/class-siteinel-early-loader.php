@@ -131,15 +131,15 @@ class Siteinel_Early_Loader {
 	 */
 	public function uninstall() {
 		if ( is_file( $this->mu_path() ) ) {
-			unlink( $this->mu_path() );
+			wp_delete_file( $this->mu_path() );
 		}
 		$file = $this->advanced_cache_path();
-		if ( ! is_file( $file ) || ! is_writable( $file ) ) {
+		if ( ! is_file( $file ) || ! wp_is_writable( $file ) ) {
 			return;
 		}
 		$code = (string) file_get_contents( $file );
 		if ( false !== strpos( $code, self::OWN_MARKER ) ) {
-			unlink( $file );
+			wp_delete_file( $file );
 			return;
 		}
 		$stripped = $this->strip_block( $code );
@@ -240,7 +240,7 @@ class Siteinel_Early_Loader {
 		if ( is_file( $this->mu_path() ) && (string) file_get_contents( $this->mu_path() ) === $code ) {
 			return true;
 		}
-		if ( ! is_dir( $this->mu_dir ) && ! @mkdir( $this->mu_dir, 0755, true ) ) {
+		if ( ! wp_mkdir_p( $this->mu_dir ) ) {
 			return false;
 		}
 
@@ -258,7 +258,9 @@ class Siteinel_Early_Loader {
 		// being set up later (WP Super Cache never replaces another plugin's), so remove older ones.
 		$code = is_file( $file ) ? (string) file_get_contents( $file ) : '';
 		if ( false !== strpos( $code, self::OWN_MARKER ) ) {
-			return @unlink( $file ) ? 'missing' : 'own';
+			wp_delete_file( $file );
+			clearstatcache( true, $file );
+			return is_file( $file ) ? 'own' : 'missing';
 		}
 		if ( '' === $code ) {
 			return 'missing';
@@ -272,7 +274,7 @@ class Siteinel_Early_Loader {
 		if ( $updated === $code ) {
 			return 'chained';
 		}
-		if ( ! is_writable( $file ) ) {
+		if ( ! wp_is_writable( $file ) ) {
 			return 'unwritable';
 		}
 

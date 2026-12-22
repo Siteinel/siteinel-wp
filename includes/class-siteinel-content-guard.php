@@ -113,8 +113,8 @@ class Siteinel_Content_Guard {
 	 */
 	public static function refuse_single() {
 		$post = is_singular() ? get_queried_object() : null;
-		if ( $post instanceof WP_Post && self::is_closed( $post ) ) {
-			Gate::emit( Gate::refusal( $_SERVER ), is_ssl() );
+		if ( $post instanceof WP_Post && self::is_closed( $post ) && null !== self::$gate ) {
+			Gate::emit( self::$gate->refuse( $_SERVER, 'ai_user_agent', time() ), is_ssl() );
 		}
 	}
 
@@ -126,6 +126,7 @@ class Siteinel_Content_Guard {
 		$open = array_values( array_filter( (array) $posts, static fn ( $post ): bool => ! $post instanceof WP_Post || ! self::is_closed( $post ) ) );
 		if ( count( $open ) !== count( (array) $posts ) ) {
 			// Another visitor must not get this shortened page from a cache.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name that cache plugins look for.
 			defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
 			headers_sent() || nocache_headers();
 		}

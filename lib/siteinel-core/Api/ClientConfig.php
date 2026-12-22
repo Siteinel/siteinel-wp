@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This also runs before WordPress has loaded, when its own functions do not exist yet.
+
 final class ClientConfig
 {
     public const API_VERSION = 1;

@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This runs before WordPress has loaded, when its own functions do not exist yet.
+
 /**
  * Sliding-window counters for core's BrowsingMonitor: one small locked file per IP in the data
  * directory. (APCu was dropped: fetch-then-store loses concurrent hits without a lock.) Entries outside their window are dropped on every

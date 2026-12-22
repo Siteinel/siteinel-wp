@@ -40,6 +40,7 @@ function settingsTab(string $tab): string
     });
     Functions\when('admin_url')->alias(fn ($p = '') => 'https://example.com/wp-admin/'.$p);
     Functions\when('home_url')->justReturn('https://example.com');
+    Functions\when('site_url')->justReturn('https://example.com');
     Functions\when('wp_parse_url')->alias(fn ($u, $c = -1) => parse_url($u, $c));
     Functions\when('wp_timezone')->justReturn(new DateTimeZone('UTC'));
     Functions\when('wp_date')->alias(fn ($f, $t, $z) => (new DateTimeImmutable('@'.$t))->setTimezone($z)->format($f));
@@ -50,6 +51,7 @@ function settingsTab(string $tab): string
     Functions\when('sanitize_key')->returnArg();
     Functions\when('wp_unslash')->returnArg();
     Functions\when('get_current_user_id')->justReturn(1);
+    Functions\when('get_user_locale')->justReturn('en_US');
     Functions\when('get_user_meta')->justReturn('');
     Functions\when('esc_url')->returnArg();
     Functions\when('esc_textarea')->returnArg();
@@ -57,6 +59,11 @@ function settingsTab(string $tab): string
     Functions\when('plugin_dir_path')->alias(fn ($f) => dirname($f).'/');
 
     Functions\when('wp_kses')->returnArg();
+    Functions\when('apply_filters')->alias(fn (string $hook, $value) => $hook === 'robots_txt' ? $value."\nSitemap: https://example.com/wp-sitemap.xml\n" : $value);
+    Functions\when('get_bloginfo')->alias(fn (string $what): string => ['name' => 'Tea &amp; <b>Co</b>', 'description' => 'Loose leaf'][$what]);
+    Functions\when('get_posts')->alias(fn (array $query): array => $query['post_type'] === 'page' ? [(object) ['title' => 'About [us]', 'url' => 'https://example.com/about/']] : []);
+    Functions\when('get_the_title')->alias(fn (object $post): string => $post->title);
+    Functions\when('get_permalink')->alias(fn (object $post): string => $post->url);
     Functions\when('plugin_dir_url')->justReturn('https://example.com/wp-content/plugins/siteinel/admin/');
     $_GET['tab'] = $tab;
 
@@ -79,8 +86,9 @@ test('every tab of the settings screen renders without errors', function (bool $
     $overview = settingsTab('overview');
     $protection = settingsTab('protection');
     $connection = settingsTab('connection');
+    $help = settingsTab('help');
 
-    foreach (['overview' => $overview, 'protection' => $protection, 'connection' => $connection] as $tab => $html) {
+    foreach (['overview' => $overview, 'protection' => $protection, 'connection' => $connection, 'help' => $help] as $tab => $html) {
         expect($html)->not->toContain('API base')->not->toContain('api_base')->not->toContain('<b>x</b>')->not->toContain('9.0.0')->not->toContain('is available.')
             ->and(preg_match_all('/aria-current="page"/', $html))->toBe(1)
             ->and(preg_match('/<a href="([^"]*)" aria-current="page"/', $html, $open))->toBe(1)
@@ -110,11 +118,11 @@ test('the one form of the protection tab sends every setting', function (): void
         // A form in a form would end the outer one, and the settings after it would not be saved.
         ->and(substr_count($form[0], '<form'))->toBe(1);
     $names = (new ReflectionClass(Siteinel_Settings::class))->getConstants();
-    foreach (['BLOCK_CONFIRMED', 'IP_HEADER', 'BLOCK_SEARCH_ENGINES', 'AI_DISALLOWED_PATHS', 'AI_ALLOWED_PATHS', 'BEHAVIOR_CHECK', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
+    foreach (['BLOCK_CONFIRMED', 'IP_HEADER', 'IP_HEADER_NAME', 'TRUSTED_PROXIES', 'BLOCK_SEARCH_ENGINES', 'AI_DISALLOWED_PATHS', 'AI_ALLOWED_PATHS', 'BEHAVIOR_CHECK', 'BLOCK_FAILED_CAPTCHAS', 'BLOCKED_PAGE', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
         expect($form[0])->toContain('name="'.$names[$setting].'"');
     }
     // WordPress saves a missing field as empty, so a switch that is off has to send 0, before the box.
-    foreach (['BLOCK_SEARCH_ENGINES', 'BEHAVIOR_CHECK', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
+    foreach (['BLOCK_SEARCH_ENGINES', 'BEHAVIOR_CHECK', 'BLOCK_FAILED_CAPTCHAS', 'BLOCKED_PAGE', 'DASHBOARD_WIDGET', 'HONEYPOT'] as $setting) {
         expect($form[0])->toMatch('~<input type="hidden" name="'.$names[$setting].'" value="0" />\s*<input type="checkbox" name="'.$names[$setting].'"~');
     }
     expect($html)->toMatch('~<select name="level"[^>]* form="siteinel-try-form"~');
@@ -135,6 +143,7 @@ test('the overview says what needs attention', function (array $sync, bool $conn
     $GLOBALS['siteinel_test_options']['siteinel_connected'] = $connected;
     Functions\when('admin_url')->returnArg();
     Functions\when('home_url')->justReturn('https://example.com');
+    Functions\when('site_url')->justReturn('https://example.com');
     Functions\when('wp_parse_url')->alias(fn ($u, $c = -1) => parse_url($u, $c));
 
     expect(array_map(fn (array $row): string => $row['url'], Siteinel_Admin::attention($sync, $cache)))->toBe($tabs);
@@ -183,6 +192,7 @@ test('the code box opens with Reconnect, stays open after a refused code and clo
     }
     Functions\when('add_settings_error')->justReturn(null);
     Functions\when('home_url')->justReturn('https://example.com');
+    Functions\when('site_url')->justReturn('https://example.com');
     Functions\when('wp_parse_url')->alias(fn ($u, $c = -1) => parse_url($u, $c));
     Functions\when('delete_option')->justReturn(true);
     Functions\when('wp_json_encode')->alias(fn ($v) => json_encode($v));
@@ -216,4 +226,53 @@ test('the code box opens with Reconnect, stays open after a refused code and clo
         $_POST = [];
         unset($_GET['siteinel_reconnect']);
     }
+});
+
+test('the help tab has robots.txt, llms.txt and the sitemap of this site to copy', function (): void {
+    $GLOBALS['siteinel_test_options'] = ['siteinel_ai_allowed_paths' => '/blog/', 'siteinel_honeypot' => true, 'siteinel_connected' => true, 'siteinel_domain' => 'example.com'];
+    $_SERVER['HTTPS'] = 'on';
+    try {
+        $html = settingsTab('help');
+    } finally {
+        unset($_SERVER['HTTPS']);
+    }
+    preg_match_all('~<pre id="([^"]+)"[^>]*>(.*?)</pre>~s', $html, $m);
+    $texts = array_combine($m[1], array_map(fn (string $t): string => html_entity_decode($t, ENT_QUOTES), $m[2]));
+    preg_match_all('/data-siteinel-copy="([^"]+)"/', $html, $buttons);
+
+    expect($buttons[1])->toBe(array_keys($texts))
+        ->and($texts['siteinel-robots-text'])->toStartWith("User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /llms.txt\nDisallow: /openapi.json\nDisallow: /mcp\n\nUser-agent: GPTBot\n")
+        ->toContain("User-agent: Google-Extended\n")->toEndWith("\nDisallow: /\nAllow: /blog/\n\nSitemap: https://example.com/wp-sitemap.xml")
+        ->and($texts['siteinel-llms-text'])->toBe("# Tea & Co\n\n> Loose leaf\n\n## Pages\n\n- [About (us)](https://example.com/about/)\n")
+        ->and($texts['siteinel-sitemap-line'])->toBe('Sitemap: https://example.com/wp-sitemap.xml')
+        ->and($texts['siteinel-appeal-text'])->toContain('https://siteinel.app/appeal?site=example.com')
+        ->and($html)->toContain('help@siteinel.app')->toContain('Your AI honeypot shows a decoy')->toContain('WordPress answers this address itself')
+        ->toContain('Check of your robots.txt')->toContain('Add the rules for AI bots for me')->toContain('value="siteinel_robots_ai_rules"')
+        ->not->toContain('Without a Siteinel account, the team cannot');
+});
+
+test('the help tab follows the settings', function (): void {
+    $GLOBALS['siteinel_test_options'] = ['siteinel_ai_disallowed_paths' => '/members/', 'siteinel_honeypot' => true];
+    $_SERVER['HTTPS'] = 'on';
+    try {
+        // A bot with rules of its own does not read those for everybody, so the decoys are in both.
+        $help = settingsTab('help');
+        expect(Siteinel_Help::robots_txt())->toMatch('~User-agent: GPTBot\n.*\nDisallow: /members/\nDisallow: /llms.txt\n~s')
+            ->and($help)->toContain('Without a Siteinel account, the team cannot')->toContain('also a free one');
+    } finally {
+        unset($_SERVER['HTTPS']);
+    }
+    $GLOBALS['siteinel_test_options'] = ['siteinel_ai_disallowed_paths' => ''];
+    expect(settingsTab('help'))->toContain('no URL is closed to them')->toContain('Your site has no llms.txt file.')
+        ->and(Siteinel_Help::robots_txt())->not->toContain('GPTBot')->not->toContain('/llms.txt');
+});
+
+test('a site in a subfolder needs its robots.txt at the top of the domain', function (): void {
+    $GLOBALS['siteinel_test_options'] = [];
+    settingsTab('help');
+    Functions\when('home_url')->alias(fn (string $path = ''): string => 'https://example.com/blog'.$path);
+    Functions\when('get_home_path')->justReturn('/var/www/html/blog/');
+
+    expect(Siteinel_Help::root_url('robots.txt'))->toBe('https://example.com/robots.txt')
+        ->and(Siteinel_Help::root_dir())->toBe('/var/www/html/')->and(Siteinel_Help::home_dir())->toBe('/var/www/html/blog/');
 });

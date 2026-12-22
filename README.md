@@ -2,9 +2,9 @@
 
 [![Tests](https://github.com/Siteinel/siteinel-wp/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Siteinel/siteinel-wp/actions/workflows/tests.yml)
 [![PHP Lint](https://github.com/Siteinel/siteinel-wp/actions/workflows/php-lint.yml/badge.svg?branch=main)](https://github.com/Siteinel/siteinel-wp/actions/workflows/php-lint.yml)
-[![Release](https://github.com/Siteinel/siteinel-wp/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/Siteinel/siteinel-wp/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/Siteinel/siteinel-wp)](https://github.com/Siteinel/siteinel-wp/releases)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE.txt)
-[![Support](https://img.shields.io/badge/support-help%40siteinel.com-f57923.svg)](mailto:help@siteinel.com)
+[![Support](https://img.shields.io/badge/support-help%40siteinel.app-f57923.svg)](mailto:help@siteinel.app)
 [![Support us](https://img.shields.io/badge/support_us-GitHub_Sponsors-ea4aaa.svg?logo=githubsponsors)](https://github.com/sponsors/InEngine)
 
 Keeps AI bots away from your content, and lets people and search engines through. [Siteinel](https://siteinel.app) is multi-platform: WordPress, Laravel, InEngine and plain PHP. This is the WordPress plugin, which is in beta. [Status of every platform](https://siteinel.app/platforms)
@@ -23,7 +23,7 @@ It works without an account, and then contacts no server. With an account the li
 
 ## Install
 
-You need WordPress 6.0 and PHP 8.4, or newer.
+You need WordPress 6.5 and PHP 8.4, or newer.
 
 1. Download `siteinel.zip` from the [releases](https://github.com/Siteinel/siteinel-wp/releases).
 2. In WordPress, open **Plugins → Add New → Upload Plugin**, choose the file and activate it. Protection starts at once.
@@ -33,9 +33,9 @@ Page caches, CDNs, proxies and common questions: [README.txt](README.txt).
 
 ## Support
 
-- Help with your site or account: [help@siteinel.com](mailto:help@siteinel.com)
+- Help with your site or account: [help@siteinel.app](mailto:help@siteinel.app)
 - A bug or an idea: [open an issue](https://github.com/Siteinel/siteinel-wp/issues). Leave out IP addresses, keys and setup codes.
-- **A security problem, or a way past the protection:** please do not open an issue. [Report it privately](https://github.com/Siteinel/siteinel-wp/security/advisories/new), or write to [help@siteinel.com](mailto:help@siteinel.com) with "Security" in the subject.
+- **A security problem, or a way past the protection:** please do not open an issue. [Report it privately](https://github.com/Siteinel/siteinel-wp/security/advisories/new), or write to [help@siteinel.app](mailto:help@siteinel.app) with "Security" in the subject.
 
 ## Support us
 

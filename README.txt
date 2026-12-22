@@ -1,10 +1,10 @@
 === Siteinel ===
 Contributors: excellentingenuity
 Tags: security, ai, bots, crawler, captcha
-Requires at least: 6.0
+Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,8 @@ Siteinel checks every visitor before WordPress and your page cache answer.
 
 A box in wp-admin shows how many visits were suspected, challenged and blocked over 24 hours, 7 days and 30 days. Search engines such as Google and Bing are let through, unless you choose to block them.
 
+You can close your site to countries when Cloudflare or another CDN sends the country of a visitor. On paid plans it works without a CDN, with a file from Siteinel. IP geolocation by [DB-IP](https://db-ip.com).
+
 Siteinel works without an account, with the list in this release. A free account at [siteinel.app](https://siteinel.app) updates that list once a year. Paid plans update it more often and add the AI crawlers of big platforms, pushed updates and stronger challenges.
 
 == External services ==
@@ -29,7 +31,28 @@ Siteinel is also a service, run by Excellent InGenuity LLC. **Without an account
 * When you connect: the setup code, your hostname, the address for pushed updates and the plugin version.
 * On your plan's schedule: requests for your plan and the newest list, signed with your site's key.
 * About suspicious visits, refused AI bots and refused addresses from the list: IP address, user agent, page path without the query string, time and a few numbers (such as requests per second). Never cookies, form data, names or page content.
+* Once an hour (Free: once a day): how many requests passed, got a captcha or were blocked, and why. Numbers only.
+* When you block countries on a paid plan: a request for the file that says which country an address is in. Looking an address up happens on your server.
+* If you turn on the Siteinel page for blocked visitors (off by default, also available without an account): it names Siteinel and links to an appeal form. Only when a visitor opens that link, your domain, their IP address and the reason of the block go to `siteinel.app`.
 * On paid plans, when a suspicious visitor needs a challenge or (Guardian and Sentinel) a check: the visitor's IP address, the signals, and the answer to the challenge.
+
+**Where the lists come from**
+
+The plugin brings a list in `data/baseline-list.json`, with its date. It holds IP addresses and names of AI bots, and the addresses of Google and Bing, which are let through. All its addresses come from files that the operators publish themselves:
+
+* OpenAI: [GPTBot](https://openai.com/gptbot.json), [OAI-SearchBot](https://openai.com/searchbot.json), [ChatGPT-User](https://openai.com/chatgpt-user.json)
+* Anthropic: [Claude's bots](https://claude.com/crawling/bots.json)
+* Perplexity: [PerplexityBot](https://www.perplexity.ai/perplexitybot.json), [Perplexity-User](https://www.perplexity.ai/perplexity-user.json)
+* Common Crawl: [CCBot](https://index.commoncrawl.org/ccbot.json)
+* Search engines: [Googlebot](https://developers.google.com/static/search/apis/ipranges/googlebot.json), [Bingbot](https://www.bing.com/toolbox/bingbot.json)
+
+Your site never contacts these addresses. Siteinel's server reads them, and with an account your site gets the newer list from `api.siteinel.app`. That list can also hold addresses that behaved like bots on connected sites, and names that the Siteinel team added. Paid plans add [Amazon's crawlers](https://developer.amazon.com/amazonbot) and, when you block countries, a file with the countries of IP addresses: [IP Geolocation by DB-IP](https://db-ip.com), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The lists hold addresses, names and numbers, never code. Every address is compared on your own server.
+
+**Is an address on the list by mistake?** Use the [appeal form](https://siteinel.app/appeal) or write to help@siteinel.app. A person looks at it.
+
+**Your visitors' data**
 
 Behavior reports improve the shared lists and are deleted after 90 days. Mention them in your privacy policy; WordPress shows a suggested text under Settings → Privacy → Policy Guide. See our [privacy policy](https://siteinel.app/policies/privacy), [service agreement](https://siteinel.app/policies/service) and [payment policy](https://siteinel.app/policies/payment).
 
@@ -57,9 +80,13 @@ A CDN can answer from its edge cache without ever reaching your server, so no pl
 * Respect origin `Cache-Control` headers (Cloudflare: "Origin Cache Control" on).
 * For push updates on paid plans, allow Siteinel's egress IPs to `/wp-json/siteinel/v1/push` (see the push allowlisting guide).
 
-= Every visitor shows my CDN's or proxy's IP address =
+= My site is behind Cloudflare, a load balancer or another proxy =
 
-If your site is behind Cloudflare, a load balancer or a reverse proxy, choose the matching option under Settings → Siteinel → Protection → Visitor IP source (CF-Connecting-IP, X-Forwarded-For or X-Real-IP). Only do this when the proxy is really in front of your site; otherwise a visitor could send a fake header.
+Siteinel needs the address of the visitor, not that of the proxy. With "Automatic" under Settings → Siteinel → Protection → Visitor IP source, it recognizes Cloudflare, and proxies in the network of your own server, by their address. For any other proxy, choose the header it sends. There are choices for Akamai, Fastly, Sucuri, load balancers and nginx, and you can name another header under "Advanced proxy settings". Only do this when the proxy is really in front of your site; otherwise a visitor could send a fake header. If nothing is in front of your site, choose "No proxy".
+
+Under "Advanced proxy settings" you can also list the addresses of your proxy. A forwarded address then counts only when it comes from one of them, so nobody can fake one by going around the proxy.
+
+The Help tab shows the address at which Siteinel sees you, so you can check it.
 
 = LiteSpeed server cache =
 
@@ -79,9 +106,19 @@ Yes, on every plan and without an account: tick "Block web search engines" under
 
 = How are agents caught that pretend to be a normal browser? =
 
-With the behavior check, on by default on every plan. It looks for very fast reading, a visitor that claims to be a browser but lacks that browser's headers, pages read without ever running their script, opened decoys, and a browser driven by software. One weak sign does nothing; a strong one, or several together within an hour, gets the visitor a captcha. A person can pass it, and nobody is blocked by behavior alone.
+With the behavior check, on by default on every plan. It looks for very fast reading (tools such as Go-http-client get a lower limit), several different tools from one address, a visitor that claims to be a browser but lacks that browser's headers, pages read without ever running their script, opened decoys, and a browser driven by software. One weak sign does nothing; a strong one, or several together within an hour, gets the visitor a captcha. An address that the list says to watch needs less. A person can pass it, and nobody is blocked by behavior alone.
 
-The check adds a small script to your public pages. It sends four numbers (is the browser automated, traces of automation tools, traces of a browser without a screen, and how often the mouse jumped without moving) and the page path to your own site. It sets no cookie and never reads text, keystrokes or form data. With a Siteinel account, suspicious visits (IP address, user agent, path, time and these numbers) are reported to Siteinel to improve the shared lists. Mention this in your privacy policy. You can turn the check off under Settings → Siteinel → Protection.
+An address that gets five captchas wrong within 24 hours, and none right, is refused with 403 Forbidden for the next 24 hours. Passing one starts the count again, and search engines are never blocked by this. With an account, the Siteinel team sees these blocks and can end one early for a person who is bad at captchas. After that, the address is checked like any other. You can turn this off under Settings → Siteinel → Protection.
+
+The check adds a small script to your public pages. It sends five numbers (is the browser automated, traces of automation tools, traces of a browser without a screen, how often the mouse jumped without moving, and how many pages were opened in a row without a touch) and the page path to your own site. It keeps its count from page to page in the browser tab, where it is gone when the tab is closed. It sets no cookie and never reads text, keystrokes or form data. With a Siteinel account, suspicious visits (IP address, user agent, path, time and these numbers) are reported to Siteinel to improve the shared lists. Mention this in your privacy policy. You can turn the check off under Settings → Siteinel → Protection.
+
+= What does a blocked visitor see? =
+
+Only "Access denied." at first. If you turn on "Siteinel page for blocked visitors" under Settings → Siteinel → Protection, they get a page that says why, that this site is protected against AI bots by Siteinel, and where to appeal if it is a mistake. Programs that do not ask for HTML get the same as plain text. The link to the appeal form at siteinel.app contains your domain, the visitor's IP address and the reason. Nothing is sent unless the visitor opens it.
+
+= Where do I find help with robots.txt, llms.txt and sitemaps? =
+
+Under Settings → Siteinel → Help. It has ready texts for your site to copy, says where each file goes and how to check it, and lists how to reach us.
 
 = What does the AI honeypot do? =
 
@@ -104,7 +141,7 @@ If your site is behind a proxy or CDN, it must send the `X-Forwarded-Proto` head
 
 The settings screens come in English, Spanish, French, German, Brazilian Portuguese, Italian and Japanese, following your WordPress language. A regional variant without its own file, such as Mexican Spanish, gets its language's file.
 
-The quick check and the "Access denied" page that visitors see follow the language of the visitor's browser, in the same languages. The question in the picture stays in English, so that it can be drawn.
+The quick check and the page for blocked visitors that visitors see follow the language of the visitor's browser, in the same languages. The question in the picture stays in English, so that it can be drawn.
 
 = Where does Siteinel keep its data? =
 
@@ -124,6 +161,25 @@ No. `wp-admin`, `wp-login.php` and `wp-cron.php` are never gated (`admin-ajax.ph
 
 == Changelog ==
 
+= 1.2.0 =
+* An address that gets five captchas wrong within 24 hours, and none right, is blocked for 24 hours. It only counts on your site, and you can turn it off under Protection.
+* With an account, the Siteinel team can end such a block early when it is a person who is bad at captchas. The address is then checked like any other.
+* New page for blocked visitors, if you want it: why they were blocked, that Siteinel protects the site, and a link to appeal. It is off until you turn it on under Protection.
+* New Help tab: robots.txt, llms.txt and sitemap for your site, with texts to copy and how to check them, and how to reach us.
+* Siteinel can serve llms.txt for you, built from your pages and kept up to date with your protection settings. AI bots may always read it.
+* With the WordPress MCP Adapter, Siteinel can serve /.well-known/ai-catalog.json, so that AI clients find your MCP server (MCP Server Cards, SEP-2127).
+* New sites get the rules for AI bots in the robots.txt that WordPress makes. A robots.txt or llms.txt file of your own that no longer matches your settings is named on the overview and under Protection.
+* The Help tab checks your robots.txt: lines that do not work, a site closed to search engines, paths it gives away, decoys and AI bots it leaves open. It can add the rules for AI bots to the robots.txt of WordPress for you. A robots.txt file on your server is only read, never changed.
+* The behavior check watches every page, also the sign-in page, and keeps count from page to page. Software that clicks once per page, or opens page after page without a touch, is caught now.
+* IP address, user agent and behavior are judged together: tools such as Go-http-client have a lower speed limit, several different tools from one address count as a sign, and an address that the list says to watch needs less for a captcha.
+* Visitor IP source is automatic now: Siteinel finds the visitor behind Cloudflare and behind a proxy in the network of your server without a setting. The Help tab shows how to check it.
+* New under Protection: advanced proxy settings, with the addresses of your own proxy, more CDNs and a header of your choice.
+* Captcha answers sent from another website are ignored.
+* Block visitors by country, under Protection. On every plan and without an account, the country comes from Cloudflare or another CDN. On paid plans it also comes from a file on your server (IP geolocation by DB-IP).
+* The AI visits box shows what became of every request: passed, passed after a captcha, got a captcha, or blocked, and why. The numbers add up to all requests. With an account they are also on your dashboard at Siteinel.
+* The Siteinel team can name user agents that always get a captcha.
+* Needs WordPress 6.5 or newer.
+
 = 1.1.0 =
 * New settings screen with three tabs. Overview: whether your site is guarded, what needs attention, and AI visits. Protection: every setting, grouped by what it does. Connection: account, updates and page cache.
 * The AI visits box shows the numbers of the period you choose, together with the graph.
@@ -136,4 +192,4 @@ No. `wp-admin`, `wp-login.php` and `wp-cron.php` are never gated (`admin-ajax.ph
 * With an account, visits refused because their address is on the list are reported too, once an hour per address, so your dashboard counts them.
 
 = 1.0.0 =
-* First release on WordPress.org.
+* First public release.

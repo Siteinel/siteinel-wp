@@ -17,12 +17,13 @@ final class BrowserSignals
 {
     private const PAGES_WINDOW = 600;
 
-    private const SCRIPT_WINDOW = 7200;
+    /** The script reports again after 10 minutes (30 in older clients), on the next page. */
+    private const SCRIPT_WINDOW = 2400;
 
     private const REPEAT_AFTER = 3600;
 
     /** Numbers the page's script may report, with their highest accepted value. */
-    private const REPORT_FIELDS = ['webdriver' => 1, 'globals' => 20, 'headless' => 5, 'jumps' => 1000];
+    private const REPORT_FIELDS = ['webdriver' => 1, 'globals' => 20, 'headless' => 5, 'jumps' => 1000, 'idle' => 1000];
 
     public function __construct(private CounterStore $counters, private Detection $detection = new Detection) {}
 
@@ -142,7 +143,7 @@ final class BrowserSignals
                 $meta[$field] = min($max, max(0, (int) $value));
             }
         }
-        $driven = ($meta['webdriver'] ?? 0) > 0 || ($meta['globals'] ?? 0) > 0 || ($meta['headless'] ?? 0) > 0 || ($meta['jumps'] ?? 0) >= $this->detection->pointerJumps;
+        $driven = ($meta['webdriver'] ?? 0) > 0 || ($meta['globals'] ?? 0) > 0 || ($meta['headless'] ?? 0) > 0 || ($meta['jumps'] ?? 0) >= $this->detection->pointerJumps || ($meta['idle'] ?? 0) >= $this->detection->idlePages;
 
         return $driven && $this->first($ip, 'automation', $now)
             ? Event::make(EventType::Automation, $ip, $userAgent, $path, $now, array_filter($meta))

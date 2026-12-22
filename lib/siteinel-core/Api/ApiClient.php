@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exceptions are caught, not printed.
+
 use JsonException;
 use Siteinel\WP\Core\Clock\Clock;
 use Siteinel\WP\Core\Clock\SystemClock;
@@ -129,6 +131,30 @@ final class ApiClient
     public function pushTest(?string $pushUrl = null): array
     {
         return $this->call('POST', 'push/test', $pushUrl === null ? [] : ['push_url' => $pushUrl]);
+    }
+
+    /**
+     * Requests per hour and outcome (Stats\Outcome). Numbers only. Sending an hour again replaces it.
+     *
+     * @param  list<array{hour: string, counts: array<string, int>}>  $hours
+     * @return array<string, mixed>
+     */
+    public function visits(array $hours): array
+    {
+        return $this->call('POST', 'visits', ['schema' => 1, 'hours' => $hours]);
+    }
+
+    /**
+     * The signed country file, for CountryUpdater.
+     *
+     * @param  string|null  $have  Version the site holds.
+     * @return array<string, mixed>|null Null when that is the newest.
+     */
+    public function countries(?string $have): ?array
+    {
+        $response = $this->call('GET', 'countries'.($have === null ? '' : '?have='.rawurlencode($have)), allowNotModified: true);
+
+        return $response === [] ? null : $response;
     }
 
     /** @return array<string, mixed> */

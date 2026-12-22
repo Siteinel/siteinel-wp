@@ -67,7 +67,51 @@ class Siteinel_Activity {
 			'week'  => __( '7 days', 'siteinel' ),
 			'month' => __( '30 days', 'siteinel' ),
 		);
+		$outcomes = self::outcomes( $log->visits( time() ), time(), wp_timezone() );
 		require plugin_dir_path( __DIR__ ) . 'admin/partials/siteinel-activity.php';
+	}
+
+	/**
+	 * What became of every request, per period. The numbers of a period add up to its total.
+	 *
+	 * @param array<int, array<string, int>> $hours Counts per hour and Outcome, from ActivityLog.
+	 * @param int                            $now   Unix time.
+	 * @param DateTimeZone                   $zone  Site time zone.
+	 * @return array<string, array{total: int, rows: array<string, int>}> Label => count.
+	 */
+	public static function outcomes( array $hours, $now, DateTimeZone $zone ) {
+		$labels = array(
+			'passed'           => __( 'Passed at once', 'siteinel' ),
+			'passed_captcha'   => __( 'Passed after a captcha', 'siteinel' ),
+			'challenged'       => __( 'Got a captcha', 'siteinel' ),
+			'blocked_ai'       => __( 'Blocked: AI bot by name', 'siteinel' ),
+			'blocked_bot'      => __( 'Blocked: confirmed bot', 'siteinel' ),
+			'blocked_country'  => __( 'Blocked: country', 'siteinel' ),
+			'blocked_captchas' => __( 'Blocked: five wrong captchas', 'siteinel' ),
+			'blocked_search'   => __( 'Blocked: search engine', 'siteinel' ),
+		);
+		$today  = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( $zone )->setTime( 0, 0 );
+		$first  = array(
+			'day'   => intdiv( $now, 3600 ) - 23,
+			'week'  => intdiv( $today->modify( '-6 days' )->getTimestamp(), 3600 ),
+			'month' => intdiv( $today->modify( '-29 days' )->getTimestamp(), 3600 ),
+		);
+		$data   = array();
+		foreach ( $first as $period => $since ) {
+			$rows = array();
+			foreach ( $labels as $outcome => $label ) {
+				$rows[ $label ] = 0;
+				foreach ( $hours as $hour => $counts ) {
+					$rows[ $label ] += $hour >= $since ? $counts[ $outcome ] ?? 0 : 0;
+				}
+			}
+			$data[ $period ] = array(
+				'total' => array_sum( $rows ),
+				'rows'  => $rows,
+			);
+		}
+
+		return $data;
 	}
 
 	/**

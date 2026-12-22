@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This runs before WordPress has loaded, when its own functions do not exist yet.
+
 /**
  * The plugin's own SQLite file in the data directory: IP ranges, AI agent names, behavior state and
  * visit counters. The gate opens it directly, before WordPress and its database are loaded.

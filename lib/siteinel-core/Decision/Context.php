@@ -27,6 +27,8 @@ final class Context
      * @param  bool  $suspiciousBehavior  This visitor's behavior added up to a likely bot ({@see Suspicion}).
      * @param  string  $signatureAgent  The request's Signature-Agent header, if any.
      * @param  string  $requestMethod  HTTP method. Only a plain read of /robots.txt is open to everybody.
+     * @param  string|null  $country  ISO code of the visitor's country, when it is known.
+     * @param  list<string>  $blockedCountries  Site setting: countries that get 403. Counts on paid plans only.
      * @param  list<string>  $aliases  Other URLs for the content this request asks for, such as /wp-json/x for /?rest_route=/x. A URL rule that closes any of them closes the request; only when all are open is it open.
      */
     public function __construct(
@@ -43,5 +45,7 @@ final class Context
         public readonly string $signatureAgent = '',
         public readonly string $requestMethod = 'GET',
         public readonly array $aliases = [],
+        public readonly ?string $country = null,
+        public readonly array $blockedCountries = [],
     ) {}
 }

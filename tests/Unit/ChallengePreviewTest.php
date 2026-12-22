@@ -19,6 +19,7 @@ beforeEach(function (): void {
     Functions\when('get_option')->alias(fn (string $name, $default = false) => $name === 'siteinel_connected' ? true : $default);
     Functions\when('admin_url')->alias(fn ($p = '') => 'https://example.com/wp-admin/'.$p);
     Functions\when('esc_url')->returnArg();
+    Functions\when('wp_parse_url')->alias(fn ($u, $c = -1) => parse_url($u, $c));
     Config::write(['plan' => 'scout']);
     (new FileStateStore)->forget('siteinel.behavior_buffer');
     $this->transport = new QueueTransport;
@@ -78,6 +79,9 @@ test('it explains what happens when the App does not answer, and what a block lo
     $this->transport->queue = [new TransportException(FailureType::Timeout)];
 
     expect(Siteinel_Challenge_Preview::page('hard', 'scout', TRY_URL, [], 1_000_000))->toContain('Siteinel did not answer')
-        ->and(Siteinel_Challenge_Preview::page('block', 'no_account', TRY_URL, [], 1_000_000))->toContain('403 Forbidden')
+        ->and(Siteinel_Challenge_Preview::page('block', 'no_account', TRY_URL, [], 1_000_000))->toContain('one line of text')->not->toContain('protected against AI bots by')->toContain('Preview: what')
         ->and(Siteinel_Challenge_Preview::page('nonsense', 'scout', TRY_URL, [], 1_000_000))->toContain('Not part of your plan');
+
+    Functions\when('get_option')->alias(fn (string $name, $default = false) => $name === Siteinel_Settings::BLOCKED_PAGE ? '1' : $default);
+    expect(Siteinel_Challenge_Preview::page('block', 'no_account', TRY_URL, [], 1_000_000))->toContain('protected against AI bots by')->toContain('Preview: what');
 });

@@ -11,6 +11,7 @@ if (! defined('ABSPATH')) {
 /**
  * Adds up the different signals one address raised within an hour. Each kind counts once, so a weak
  * signal repeated all day never adds up to a challenge; several kinds together, or one strong one, do.
+ * An address that the list says to watch needs less: user agent, address and behavior are judged together.
  */
 final class Suspicion
 {
@@ -35,9 +36,10 @@ final class Suspicion
 
     /**
      * @param  list<Event>  $events  New signals for this address.
+     * @param  bool  $watched  The list has this address, but not surely enough for a challenge by itself.
      * @return bool True when they make it a likely bot.
      */
-    public function add(string $ip, array $events, int $now): bool
+    public function add(string $ip, array $events, int $now, bool $watched = false): bool
     {
         $total = 0;
         foreach ($events as $event) {
@@ -46,6 +48,6 @@ final class Suspicion
             }
         }
 
-        return $total >= $this->detection->threshold;
+        return $total > 0 && $total + ($watched ? $this->detection->listedPoints : 0) >= $this->detection->threshold;
     }
 }

@@ -34,6 +34,7 @@ final class IpList
      * @param  list<AllowEntry>  $allow
      * @param  list<string>  $aiAgents  AI user-agent names delivered with the list, on top of the bundled catalog.
      * @param  list<string>  $searchAgents  Newer search-engine user-agent names (paid lists), added to the built-in ones for sites that block search engines.
+     * @param  list<string>  $challengeAgents  User-agent names that always get a captcha, whatever their address.
      */
     public function __construct(
         public readonly int $version,
@@ -44,6 +45,7 @@ final class IpList
         public readonly Policy $policy,
         public readonly array $aiAgents = [],
         public readonly array $searchAgents = [],
+        public readonly array $challengeAgents = [],
     ) {
         $this->block = new CidrSet;
         $this->allow = new CidrSet;
@@ -87,8 +89,9 @@ final class IpList
      * @param  list<AllowEntry>|null  $allow  Replaces the allow list when given.
      * @param  list<string>|null  $aiAgents  Replaces the delivered agent names when given.
      * @param  list<string>|null  $searchAgents  Replaces the search-engine names when given.
+     * @param  list<string>|null  $challengeAgents  Replaces the names to challenge when given.
      */
-    public function withDelta(int $version, string $generatedAt, array $upserts, array $removals, ?array $allow, ?Policy $policy, ?array $aiAgents = null, ?array $searchAgents = null): self
+    public function withDelta(int $version, string $generatedAt, array $upserts, array $removals, ?array $allow, ?Policy $policy, ?array $aiAgents = null, ?array $searchAgents = null, ?array $challengeAgents = null): self
     {
         $block = $this->blockEntries;
         foreach ($removals as $cidr) {
@@ -98,7 +101,7 @@ final class IpList
             $block[$entry->cidr->toString()] = $entry;
         }
 
-        return new self($version, $generatedAt, $this->scope, array_values($block), $allow ?? array_values($this->allowEntries), $policy ?? $this->policy, $aiAgents ?? $this->aiAgents, $searchAgents ?? $this->searchAgents);
+        return new self($version, $generatedAt, $this->scope, array_values($block), $allow ?? array_values($this->allowEntries), $policy ?? $this->policy, $aiAgents ?? $this->aiAgents, $searchAgents ?? $this->searchAgents, $challengeAgents ?? $this->challengeAgents);
     }
 
     /** @return array<string, mixed> Storage form (not signed: it was verified on receipt). */
@@ -113,6 +116,7 @@ final class IpList
             'policy' => $this->policy->toArray(),
             'ai_agents' => $this->aiAgents,
             'search_agents' => $this->searchAgents,
+            'challenge_agents' => $this->challengeAgents,
         ];
     }
 
@@ -130,6 +134,7 @@ final class IpList
             $parsed['policy'] ?? Policy::defaults(),
             $parsed['ai_agents'] ?? [],
             $parsed['search_agents'] ?? [],
+            $parsed['challenge_agents'] ?? [],
         );
     }
 

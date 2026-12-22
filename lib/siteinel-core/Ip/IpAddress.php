@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exceptions are caught, not printed.
+
 use InvalidArgumentException;
 
 /**

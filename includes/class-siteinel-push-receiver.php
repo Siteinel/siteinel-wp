@@ -15,7 +15,9 @@ use Siteinel\WP\Core\Signing\ArrayPublicKeyResolver;
 use Siteinel\WP\Core\Signing\NonceStore;
 use Siteinel\WP\Core\Signing\PushVerifier;
 use Siteinel\WP\Core\IpList\IpListUpdater;
+use Siteinel\WP\Gate\FailedCaptchas;
 use Siteinel\WP\Gate\Storage;
+use Siteinel\WP\Gate\Suspects;
 
 /**
  * POST /wp-json/siteinel/v1/push (also ?rest_route=/siteinel/v1/push).
@@ -131,6 +133,7 @@ class Siteinel_Push_Receiver {
 			'key_rotation' => self::apply_key_rotation( $data ),
 			'egress_ips' => self::apply_egress_ips( $data ),
 			'policy' => self::apply_policy(),
+			'captcha_reset' => self::apply_captcha_reset( $data ),
 			'test' => self::reply( 200, array( 'ok' => true, 'test_id' => $data['test_id'] ?? null ) ),
 			default => self::reply( 400, array( 'error' => 'unknown_type' ) ),
 		};
@@ -220,6 +223,26 @@ class Siteinel_Push_Receiver {
 	 */
 	private static function apply_policy() {
 		Siteinel_Sync::queue_pull();
+
+		return self::reply( 200, array( 'ok' => true ) );
+	}
+
+	/**
+	 * Treat an address like any other again: forget its wrong captchas, the block that followed and the
+	 * suspicion, up to the given time. The Siteinel team saw that it is a person.
+	 *
+	 * @param array<string, mixed> $data Push data.
+	 * @return array{status: int, body: array<string, mixed>}
+	 */
+	private static function apply_captcha_reset( array $data ) {
+		$ip = is_string( $data['ip'] ?? null ) ? $data['ip'] : '';
+		if ( false === filter_var( $ip, FILTER_VALIDATE_IP ) || ! is_int( $data['at'] ?? null ) ) {
+			return self::reply( 400, array( 'error' => 'invalid_request' ) );
+		}
+		$at    = min( $data['at'], time() );
+		$state = Storage::state();
+		( new FailedCaptchas( $state ) )->reset( $ip, $at );
+		( new Suspects( $state ) )->reset( $ip, $at );
 
 		return self::reply( 200, array( 'ok' => true ) );
 	}

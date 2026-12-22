@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This runs before WordPress has loaded, when its own functions do not exist yet.
+
 use Siteinel\WP\Core\Behavior\BrowserSignals;
 use Siteinel\WP\Core\Behavior\BrowsingMonitor;
 use Siteinel\WP\Core\Behavior\CounterStore;
@@ -139,10 +141,11 @@ final class BehaviorRecorder
      * True when this address's signals now add up to a likely bot.
      *
      * @param  list<Event>  $events  New signals.
+     * @param  bool  $watched  The list says to watch this address.
      */
-    public function isLikelyBot(string $ip, array $events, int $now): bool
+    public function isLikelyBot(string $ip, array $events, int $now, bool $watched = false): bool
     {
-        return $events !== [] && $this->suspicion->add($ip, $events, $now);
+        return $events !== [] && $this->suspicion->add($ip, $events, $now, $watched);
     }
 
     /** @param  list<Event>  $events */
@@ -170,22 +173,23 @@ final class BehaviorRecorder
     }
 
     /**
-     * The gate refused a visitor: its user agent names an AI company, or its address is confirmed on the
-     * list. Reported once an hour per address and user agent, so a crawler that keeps trying does not
+     * The gate refused a visitor: its user agent names an AI company, its address is confirmed on the
+     * list, or it got too many captchas wrong (a list_block with `failed_captchas` in its meta). Reported once an hour per address and user agent, so a crawler that keeps trying does not
      * fill the buffer.
      *
      * @param  EventType::AiAgent|EventType::ListBlock  $type
+     * @param  array<string, int>  $meta
      */
-    public function refused(EventType $type, string $ip, string $userAgent, string $path, int $now): void
+    public function refused(EventType $type, string $ip, string $userAgent, string $path, int $now, array $meta = []): void
     {
         if (! $this->reports) {
             return;
         }
         try {
-            if ($this->counters->hit($ip, $type->value.':'.substr(hash('sha256', $userAgent), 0, 16), 3600, $now) > 1) {
+            if ($this->counters->hit($ip, $type->value.($meta === [] ? '' : '+').':'.substr(hash('sha256', $userAgent), 0, 16), 3600, $now) > 1) {
                 return;
             }
-            $event = Event::make($type, $ip, $userAgent, $path, $now);
+            $event = Event::make($type, $ip, $userAgent, $path, $now, $meta);
             $this->record($event === null ? [] : [$event]);
         } catch (\Throwable) {
             // The gate lets a request through when anything fails: a lost report must not open the site.

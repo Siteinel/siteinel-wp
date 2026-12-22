@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exceptions are caught, not printed.
+
 use InvalidArgumentException;
 
 /**
@@ -26,6 +28,7 @@ final class Detection
         'asset_scrape' => 2,
         'no_script' => 1,
         'ua_anomaly' => 1,
+        'agent_mix' => 2,
     ];
 
     public const THRESHOLD = 3;
@@ -34,18 +37,28 @@ final class Detection
 
     public const POINTER_JUMPS = 2;
 
+    /** Pages opened one after another while nobody touched mouse, keyboard or screen. */
+    public const IDLE_PAGES = 8;
+
+    /** What an address that the list says to watch brings along, once it behaves oddly as well. */
+    public const LISTED_POINTS = 1;
+
     /** Lowest and highest accepted value. A mistake must not send every reader to a captcha. */
     public const LIMITS = [
         'points' => [0, 10],
         'threshold' => [2, 30],
         'pages_without_script' => [2, 100],
         'pointer_jumps' => [1, 100],
+        'idle_pages' => [8, 1000],
         'burst_requests' => [10, 1000],
         'burst_window_s' => [1, 60],
         'breadth_paths' => [10, 1000],
         'breadth_window_s' => [10, 600],
         'asset_requests' => [20, 5000],
         'asset_window_s' => [10, 600],
+        'tool_requests' => [5, 1000],
+        'tool_kinds' => [2, 50],
+        'listed_points' => [0, 10],
     ];
 
     private const MAX_TOOLS = 100;
@@ -61,6 +74,8 @@ final class Detection
         public readonly int $pointerJumps = self::POINTER_JUMPS,
         public readonly Thresholds $thresholds = new Thresholds,
         public readonly array $toolAgents = [],
+        public readonly int $listedPoints = self::LISTED_POINTS,
+        public readonly int $idlePages = self::IDLE_PAGES,
     ) {}
 
     public function pointsFor(string $type): int
@@ -69,7 +84,8 @@ final class Detection
     }
 
     /**
-     * Null unless every value is there and within its limits: half a set was never tried together.
+     * Null unless every value is there and within its limits: half a set was never tried together. Values that
+     * came later than 1.0 may be missing, as in a list made before them: then they are the built-in ones.
      *
      * @param  array<array-key, mixed>  $data  As from toArray().
      */
@@ -83,24 +99,29 @@ final class Detection
         try {
             $clean = [];
             foreach (array_keys(self::POINTS) as $type) {
-                $clean[$type] = self::within('points', $points[$type] ?? null);
+                $clean[$type] = self::within('points', $points[$type] ?? ($type === 'agent_mix' ? self::POINTS[$type] : null));
             }
             $number = static fn (string $key): int => self::within($key, $data[$key] ?? null);
+
+            $later = static fn (string $key, int $default): int => self::within($key, $data[$key] ?? $default);
+            $builtIn = new Thresholds;
 
             return new self(
                 $clean,
                 $number('threshold'),
                 $number('pages_without_script'),
                 $number('pointer_jumps'),
-                new Thresholds($number('burst_requests'), $number('burst_window_s'), $number('breadth_paths'), $number('breadth_window_s'), $number('asset_requests'), $number('asset_window_s')),
+                new Thresholds($number('burst_requests'), $number('burst_window_s'), $number('breadth_paths'), $number('breadth_window_s'), $number('asset_requests'), $number('asset_window_s'), $later('tool_requests', $builtIn->toolRequests), $later('tool_kinds', $builtIn->toolKinds)),
                 array_slice(array_values(array_filter($tools, self::isUsableTool(...))), 0, self::MAX_TOOLS),
+                $later('listed_points', self::LISTED_POINTS),
+                $later('idle_pages', self::IDLE_PAGES),
             );
         } catch (InvalidArgumentException) {
             return null;
         }
     }
 
-    /** @return array{points: array<string, int>, threshold: int, pages_without_script: int, pointer_jumps: int, burst_requests: int, burst_window_s: int, breadth_paths: int, breadth_window_s: int, asset_requests: int, asset_window_s: int, tool_agents: list<string>} */
+    /** @return array{points: array<string, int>, threshold: int, pages_without_script: int, pointer_jumps: int, burst_requests: int, burst_window_s: int, breadth_paths: int, breadth_window_s: int, asset_requests: int, asset_window_s: int, tool_requests: int, tool_kinds: int, listed_points: int, idle_pages: int, tool_agents: list<string>} */
     public function toArray(): array
     {
         return [
@@ -114,6 +135,10 @@ final class Detection
             'breadth_window_s' => $this->thresholds->breadthWindowSeconds,
             'asset_requests' => $this->thresholds->assetRequests,
             'asset_window_s' => $this->thresholds->assetWindowSeconds,
+            'tool_requests' => $this->thresholds->toolRequests,
+            'tool_kinds' => $this->thresholds->toolKinds,
+            'listed_points' => $this->listedPoints,
+            'idle_pages' => $this->idlePages,
             'tool_agents' => $this->toolAgents,
         ];
     }

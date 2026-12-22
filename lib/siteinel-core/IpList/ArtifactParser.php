@@ -19,7 +19,7 @@ final class ArtifactParser
 {
     /**
      * @param  array<string, mixed>  $data
-     * @return array{version: int, generated_at: string, scope: string, delta: bool, base_version: int|null, block: list<BlockEntry>, remove: list<Cidr>, allow: list<AllowEntry>|null, policy: Policy|null, ai_agents: list<string>|null, search_agents: list<string>|null}|null
+     * @return array{version: int, generated_at: string, scope: string, delta: bool, base_version: int|null, block: list<BlockEntry>, remove: list<Cidr>, allow: list<AllowEntry>|null, policy: Policy|null, ai_agents: list<string>|null, search_agents: list<string>|null, challenge_agents: list<string>|null}|null
      */
     public static function parse(array $data): ?array
     {
@@ -82,11 +82,14 @@ final class ArtifactParser
         // Unusable names are skipped, not fatal: one must never hold back the IP entries it came with.
         $agentRows = self::listOf($data, 'ai_agents');
         $searchRows = self::listOf($data, 'search_agents');
-        if ($agentRows === false || $searchRows === false) {
+        $challengeRows = self::listOf($data, 'challenge_agents');
+        if ($agentRows === false || $searchRows === false || $challengeRows === false) {
             return null;
         }
         $agents = $agentRows === null ? null : array_values(array_filter($agentRows, static fn (mixed $name): bool => is_string($name) && AiAgents::isUsableToken($name)));
         $searchAgents = $searchRows === null ? null : array_values(array_filter($searchRows, static fn (mixed $name): bool => is_string($name) && SearchAgents::isUsableToken($name)));
+
+        $challengeAgents = $challengeRows === null ? null : array_values(array_filter($challengeRows, static fn (mixed $name): bool => is_string($name) && AiAgents::isUsableToken($name)));
 
         $baseVersion = $data['base_version'] ?? null;
 
@@ -102,6 +105,7 @@ final class ArtifactParser
             'policy' => $policy,
             'ai_agents' => $agents,
             'search_agents' => $searchAgents,
+            'challenge_agents' => $challengeAgents,
         ];
     }
 

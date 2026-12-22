@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.DevelopmentFunctions.error_log_var_export -- This runs before WordPress has loaded, when its own functions do not exist yet. var_export() writes the settings file.
+
 use Siteinel\WP\Core\AiAgent\PathRules;
 
 /**
@@ -18,7 +20,7 @@ final class Config
     private const API_BASE = 'https://api.siteinel.app/api/v1';
 
     /**
-     * @param  array{site_secret: string, plan: string, block_confirmed: bool, enabled: bool, block_search_engines?: bool, behavior_check?: bool, domain?: string, https_host?: string, plugin_version?: string, storage?: string, ip_header?: string, ai_disallowed_paths?: list<string>, ai_allowed_paths?: list<string>, credentials?: array{id: string, secret: string}|null}  $values
+     * @param  array{site_secret: string, plan: string, block_confirmed: bool, enabled: bool, block_search_engines?: bool, behavior_check?: bool, block_failed_captchas?: bool, blocked_page?: bool, domain?: string, https_host?: string, plugin_version?: string, storage?: string, ip_header?: string, trusted_proxies?: list<string>, ai_disallowed_paths?: list<string>, ai_allowed_paths?: list<string>, blocked_countries?: list<string>, country_header?: string, credentials?: array{id: string, secret: string}|null}  $values
      */
     public function __construct(public readonly array $values) {}
 
@@ -53,6 +55,12 @@ final class Config
         return self::dataDir().'/config.php';
     }
 
+    /** Which country an address is in. Only on sites that block countries. */
+    public static function countryPath(): string
+    {
+        return self::dataDir().'/countries.bin';
+    }
+
     /** The stored config, or null when the plugin has not written one yet (gate stays open). */
     public static function load(): ?self
     {
@@ -74,14 +82,19 @@ final class Config
             'enabled' => (bool) ($values['enabled'] ?? true),
             'block_search_engines' => (bool) ($values['block_search_engines'] ?? false),
             'behavior_check' => (bool) ($values['behavior_check'] ?? true),
+            'block_failed_captchas' => (bool) ($values['block_failed_captchas'] ?? true),
+            'blocked_page' => (bool) ($values['blocked_page'] ?? false),
             'domain' => is_string($values['domain'] ?? null) ? $values['domain'] : '',
             'plugin_version' => is_string($values['plugin_version'] ?? null) ? $values['plugin_version'] : '0.0.0',
             'https_host' => is_string($values['https_host'] ?? null) ? $values['https_host'] : '',
             'storage' => is_string($values['storage'] ?? null) ? $values['storage'] : '',
             'ip_header' => is_string($values['ip_header'] ?? null) ? $values['ip_header'] : '',
+            'trusted_proxies' => is_array($values['trusted_proxies'] ?? null) ? array_values(array_filter($values['trusted_proxies'], 'is_string')) : [],
             // Missing (config written by an older version) means the default; an empty list means off.
             'ai_disallowed_paths' => is_array($values['ai_disallowed_paths'] ?? null) ? array_values(array_filter($values['ai_disallowed_paths'], 'is_string')) : PathRules::WHOLE_SITE,
             'ai_allowed_paths' => is_array($values['ai_allowed_paths'] ?? null) ? array_values(array_filter($values['ai_allowed_paths'], 'is_string')) : [],
+            'blocked_countries' => is_array($values['blocked_countries'] ?? null) ? array_values(array_filter($values['blocked_countries'], 'is_string')) : [],
+            'country_header' => is_string($values['country_header'] ?? null) ? $values['country_header'] : '',
             // The API credential lives here (a guarded PHP file), not in the database, so the gate
             // can sign App calls before WordPress loads; both sides read and rotate this one copy.
             'credentials' => is_array($credentials) && is_string($credentials['id'] ?? null) && is_string($credentials['secret'] ?? null)

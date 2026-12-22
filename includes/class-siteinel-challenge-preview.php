@@ -15,6 +15,7 @@ use Siteinel\WP\Core\Challenge\L0ChallengeService;
 use Siteinel\WP\Core\Challenge\L0Renderer;
 use Siteinel\WP\Core\Decision\Plan;
 use Siteinel\WP\Core\Challenge\AppChallengeRenderer;
+use Siteinel\WP\Gate\BlockedPage;
 use Siteinel\WP\Gate\Config;
 use Siteinel\WP\Gate\Gate;
 
@@ -112,6 +113,9 @@ class Siteinel_Challenge_Preview {
 		$levels = self::levels( $plan );
 		if ( empty( $levels[ $level ]['available'] ) ) {
 			return self::result( __( 'Not part of your plan', 'siteinel' ), __( 'Dynamic challenges come with the paid plans. Suspected visitors to your site get the basic captcha.', 'siteinel' ) );
+		}
+		if ( 'block' === $level && Siteinel_Settings::blocked_page() ) {
+			return self::with_banner( BlockedPage::html( Siteinel_Help::host(), self::PREVIEW_IP, 'list', null, Gate::language( $_SERVER ) ) );
 		}
 		if ( 'block' === $level ) {
 			return self::result( __( 'Access denied.', 'siteinel' ), __( 'This is all a blocked visitor gets: one line of text, with status 403 Forbidden.', 'siteinel' ) );

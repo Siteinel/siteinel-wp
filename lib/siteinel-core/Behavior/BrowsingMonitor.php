@@ -10,6 +10,7 @@ if (! defined('ABSPATH')) {
 
 /**
  * Turns raw requests into browsing signals: bursts, path breadth, asset scraping and UA anomalies.
+ * Requests by tools, whatever their names, count together for an address and have lower limits.
  * A signal fires when its threshold is reached, then at most once per window while it stays reached,
  * not on every request after (and not again just because a rolling count dipped and re-crossed).
  */
@@ -54,8 +55,19 @@ final class BrowsingMonitor
             }
         }
 
-        if (self::isAnomalousAgent($userAgent, $this->toolAgents) && $this->firstInWindow($ip, 'ua_anomaly', 3600, $now)) {
-            $signals[] = Event::make(EventType::UaAnomaly, $ip, $userAgent, $path, $now);
+        $tool = self::toolName($userAgent, $this->toolAgents);
+        if ($tool !== null) {
+            if ($this->firstInWindow($ip, 'ua_anomaly', 3600, $now)) {
+                $signals[] = Event::make(EventType::UaAnomaly, $ip, $userAgent, $path, $now);
+            }
+            $byTools = $this->counters->hit($ip, 'tools', $t->breadthWindowSeconds, $now);
+            if ($byTools >= $t->toolRequests && $this->firstInWindow($ip, 'tools', $t->breadthWindowSeconds, $now)) {
+                $signals[] = Event::make(EventType::PathBurst, $ip, $userAgent, $path, $now, ['count' => $byTools, 'window_s' => $t->breadthWindowSeconds]);
+            }
+            $kinds = $this->counters->distinct($ip, 'tool_kinds', $tool, 3600, $now);
+            if ($kinds >= $t->toolKinds && $this->firstInWindow($ip, 'tool_kinds', 3600, $now)) {
+                $signals[] = Event::make(EventType::AgentMix, $ip, $userAgent, $path, $now, ['count' => $kinds, 'window_s' => 3600]);
+            }
         }
 
         return array_values(array_filter($signals));
@@ -75,16 +87,26 @@ final class BrowsingMonitor
     /** @param  list<string>  $toolAgents  On top of the built-in ones. */
     public static function isAnomalousAgent(string $userAgent, array $toolAgents = []): bool
     {
+        return self::toolName($userAgent, $toolAgents) !== null;
+    }
+
+    /**
+     * The tool a user agent names, "none" when it is empty, or null for anything else.
+     *
+     * @param  list<string>  $toolAgents  On top of the built-in ones.
+     */
+    public static function toolName(string $userAgent, array $toolAgents = []): ?string
+    {
         $ua = strtolower(trim($userAgent));
         if ($ua === '' || $ua === '-') {
-            return true;
+            return 'none';
         }
         foreach ([...self::TOOL_AGENTS, ...$toolAgents] as $needle) {
             if (str_contains($ua, $needle)) {
-                return true;
+                return $needle;
             }
         }
 
-        return false;
+        return null;
     }
 }

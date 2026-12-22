@@ -64,7 +64,7 @@ class Siteinel_Honeypot {
 			return array();
 		}
 		$base    = rtrim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
-		$allowed = new PathRules( Siteinel_Settings::ai_allowed_paths() );
+		$allowed = new PathRules( Siteinel_Settings::ai_open_paths() );
 		$closed  = new PathRules( Siteinel_Settings::ai_disallowed_paths() );
 		$active  = array();
 		foreach ( self::decoys() as $kind => $path ) {
@@ -75,6 +75,15 @@ class Siteinel_Honeypot {
 		}
 
 		return $active;
+	}
+
+	/**
+	 * Paths of the decoys in use, from the domain root, for a robots.txt written by hand.
+	 *
+	 * @return list<string>
+	 */
+	public static function active_paths() {
+		return array_values( self::active() );
 	}
 
 	/**
@@ -133,7 +142,7 @@ class Siteinel_Honeypot {
 			return;
 		}
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true );
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name that cache plugins look for.
 		}
 		$method = strtoupper( (string) ( $server['REQUEST_METHOD'] ?? 'GET' ) );
 		$body   = 'mcp' === $kind && 'POST' === $method ? (string) file_get_contents( 'php://input', false, null, 0, 8192 ) : '';

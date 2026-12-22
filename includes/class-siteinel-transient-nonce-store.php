@@ -35,7 +35,7 @@ class Siteinel_Transient_Nonce_Store implements NonceStore {
 		}
 
 		$dir = Config::dataDir() . '/nonces';
-		if ( Config::ensureDataDir() && ( is_dir( $dir ) || @mkdir( $dir, 0755 ) ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( Config::ensureDataDir() && wp_mkdir_p( $dir ) ) {
 			self::prune( $dir, max( 1, $ttl_seconds ) );
 			$file = $dir . '/' . $key . '.php';
 			if ( file_exists( $file ) ) {
@@ -69,10 +69,10 @@ class Siteinel_Transient_Nonce_Store implements NonceStore {
 		if ( is_file( $stamp ) && (int) filemtime( $stamp ) > time() - 60 ) {
 			return;
 		}
-		touch( $stamp );
+		touch( $stamp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_touch -- only sets the time; WP_Filesystem may need FTP details that a push does not have.
 		foreach ( glob( $dir . '/*.php' ) ?: array() as $file ) {
 			if ( (int) filemtime( $file ) < time() - $ttl ) {
-				@unlink( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				wp_delete_file( $file );
 			}
 		}
 	}

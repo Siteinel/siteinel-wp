@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Siteinel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 06:31-0700\n"
+"POT-Creation-Date: 2026-12-20 08:49-0700\n"
 "PO-Revision-Date: 2026-12-17 12:00-0700\n"
 "Last-Translator: Siteinel\n"
 "Language-Team: French\n"
@@ -14,46 +14,460 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: admin/class-siteinel-admin.php:112 admin/class-siteinel-admin.php:113
+#: admin/partials/siteinel-tab-help.php:22
+msgid "Copy"
+msgstr "Copier"
+
+#: admin/partials/siteinel-tab-help.php:30
+#: admin/partials/siteinel-admin-display.php:34
+#: admin/partials/siteinel-tab-connection.php:78
+#: admin/partials/siteinel-tab-overview.php:75
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
+
+#: admin/partials/siteinel-tab-help.php:51
+#: admin/partials/siteinel-tab-help.php:151
+msgid "Sitemap"
+msgstr "Plan du site (sitemap)"
+
+#: admin/partials/siteinel-tab-help.php:52
+#: admin/partials/siteinel-tab-help.php:185
+msgid "Get help"
+msgstr "Obtenir de l’aide"
+
+#: admin/partials/siteinel-tab-help.php:56
+msgid "Files that tell bots about your site"
+msgstr "Les fichiers qui informent les bots sur votre site"
+
+#: admin/partials/siteinel-tab-help.php:57
+msgid ""
+"You do not need any of this for Siteinel to work. These files are for bots "
+"that follow the rules, and Siteinel stops the others. Everything below is "
+"filled in for your site."
+msgstr ""
+"Siteinel fonctionne sans tout cela. Ces fichiers s’adressent aux bots qui "
+"respectent les règles, et Siteinel arrête les autres. Tout ce qui suit est "
+"déjà rempli pour votre site."
+
+#: admin/partials/siteinel-tab-help.php:63
+msgid "How to add a file to your site"
+msgstr "Comment ajouter un fichier à votre site"
+
+#: admin/partials/siteinel-tab-help.php:67
+msgid ""
+"Copy the text below into a plain text editor, change what you like, and save "
+"it under the name given. Not in Word: it adds formatting."
+msgstr ""
+"Copiez le texte ci-dessous dans un éditeur de texte brut, modifiez ce que "
+"vous voulez et enregistrez-le sous le nom indiqué. Pas dans Word, qui ajoute "
+"de la mise en forme."
+
+#. translators: %s: folder on the server
+#: admin/partials/siteinel-tab-help.php:69
+#, php-format
+msgid ""
+"Open the file manager of your hosting, or connect with SFTP, and go to the "
+"main folder of the domain. On this server it is probably %s."
+msgstr ""
+"Ouvrez le gestionnaire de fichiers de votre hébergement, ou connectez-vous "
+"en SFTP, et allez dans le dossier principal du domaine. Sur ce serveur, "
+"c’est probablement %s."
+
+#: admin/partials/siteinel-tab-help.php:70
+msgid ""
+"If a file with that name is already there, add your lines to it. Otherwise "
+"upload yours."
+msgstr ""
+"Si un fichier de ce nom s’y trouve déjà, ajoutez-y vos lignes. Sinon, "
+"envoyez le vôtre."
+
+#. translators: 1: folder of the site, such as /blog, 2: address
+#: admin/partials/siteinel-tab-help.php:78
+#, php-format
+msgid ""
+"This WordPress is in the folder %1$s. Bots look for robots.txt only at the "
+"top of the domain, at %2$s, and it counts for everything on the domain. "
+"llms.txt goes into the folder of this WordPress."
+msgstr ""
+"Ce WordPress se trouve dans le dossier %1$s. Les bots cherchent robots.txt "
+"uniquement à la racine du domaine, à l’adresse %2$s, et il vaut pour tout le "
+"domaine. llms.txt va dans le dossier de ce WordPress."
+
+#: admin/partials/siteinel-tab-help.php:87
+#: admin/partials/siteinel-tab-help.php:126
+#: admin/partials/siteinel-tab-help.php:154
+msgid "Open yours"
+msgstr "Ouvrir le vôtre"
+
+#: admin/partials/siteinel-tab-help.php:89
+msgid ""
+"Tells bots which pages to leave alone. It is a request: good bots follow it, "
+"others do not."
+msgstr ""
+"Indique aux bots les pages à laisser tranquilles. C’est une demande : les "
+"bons bots la respectent, les autres non."
+
+#: admin/partials/siteinel-tab-help.php:93
+msgid ""
+"Your site has its own robots.txt file. Add the lines you want to it. Nothing "
+"else adds lines to that file: not WordPress, not Siteinel."
+msgstr ""
+"Votre site a son propre fichier robots.txt. Ajoutez-y les lignes que vous "
+"voulez. Rien d’autre n’y ajoute de lignes, ni WordPress, ni Siteinel."
+
+#: admin/partials/siteinel-tab-help.php:95
+msgid ""
+"We found no robots.txt file at the top of your domain. The one WordPress "
+"makes is not used there, so you need a file."
+msgstr ""
+"Nous n’avons trouvé aucun fichier robots.txt à la racine de votre domaine. "
+"Celui que produit WordPress n’y est pas utilisé : il vous faut donc un "
+"fichier."
+
+#: admin/partials/siteinel-tab-help.php:97
+msgid ""
+"Your site has no robots.txt file, and does not need one: WordPress answers "
+"this address itself, and Siteinel adds its decoys there while the AI "
+"honeypot is on. Make a file only if you want more rules, such as those for "
+"AI bots below. It then replaces the one from WordPress completely."
+msgstr ""
+"Votre site n’a pas de fichier robots.txt et n’en a pas besoin : WordPress "
+"répond lui-même à cette adresse, et Siteinel y ajoute ses leurres tant que "
+"le piège à IA est activé. Ne créez un fichier que si vous voulez d’autres "
+"règles, comme celles pour les bots d’IA ci-dessous. Il remplace alors "
+"entièrement celui de WordPress."
+
+#: admin/partials/siteinel-tab-help.php:101
+msgid "robots.txt for this site"
+msgstr "robots.txt pour ce site"
+
+#: admin/partials/siteinel-tab-help.php:103
+msgid ""
+"There are no rules for AI bots in it, because no URL is closed to them under "
+"Protection."
+msgstr ""
+"Il ne contient aucune règle pour les bots d’IA, car aucune URL ne leur est "
+"fermée sous Protection."
+
+#: admin/partials/siteinel-tab-help.php:105
+msgid ""
+"The rules for AI bots are the ones you chose under Protection. Copy the text "
+"again when you change them."
+msgstr ""
+"Les règles pour les bots d’IA sont celles que vous avez choisies sous "
+"Protection. Copiez de nouveau le texte quand vous les modifiez."
+
+#: admin/partials/siteinel-tab-help.php:107
+msgid "What the lines mean"
+msgstr "Ce que signifient les lignes"
+
+#: admin/partials/siteinel-tab-help.php:110
+msgid ""
+"The bot that the next lines are for. An asterisk (*) means every bot that is "
+"not named. A named bot follows only its own lines."
+msgstr ""
+"Le bot concerné par les lignes suivantes. Un astérisque (*) désigne tous les "
+"bots qui ne sont pas nommés. Un bot nommé ne suit que ses propres lignes."
+
+#: admin/partials/siteinel-tab-help.php:112
+msgid ""
+"Do not read addresses that start with this. A single slash (/) is the whole "
+"site."
+msgstr ""
+"Ne pas lire les adresses qui commencent ainsi. Une seule barre oblique (/) "
+"désigne tout le site."
+
+#: admin/partials/siteinel-tab-help.php:114
+msgid "An exception to Disallow. The longer rule wins."
+msgstr "Une exception à Disallow. La règle la plus longue l’emporte."
+
+#: admin/partials/siteinel-tab-help.php:116
+msgid "The full address of your sitemap."
+msgstr "L’adresse complète de votre sitemap."
+
+#: admin/partials/siteinel-tab-help.php:118
+msgid ""
+"Google-Extended and Applebot-Extended are not visitors. They tell Google and "
+"Apple not to use your pages for AI, and do not change your place in their "
+"search results."
+msgstr ""
+"Google-Extended et Applebot-Extended ne sont pas des visiteurs. Ils "
+"demandent à Google et à Apple de ne pas utiliser vos pages pour l’IA, et ne "
+"changent pas votre place dans leurs résultats de recherche."
+
+#: admin/partials/siteinel-tab-help.php:119
+#: admin/partials/siteinel-tab-help.php:144
+msgid "Check it"
+msgstr "Vérifier"
+
+#: admin/partials/siteinel-tab-help.php:120
+msgid ""
+"Open the address in a private window: you should see your text. Google "
+"Search Console shows under Settings → robots.txt whether Google could read "
+"it."
+msgstr ""
+"Ouvrez l’adresse dans une fenêtre privée : vous devriez voir votre texte. La "
+"Google Search Console indique sous Paramètres → robots.txt si Google a pu le "
+"lire."
+
+#: admin/partials/siteinel-tab-help.php:128
+msgid ""
+"A short guide to your site for AI assistants: what it is about and which "
+"pages matter. Add one only if you want AI to read your site. It is a "
+"proposal, and not every AI company uses it."
+msgstr ""
+"Un petit guide de votre site pour les assistants IA : de quoi il parle et "
+"quelles pages comptent. N’en ajoutez un que si vous voulez que l’IA lise "
+"votre site. C’est une proposition, que toutes les entreprises d’IA "
+"n’utilisent pas."
+
+#: admin/partials/siteinel-tab-help.php:132
+msgid "Your site has its own llms.txt file. No decoy is shown at this address."
+msgstr ""
+"Votre site a son propre fichier llms.txt. Aucun leurre n’est affiché à cette "
+"adresse."
+
+#: admin/partials/siteinel-tab-help.php:134
+msgid ""
+"Your AI honeypot shows a decoy at this address, and whoever opens it counts "
+"as suspicious. Your own file takes its place. Also open the address to AI, "
+"as below, so that robots.txt no longer tells bots to stay away."
+msgstr ""
+"Votre piège à IA affiche un leurre à cette adresse, et quiconque l’ouvre "
+"devient suspect. Votre propre fichier prend sa place. Ouvrez aussi l’adresse "
+"à l’IA, comme ci-dessous, pour que robots.txt ne demande plus aux bots de "
+"rester à l’écart."
+
+#: admin/partials/siteinel-tab-help.php:136
+msgid "Your site has no llms.txt file."
+msgstr "Votre site n’a pas de fichier llms.txt."
+
+#: admin/partials/siteinel-tab-help.php:140
+msgid "llms.txt for this site, with your pages"
+msgstr "llms.txt pour ce site, avec vos pages"
+
+#: admin/partials/siteinel-tab-help.php:141
+msgid ""
+"Say in a few words after each link what the page is about, and take out what "
+"AI should not read."
+msgstr ""
+"Dites en quelques mots après chaque lien de quoi parle la page, et retirez "
+"ce que l’IA ne doit pas lire."
+
+#: admin/partials/siteinel-tab-help.php:142
+msgid "Add this line under Protection → URLs open to AI bots"
+msgstr "Ajoutez cette ligne sous Protection → URL ouvertes aux bots d’IA"
+
+#: admin/partials/siteinel-tab-help.php:143
+msgid ""
+"Open the pages in your llms.txt there as well. While they are closed, AI "
+"bots get 403 Forbidden on them."
+msgstr ""
+"Ouvrez-y aussi les pages de votre llms.txt. Tant qu’elles sont fermées, les "
+"bots d’IA y reçoivent 403 Forbidden."
+
+#: admin/partials/siteinel-tab-help.php:143
+#: admin/partials/siteinel-tab-overview.php:78
+msgid "Change protection"
+msgstr "Modifier la protection"
+
+#: admin/partials/siteinel-tab-help.php:145
+msgid ""
+"This command asks for the file as GPTBot. You should see your text. If you "
+"see \"Access denied.\", the address is still closed."
+msgstr ""
+"Cette commande demande le fichier en tant que GPTBot. Vous devriez voir "
+"votre texte. Si vous voyez « Access denied. », l’adresse est encore fermée."
+
+#: admin/partials/siteinel-tab-help.php:146
+msgid "For a terminal on your computer"
+msgstr "Pour un terminal sur votre ordinateur"
+
+#: admin/partials/siteinel-tab-help.php:158
+msgid ""
+"A list of all your public pages for search engines. WordPress, or your SEO "
+"plugin, writes it and keeps it up to date. Do not write one by hand."
+msgstr ""
+"La liste de toutes vos pages publiques pour les moteurs de recherche. "
+"WordPress, ou votre extension SEO, l’écrit et la tient à jour. Ne l’écrivez "
+"pas à la main."
+
+#: admin/partials/siteinel-tab-help.php:160
+msgid "Address of your sitemap"
+msgstr "Adresse de votre sitemap"
+
+#: admin/partials/siteinel-tab-help.php:161
+msgid "Line for a robots.txt of your own"
+msgstr "Ligne pour un robots.txt à vous"
+
+#: admin/partials/siteinel-tab-help.php:163
+msgid ""
+"We found no sitemap. WordPress makes none while Settings → Reading → "
+"\"Discourage search engines\" is ticked, or when a plugin turned it off. "
+"Check there, or in the settings of your SEO plugin."
+msgstr ""
+"Nous n’avons trouvé aucun sitemap. WordPress n’en produit pas tant que la "
+"case demandant aux moteurs de ne pas indexer le site est cochée sous "
+"Réglages → Lecture, ou si une extension l’a désactivé. Vérifiez là, ou dans "
+"les réglages de votre extension SEO."
+
+#: admin/partials/siteinel-tab-help.php:165
+msgid "Check it and tell search engines"
+msgstr "Vérifier et informer les moteurs de recherche"
+
+#: admin/partials/siteinel-tab-help.php:169
+msgid ""
+"Open the address. You should see a list of links. If you see \"not found\", "
+"save Settings → Permalinks once and try again."
+msgstr ""
+"Ouvrez l’adresse. Vous devriez voir une liste de liens. Si vous voyez "
+"« introuvable », enregistrez une fois Réglages → Permaliens et réessayez."
+
+#: admin/partials/siteinel-tab-help.php:170
+msgid ""
+"In Google Search Console, choose your site, then Sitemaps, and paste the "
+"address."
+msgstr ""
+"Dans la Google Search Console, choisissez votre site, puis Sitemaps, et "
+"collez l’adresse."
+
+#: admin/partials/siteinel-tab-help.php:171
+msgid ""
+"In Bing Webmaster Tools, do the same. Other search engines use the Bing "
+"index or read robots.txt."
+msgstr ""
+"Faites de même dans Bing Webmaster Tools. D’autres moteurs utilisent l’index "
+"de Bing ou lisent robots.txt."
+
+#: admin/partials/siteinel-tab-help.php:180
+msgid ""
+"You block web search engines under Protection, so they cannot read your "
+"sitemap or your pages."
+msgstr ""
+"Vous bloquez les moteurs de recherche sous Protection : ils ne peuvent donc "
+"lire ni votre sitemap ni vos pages."
+
+#: admin/partials/siteinel-tab-help.php:188
+msgid "Write to us"
+msgstr "Écrivez-nous"
+
+#: admin/partials/siteinel-tab-help.php:191
+msgid "Tell us your domain and what you expected to happen."
+msgstr "Indiquez votre domaine et ce à quoi vous vous attendiez."
+
+#: admin/partials/siteinel-tab-help.php:195
+msgid "Guides"
+msgstr "Guides"
+
+#: admin/partials/siteinel-tab-help.php:197
+msgid "Open the guides"
+msgstr "Ouvrir les guides"
+
+#: admin/partials/siteinel-tab-help.php:198
+msgid "Sign in with your Siteinel account to read them."
+msgstr "Connectez-vous avec votre compte Siteinel pour les lire."
+
+#: admin/partials/siteinel-tab-help.php:198
+msgid "They come with a Siteinel account, also a free one."
+msgstr "Ils sont inclus dans tout compte Siteinel, même gratuit."
+
+#: admin/partials/siteinel-tab-help.php:202
+msgid "Somebody was blocked by mistake"
+msgstr "Quelqu’un a été bloqué par erreur"
+
+#: admin/partials/siteinel-tab-help.php:203
+msgid ""
+"You, or the person who was blocked, can appeal the block of an IP address or "
+"a user agent. The Siteinel team looks at every appeal."
+msgstr ""
+"Vous, ou la personne bloquée, pouvez contester le blocage d’une adresse IP "
+"ou d’un agent utilisateur. L’équipe Siteinel examine chaque demande."
+
+#: admin/partials/siteinel-tab-help.php:204
+msgid "Open the appeal form"
+msgstr "Ouvrir le formulaire de contestation"
+
+#. translators: 1: domain, 2: address of the form
+#: admin/partials/siteinel-tab-help.php:209
+#, php-format
+msgid ""
+"You could not open %1$s? Our bot protection may have blocked you by mistake. "
+"Please fill in this form, and a person will look at it: %2$s\n"
+"Open it with the same device and connection, so that it can fill in your IP "
+"address."
+msgstr ""
+"Vous n’avez pas pu ouvrir %1$s ? Notre protection contre les bots vous a "
+"peut-être bloqué par erreur. Remplissez ce formulaire et une personne "
+"l’examinera : %2$s\n"
+"Ouvrez-le avec le même appareil et la même connexion, afin qu’il puisse "
+"indiquer votre adresse IP."
+
+#: admin/partials/siteinel-tab-help.php:210
+msgid "Text for the person who was blocked"
+msgstr "Texte pour la personne bloquée"
+
+#: admin/partials/siteinel-tab-help.php:214
+msgid ""
+"Without a Siteinel account, the team cannot lift a block on your site for "
+"you. A block after five wrong captchas ends after 24 hours, and you can turn "
+"that rule off under Protection."
+msgstr ""
+"Sans compte Siteinel, l’équipe ne peut pas lever un blocage sur votre site à "
+"votre place. Un blocage après cinq captchas incorrects prend fin au bout de "
+"24 heures, et vous pouvez désactiver cette règle sous Protection."
+
+#: admin/partials/siteinel-tab-help.php:217
+msgid "Copied"
+msgstr "Copié"
+
+#: admin/partials/siteinel-tab-help.php:217
+msgid "Could not copy. The text is selected: press Ctrl+C or ⌘C."
+msgstr "Copie impossible. Le texte est sélectionné : appuyez sur Ctrl+C ou ⌘C."
+
+#: admin/class-siteinel-admin.php:113 admin/class-siteinel-admin.php:114
 msgid "Siteinel"
 msgstr "Siteinel"
 
-#: admin/class-siteinel-admin.php:127
+#: admin/class-siteinel-admin.php:128
 msgid "Overview"
 msgstr "Vue d’ensemble"
 
-#: admin/class-siteinel-admin.php:128
+#: admin/class-siteinel-admin.php:129
 msgid "Protection"
 msgstr "Protection"
 
-#: admin/class-siteinel-admin.php:129
+#: admin/class-siteinel-admin.php:130
 msgid "Connection"
 msgstr "Connexion"
 
-#: admin/class-siteinel-admin.php:163
+#: admin/class-siteinel-admin.php:131
+msgid "Help"
+msgstr "Aide"
+
+#: admin/class-siteinel-admin.php:165
 msgid "Free plan"
 msgstr "Offre gratuite"
 
-#: admin/class-siteinel-admin.php:169
+#: admin/class-siteinel-admin.php:171
 msgid "unknown plan"
 msgstr "forfait inconnu"
 
 #. translators: %s: human time diff
-#: admin/class-siteinel-admin.php:180
+#: admin/class-siteinel-admin.php:182
 #, php-format
 msgid "%s ago"
 msgstr "il y a %s"
 
-#: admin/class-siteinel-admin.php:180
+#: admin/class-siteinel-admin.php:182
 msgid "never"
 msgstr "jamais"
 
-#: admin/class-siteinel-admin.php:192
-#: admin/partials/siteinel-tab-overview.php:111
+#: admin/class-siteinel-admin.php:194
+#: admin/partials/siteinel-tab-overview.php:115
 msgid "Details"
 msgstr "Détails"
 
-#: admin/class-siteinel-admin.php:195
+#: admin/class-siteinel-admin.php:197
 msgid ""
 "The last connection to Siteinel failed. Protection keeps running on the "
 "local list."
@@ -61,11 +475,11 @@ msgstr ""
 "La dernière connexion à Siteinel a échoué. La protection continue avec la "
 "liste locale."
 
-#: admin/class-siteinel-admin.php:198
+#: admin/class-siteinel-admin.php:200
 msgid "Your Siteinel plan is not active."
 msgstr "Votre offre Siteinel n’est pas active."
 
-#: admin/class-siteinel-admin.php:202
+#: admin/class-siteinel-admin.php:204
 msgid ""
 "Your site has its own robots.txt file, so Siteinel cannot add the decoys to "
 "it. Add a few lines yourself."
@@ -73,23 +487,23 @@ msgstr ""
 "Votre site a son propre fichier robots.txt, Siteinel ne peut donc pas y "
 "ajouter les leurres. Ajoutez quelques lignes vous-même."
 
-#: admin/class-siteinel-admin.php:202
+#: admin/class-siteinel-admin.php:204
 msgid "Show the lines"
 msgstr "Afficher les lignes"
 
-#: admin/class-siteinel-admin.php:248
+#: admin/class-siteinel-admin.php:250
 msgid "Enter a setup code to connect."
 msgstr "Saisissez un code de configuration pour vous connecter."
 
-#: admin/class-siteinel-admin.php:253
+#: admin/class-siteinel-admin.php:255
 msgid "That is not a setup code. It looks like BCDF-2345."
 msgstr "Ce n’est pas un code de configuration. Il ressemble à BCDF-2345."
 
-#: admin/class-siteinel-admin.php:259
+#: admin/class-siteinel-admin.php:261
 msgid "Could not determine this site hostname."
 msgstr "Impossible de déterminer le nom d’hôte de ce site."
 
-#: admin/class-siteinel-admin.php:293
+#: admin/class-siteinel-admin.php:295
 msgid "Connected to Siteinel."
 msgstr "Connecté à Siteinel."
 
@@ -139,7 +553,7 @@ msgid "Show the graph as a table"
 msgstr "Afficher le graphique sous forme de tableau"
 
 #: admin/partials/siteinel-admin-display.php:33
-#: admin/partials/siteinel-tab-overview.php:137
+#: admin/partials/siteinel-tab-overview.php:141
 msgid "No account"
 msgstr "Sans compte"
 
@@ -150,12 +564,6 @@ msgstr "Ouvrir votre compte Siteinel"
 #: admin/partials/siteinel-admin-display.php:34
 msgid "Sign in"
 msgstr "Se connecter"
-
-#: admin/partials/siteinel-admin-display.php:34
-#: admin/partials/siteinel-tab-connection.php:78
-#: admin/partials/siteinel-tab-overview.php:71
-msgid "(opens in a new tab)"
-msgstr "(s’ouvre dans un nouvel onglet)"
 
 #: admin/partials/siteinel-admin-display.php:51
 msgid ""
@@ -241,7 +649,7 @@ msgid "Connect your account"
 msgstr "Connectez votre compte"
 
 #: admin/partials/siteinel-tab-connection.php:75
-#: admin/partials/siteinel-tab-overview.php:96
+#: admin/partials/siteinel-tab-overview.php:100
 msgid ""
 "Enter the one-time setup code from your Siteinel account (Domains → Setup "
 "code). Codes expire in 24 hours."
@@ -270,17 +678,17 @@ msgid "bundled baseline"
 msgstr "base incluse"
 
 #: admin/partials/siteinel-tab-connection.php:92
-#: admin/partials/siteinel-tab-overview.php:58
+#: admin/partials/siteinel-tab-overview.php:62
 msgid "Last list pull"
 msgstr "Dernière récupération de la liste"
 
 #: admin/partials/siteinel-tab-connection.php:93
-#: admin/partials/siteinel-tab-overview.php:59
+#: admin/partials/siteinel-tab-overview.php:63
 msgid "Last push received"
 msgstr "Dernier push reçu"
 
 #: admin/partials/siteinel-tab-connection.php:94
-#: admin/partials/siteinel-tab-overview.php:60
+#: admin/partials/siteinel-tab-overview.php:64
 msgid "Last behavior report"
 msgstr "Dernier rapport de comportement"
 
@@ -305,12 +713,12 @@ msgid "Early check (must-use loader)"
 msgstr "Vérification précoce (chargeur must-use)"
 
 #: admin/partials/siteinel-tab-connection.php:113
-#: admin/partials/siteinel-tab-overview.php:61
+#: admin/partials/siteinel-tab-overview.php:65
 msgid "Installed"
 msgstr "Installé"
 
 #: admin/partials/siteinel-tab-connection.php:113
-#: admin/partials/siteinel-tab-overview.php:61
+#: admin/partials/siteinel-tab-overview.php:65
 msgid "Not installed"
 msgstr "Non installé"
 
@@ -388,7 +796,7 @@ msgstr ""
 
 #. translators: %s: directory path
 #: admin/partials/siteinel-tab-overview.php:26
-#: includes/class-siteinel-gate-sync.php:101
+#: includes/class-siteinel-gate-sync.php:105
 #, php-format
 msgid ""
 "Siteinel is not protecting this site: it cannot write to %s. Make that "
@@ -419,176 +827,177 @@ msgstr ""
 msgid "The bot list was updated %s."
 msgstr "Dernière mise à jour de la liste de bots : %s."
 
-#: admin/partials/siteinel-tab-overview.php:34
+#: admin/partials/siteinel-tab-overview.php:36
 msgid "New versions arrive as soon as they are published."
 msgstr "Les nouvelles versions arrivent dès leur publication."
 
-#: admin/partials/siteinel-tab-overview.php:34
+#: admin/partials/siteinel-tab-overview.php:36
 msgid "Your plan pulls updates on its schedule."
 msgstr "Votre offre récupère les mises à jour selon son calendrier."
 
-#: admin/partials/siteinel-tab-overview.php:39
-#: admin/partials/siteinel-tab-overview.php:46
+#: admin/partials/siteinel-tab-overview.php:42
+#: admin/partials/siteinel-tab-overview.php:49
 msgid "Off"
 msgstr "Désactivé"
 
-#: admin/partials/siteinel-tab-overview.php:41
+#: admin/partials/siteinel-tab-overview.php:44
 msgid "Closed on some URLs"
 msgstr "Fermé sur certaines URL"
 
-#: admin/partials/siteinel-tab-overview.php:43
+#: admin/partials/siteinel-tab-overview.php:46
 msgid "Closed on the whole site"
 msgstr "Fermé sur tout le site"
 
-#: admin/partials/siteinel-tab-overview.php:43
+#: admin/partials/siteinel-tab-overview.php:46
 msgid "Closed, with exceptions"
 msgstr "Fermé, avec des exceptions"
 
-#: admin/partials/siteinel-tab-overview.php:46
+#: admin/partials/siteinel-tab-overview.php:49
 msgid "On"
 msgstr "Activé"
 
-#: admin/partials/siteinel-tab-overview.php:50
+#: admin/partials/siteinel-tab-overview.php:53
 msgid "AI bots"
 msgstr "Bots d’IA"
 
-#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-overview.php:54
 #: admin/partials/siteinel-tab-protection.php:53
 msgid "Confirmed bots"
 msgstr "Bots confirmés"
 
-#: admin/partials/siteinel-tab-overview.php:51
 #: admin/partials/siteinel-tab-overview.php:54
-#: includes/class-siteinel-challenge-preview.php:71
+#: admin/partials/siteinel-tab-overview.php:58
+#: includes/class-siteinel-challenge-preview.php:72
 msgid "Blocked: 403 Forbidden"
 msgstr "Bloqué : 403 Forbidden"
 
-#: admin/partials/siteinel-tab-overview.php:51
+#: admin/partials/siteinel-tab-overview.php:54
 msgid "Hard challenge"
 msgstr "Défi difficile"
 
-#: admin/partials/siteinel-tab-overview.php:52
+#: admin/partials/siteinel-tab-overview.php:55
 #: admin/partials/siteinel-tab-protection.php:61
 msgid "Behavior check"
 msgstr "Vérification du comportement"
 
-#: admin/partials/siteinel-tab-overview.php:53
-#: admin/partials/siteinel-tab-protection.php:68
+#: admin/partials/siteinel-tab-overview.php:56
+#: admin/partials/siteinel-tab-protection.php:62
+msgid "Block after five wrong captchas"
+msgstr "Bloquer après cinq captchas ratés"
+
+#: admin/partials/siteinel-tab-overview.php:57
+#: admin/partials/siteinel-tab-protection.php:70
 msgid "AI honeypot"
 msgstr "Piège à IA"
 
-#: admin/partials/siteinel-tab-overview.php:54
+#: admin/partials/siteinel-tab-overview.php:58
 msgid "Web search engines"
 msgstr "Moteurs de recherche web"
 
-#: admin/partials/siteinel-tab-overview.php:54
+#: admin/partials/siteinel-tab-overview.php:58
 msgid "Let through"
 msgstr "Autorisés"
 
-#: admin/partials/siteinel-tab-overview.php:57
+#: admin/partials/siteinel-tab-overview.php:61
 msgid "Account"
 msgstr "Compte"
 
-#: admin/partials/siteinel-tab-overview.php:59
-#: admin/partials/siteinel-tab-overview.php:139
+#: admin/partials/siteinel-tab-overview.php:63
+#: admin/partials/siteinel-tab-overview.php:143
 msgid "Paid plans"
 msgstr "Offres payantes"
 
-#: admin/partials/siteinel-tab-overview.php:61
+#: admin/partials/siteinel-tab-overview.php:65
 msgid "Early check"
 msgstr "Contrôle anticipé"
 
-#: admin/partials/siteinel-tab-overview.php:67
+#: admin/partials/siteinel-tab-overview.php:71
 msgid "Your site is guarded"
 msgstr "Votre site est protégé"
 
-#: admin/partials/siteinel-tab-overview.php:67
+#: admin/partials/siteinel-tab-overview.php:71
 msgid "Your site is not guarded"
 msgstr "Votre site n’est pas protégé"
 
-#: admin/partials/siteinel-tab-overview.php:71
+#: admin/partials/siteinel-tab-overview.php:75
 msgid "Create a free account"
 msgstr "Créer un compte gratuit"
 
-#: admin/partials/siteinel-tab-overview.php:73
-#: admin/partials/siteinel-tab-protection.php:87
+#: admin/partials/siteinel-tab-overview.php:77
+#: admin/partials/siteinel-tab-protection.php:89
 msgid "See what a bot sees"
 msgstr "Voir ce que voit un bot"
 
-#: admin/partials/siteinel-tab-overview.php:74
-msgid "Change protection"
-msgstr "Modifier la protection"
-
-#: admin/partials/siteinel-tab-overview.php:95
+#: admin/partials/siteinel-tab-overview.php:99
 msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
 
-#: admin/partials/siteinel-tab-overview.php:111
+#: admin/partials/siteinel-tab-overview.php:115
 msgid "Change"
 msgstr "Modifier"
 
-#: admin/partials/siteinel-tab-overview.php:125
+#: admin/partials/siteinel-tab-overview.php:129
 msgid "What an account adds"
 msgstr "Ce qu’apporte un compte"
 
-#: admin/partials/siteinel-tab-overview.php:129
+#: admin/partials/siteinel-tab-overview.php:133
 msgid "Not now"
 msgstr "Pas maintenant"
 
-#: admin/partials/siteinel-tab-overview.php:138
+#: admin/partials/siteinel-tab-overview.php:142
 msgid "Free account"
 msgstr "Compte gratuit"
 
-#: admin/partials/siteinel-tab-overview.php:143
+#: admin/partials/siteinel-tab-overview.php:147
 msgid "Bot list"
 msgstr "Liste de bots"
 
-#: admin/partials/siteinel-tab-overview.php:143
+#: admin/partials/siteinel-tab-overview.php:147
 msgid "Comes with each release"
 msgstr "Fournie avec chaque version"
 
-#: admin/partials/siteinel-tab-overview.php:143
+#: admin/partials/siteinel-tab-overview.php:147
 msgid "Updated once a year"
 msgstr "Mise à jour une fois par an"
 
-#: admin/partials/siteinel-tab-overview.php:143
+#: admin/partials/siteinel-tab-overview.php:147
 msgid "Updated often, sent by push"
 msgstr "Mise à jour souvent, envoyée par push"
 
-#: admin/partials/siteinel-tab-overview.php:144
+#: admin/partials/siteinel-tab-overview.php:148
 msgid "AI crawlers"
 msgstr "Robots d’exploration d’IA"
 
-#: admin/partials/siteinel-tab-overview.php:144
+#: admin/partials/siteinel-tab-overview.php:148
 msgid "AI companies"
 msgstr "Entreprises d’IA"
 
-#: admin/partials/siteinel-tab-overview.php:144
+#: admin/partials/siteinel-tab-overview.php:148
 msgid "Also big platforms such as Meta and Google"
 msgstr "Aussi les grandes plateformes comme Meta et Google"
 
-#: admin/partials/siteinel-tab-overview.php:145
+#: admin/partials/siteinel-tab-overview.php:149
 msgid "Challenge"
 msgstr "Défi"
 
-#: admin/partials/siteinel-tab-overview.php:145
-#: includes/class-siteinel-challenge-preview.php:55
+#: admin/partials/siteinel-tab-overview.php:149
+#: includes/class-siteinel-challenge-preview.php:56
 msgid "Basic captcha"
 msgstr "Captcha de base"
 
-#: admin/partials/siteinel-tab-overview.php:145
+#: admin/partials/siteinel-tab-overview.php:149
 msgid "Dynamic: light, medium and hard"
 msgstr "Dynamique : léger, moyen et difficile"
 
-#: admin/partials/siteinel-tab-overview.php:146
+#: admin/partials/siteinel-tab-overview.php:150
 msgid "Helps flag new crawlers"
 msgstr "Aide à signaler de nouveaux robots"
 
-#: admin/partials/siteinel-tab-overview.php:146
+#: admin/partials/siteinel-tab-overview.php:150
 msgid "No"
 msgstr "Non"
 
-#: admin/partials/siteinel-tab-overview.php:146
+#: admin/partials/siteinel-tab-overview.php:150
 msgid "Yes"
 msgstr "Oui"
 
@@ -668,17 +1077,43 @@ msgstr "Personne n’entre depuis ces adresses."
 msgid ""
 "Shows a captcha to visitors that behave like a bot: very fast reading, "
 "missing browser headers, opening decoys, or a browser driven by software. "
-"Adds a small script to your pages that sends four numbers and the page path "
+"Adds a small script to your pages that sends five numbers and the page path "
 "to your own site. It never reads text, keystrokes or form data."
 msgstr ""
 "Présente un captcha aux visiteurs qui se comportent comme un bot : lecture "
 "très rapide, en-têtes de navigateur manquants, ouverture de leurres ou "
 "navigateur piloté par un logiciel. Ajoute à vos pages un petit script qui "
-"envoie quatre nombres et le chemin de la page à votre propre site. Il ne lit "
+"envoie cinq nombres et le chemin de la page à votre propre site. Il ne lit "
 "jamais de texte, de frappes ni de données de formulaire."
 
+#: admin/partials/siteinel-tab-protection.php:62
+msgid ""
+"An address that gets five captchas wrong within a day, and none right, gets "
+"403 Forbidden for 24 hours. Search engines are never blocked by this, and "
+"neither are visitors who passed a captcha."
+msgstr ""
+"Une adresse qui rate cinq captchas en une journée, sans en réussir un seul, "
+"reçoit 403 Forbidden pendant 24 heures. Cela ne bloque jamais les moteurs de "
+"recherche, ni les visiteurs qui ont réussi un captcha."
+
+#: admin/partials/siteinel-tab-protection.php:63
+msgid "Siteinel page for blocked visitors"
+msgstr "Page Siteinel pour les visiteurs bloqués"
+
+#: admin/partials/siteinel-tab-protection.php:63
+msgid ""
+"Tells blocked visitors why, that Siteinel protects this site, and where to "
+"appeal if it is a mistake. The link to siteinel.app contains your domain, "
+"the IP address of the visitor and the reason. When off, they only read "
+"\"Access denied.\""
+msgstr ""
+"Indique aux visiteurs bloqués pourquoi, que Siteinel protège ce site et où "
+"contester si c’est une erreur. Le lien vers siteinel.app contient votre "
+"domaine, l’adresse IP du visiteur et la raison. Désactivé, ils lisent "
+"seulement « Accès refusé. »"
+
 #. translators: %s: list of URLs
-#: admin/partials/siteinel-tab-protection.php:71
+#: admin/partials/siteinel-tab-protection.php:73
 #, php-format
 msgid ""
 "Serves decoy URLs that only AI agents look for: %s. They contain nothing "
@@ -692,7 +1127,7 @@ msgstr ""
 "Siteinel, les agents qui les ouvrent sont signalés. Les URL ouvertes à l’IA "
 "ci-dessus n’ont pas de leurre."
 
-#: admin/partials/siteinel-tab-protection.php:78
+#: admin/partials/siteinel-tab-protection.php:80
 msgid ""
 "Your site has its own robots.txt file, which Siteinel does not change. Add "
 "these lines to it, so that well-behaved crawlers stay away from the decoys:"
@@ -701,7 +1136,7 @@ msgstr ""
 "Ajoutez-y ces lignes pour que les robots d’exploration respectueux restent à "
 "l’écart des leurres :"
 
-#: admin/partials/siteinel-tab-protection.php:88
+#: admin/partials/siteinel-tab-protection.php:90
 msgid ""
 "Opens a simulated suspected visit in a new tab. You can solve the challenge "
 "yourself. Nothing is recorded and your own access does not change."
@@ -710,29 +1145,29 @@ msgstr ""
 "résoudre le défi vous-même. Rien n’est enregistré et votre propre accès ne "
 "change pas."
 
-#: admin/partials/siteinel-tab-protection.php:91
+#: admin/partials/siteinel-tab-protection.php:93
 msgid "Response"
 msgstr "Réponse"
 
 #. translators: %s: challenge level
-#: admin/partials/siteinel-tab-protection.php:96
+#: admin/partials/siteinel-tab-protection.php:98
 #, php-format
 msgid "%s (paid plans)"
 msgstr "%s (forfaits payants)"
 
-#: admin/partials/siteinel-tab-protection.php:99
+#: admin/partials/siteinel-tab-protection.php:101
 msgid "Try it in a new tab"
 msgstr "Essayer dans un nouvel onglet"
 
-#: admin/partials/siteinel-tab-protection.php:105
+#: admin/partials/siteinel-tab-protection.php:107
 msgid "Search engines and site setup"
 msgstr "Moteurs de recherche et configuration du site"
 
-#: admin/partials/siteinel-tab-protection.php:107
+#: admin/partials/siteinel-tab-protection.php:109
 msgid "Block web search engines"
 msgstr "Bloquer les moteurs de recherche web"
 
-#: admin/partials/siteinel-tab-protection.php:107
+#: admin/partials/siteinel-tab-protection.php:109
 msgid ""
 "Off by default: Google, Bing, Amazon search (Amzn-SearchBot, Amzn-User) and "
 "other search engines are let through."
@@ -740,7 +1175,7 @@ msgstr ""
 "Désactivé par défaut : Google, Bing, la recherche Amazon (Amzn-SearchBot, "
 "Amzn-User) et les autres moteurs de recherche sont autorisés."
 
-#: admin/partials/siteinel-tab-protection.php:108
+#: admin/partials/siteinel-tab-protection.php:110
 msgid ""
 "Your pages will drop out of search results: search engines get 403 Forbidden "
 "on every URL except robots.txt."
@@ -748,55 +1183,43 @@ msgstr ""
 "Vos pages disparaîtront des résultats de recherche : les moteurs reçoivent "
 "403 Forbidden sur chaque URL sauf robots.txt."
 
-#: admin/partials/siteinel-tab-protection.php:110
+#: admin/partials/siteinel-tab-protection.php:112
 msgid "Show AI visits on the WordPress dashboard"
 msgstr "Afficher les visites IA dans le tableau de bord WordPress"
 
-#: admin/partials/siteinel-tab-protection.php:110
+#: admin/partials/siteinel-tab-protection.php:112
 msgid "Adds a box with the numbers and the graph."
 msgstr "Ajoute un encadré avec les chiffres et le graphique."
 
-#: admin/partials/siteinel-tab-protection.php:113
+#: admin/partials/siteinel-tab-protection.php:115
 msgid "Visitor IP source"
 msgstr "Source de l’IP du visiteur"
 
-#: admin/partials/siteinel-tab-protection.php:114
-msgid ""
-"Only change this if your site is behind that CDN or proxy. Otherwise "
-"visitors could fake their address with the header."
-msgstr ""
-"Ne modifiez ce réglage que si votre site est derrière ce CDN ou ce proxy. "
-"Sinon, les visiteurs pourraient falsifier leur adresse avec l’en-tête."
-
-#: admin/partials/siteinel-tab-protection.php:119
-msgid "Direct connection (REMOTE_ADDR)"
-msgstr "Connexion directe (REMOTE_ADDR)"
-
-#: admin/partials/siteinel-tab-protection.php:120
+#: admin/partials/siteinel-tab-protection.php:122
 msgid "Cloudflare (CF-Connecting-IP)"
 msgstr "Cloudflare (CF-Connecting-IP)"
 
-#: admin/partials/siteinel-tab-protection.php:121
+#: admin/partials/siteinel-tab-protection.php:123
 msgid "Reverse proxy / load balancer (X-Forwarded-For)"
 msgstr "Proxy inverse / répartiteur de charge (X-Forwarded-For)"
 
-#: admin/partials/siteinel-tab-protection.php:122
+#: admin/partials/siteinel-tab-protection.php:124
 msgid "Nginx proxy (X-Real-IP)"
 msgstr "Proxy Nginx (X-Real-IP)"
 
-#: admin/partials/siteinel-tab-protection.php:133
+#: admin/partials/siteinel-tab-protection.php:135
 msgid "Everything is saved"
 msgstr "Tout est enregistré"
 
-#: admin/partials/siteinel-tab-protection.php:133
+#: admin/partials/siteinel-tab-protection.php:135
 msgid "You have unsaved changes"
 msgstr "Des modifications ne sont pas enregistrées"
 
-#: admin/partials/siteinel-tab-protection.php:134
+#: admin/partials/siteinel-tab-protection.php:136
 msgid "Undo changes"
 msgstr "Annuler les modifications"
 
-#: admin/partials/siteinel-tab-protection.php:135
+#: admin/partials/siteinel-tab-protection.php:137
 msgid "Save protection settings"
 msgstr "Enregistrer les réglages de protection"
 
@@ -854,7 +1277,7 @@ msgstr ""
 "avec la liste locale."
 
 #: includes/class-siteinel-admin-tools.php:94
-#: includes/class-siteinel-challenge-preview.php:82
+#: includes/class-siteinel-challenge-preview.php:83
 #: includes/class-siteinel-sync.php:263
 msgid "You do not have permission to do that."
 msgstr "Vous n’avez pas l’autorisation de faire cela."
@@ -871,23 +1294,23 @@ msgstr "La requête Siteinel a échoué."
 msgid "Every minute (Siteinel)"
 msgstr "Chaque minute (Siteinel)"
 
-#: includes/class-siteinel-challenge-preview.php:59
+#: includes/class-siteinel-challenge-preview.php:60
 msgid "Dynamic challenge: light"
 msgstr "Défi dynamique : léger"
 
-#: includes/class-siteinel-challenge-preview.php:63
+#: includes/class-siteinel-challenge-preview.php:64
 msgid "Dynamic challenge: medium"
 msgstr "Défi dynamique : moyen"
 
-#: includes/class-siteinel-challenge-preview.php:67
+#: includes/class-siteinel-challenge-preview.php:68
 msgid "Dynamic challenge: hard"
 msgstr "Défi dynamique : difficile"
 
-#: includes/class-siteinel-challenge-preview.php:114
+#: includes/class-siteinel-challenge-preview.php:115
 msgid "Not part of your plan"
 msgstr "Non inclus dans votre forfait"
 
-#: includes/class-siteinel-challenge-preview.php:114
+#: includes/class-siteinel-challenge-preview.php:115
 msgid ""
 "Dynamic challenges come with the paid plans. Suspected visitors to your site "
 "get the basic captcha."
@@ -895,11 +1318,11 @@ msgstr ""
 "Les défis dynamiques sont inclus dans les forfaits payants. Les visiteurs "
 "suspects de votre site reçoivent le captcha de base."
 
-#: includes/class-siteinel-challenge-preview.php:117
+#: includes/class-siteinel-challenge-preview.php:121
 msgid "Access denied."
 msgstr "Accès refusé."
 
-#: includes/class-siteinel-challenge-preview.php:117
+#: includes/class-siteinel-challenge-preview.php:121
 msgid ""
 "This is all a blocked visitor gets: one line of text, with status 403 "
 "Forbidden."
@@ -907,11 +1330,11 @@ msgstr ""
 "Voici tout ce que reçoit un visiteur bloqué : une ligne de texte, avec le "
 "statut 403 Forbidden."
 
-#: includes/class-siteinel-challenge-preview.php:132
+#: includes/class-siteinel-challenge-preview.php:136
 msgid "Not available"
 msgstr "Non disponible"
 
-#: includes/class-siteinel-challenge-preview.php:132
+#: includes/class-siteinel-challenge-preview.php:136
 msgid ""
 "Siteinel has no configuration on this site yet. Open the settings page once "
 "and try again."
@@ -919,11 +1342,11 @@ msgstr ""
 "Siteinel n’a pas encore de configuration sur ce site. Ouvrez une fois la "
 "page des réglages, puis réessayez."
 
-#: includes/class-siteinel-challenge-preview.php:171
+#: includes/class-siteinel-challenge-preview.php:175
 msgid "Siteinel did not answer"
 msgstr "Siteinel n’a pas répondu"
 
-#: includes/class-siteinel-challenge-preview.php:171
+#: includes/class-siteinel-challenge-preview.php:175
 msgid ""
 "When this happens to a real visitor, your site shows the basic captcha "
 "instead, so people always have a way in."
@@ -931,11 +1354,11 @@ msgstr ""
 "Quand cela arrive à un vrai visiteur, votre site affiche le captcha de base "
 "à la place, afin que les personnes puissent toujours entrer."
 
-#: includes/class-siteinel-challenge-preview.php:190
+#: includes/class-siteinel-challenge-preview.php:194
 msgid "Passed"
 msgstr "Réussi"
 
-#: includes/class-siteinel-challenge-preview.php:190
+#: includes/class-siteinel-challenge-preview.php:194
 msgid ""
 "A real visitor would now see the page they asked for and would not be asked "
 "again for a while."
@@ -943,12 +1366,12 @@ msgstr ""
 "Un vrai visiteur verrait maintenant la page demandée et ne serait plus "
 "sollicité pendant un moment."
 
-#: includes/class-siteinel-challenge-preview.php:200
+#: includes/class-siteinel-challenge-preview.php:204
 msgid "Preview: what a suspected AI visitor sees. Nothing here is recorded."
 msgstr ""
 "Aperçu : ce que voit un visiteur IA suspect. Rien n’est enregistré ici."
 
-#: includes/class-siteinel-challenge-preview.php:212
+#: includes/class-siteinel-challenge-preview.php:216
 msgid "Back to Siteinel settings"
 msgstr "Retour aux réglages Siteinel"
 
@@ -1037,3 +1460,403 @@ msgstr ""
 #: includes/class-siteinel-settings.php:33
 msgid "Privacy policy of Siteinel"
 msgstr "Politique de confidentialité de Siteinel"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Behind a proxy or CDN"
+msgstr "Derrière un proxy ou un CDN"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "A proxy or CDN, such as Cloudflare, stands between your visitors and your server. Siteinel has to know the address of the visitor, not that of the proxy."
+msgstr "Un proxy ou un CDN, comme Cloudflare, se trouve entre vos visiteurs et votre serveur. Siteinel doit connaître l’adresse du visiteur, et non celle du proxy."
+
+#. translators: %s: IP address
+#: admin/partials/siteinel-tab-help.php
+#, php-format
+msgid "Siteinel sees you at this address: %s"
+msgstr "Siteinel vous voit à cette adresse : %s"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "You came through a proxy that Siteinel does not know. Visitors are judged by the address of that proxy until you choose it under Visitor IP source."
+msgstr "Vous êtes passé par un proxy que Siteinel ne connaît pas. Les visiteurs sont jugés d’après l’adresse de ce proxy tant que vous ne l’avez pas choisi dans le réglage de la source de l’IP."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Look up your own address, for example by searching the web for \"what is my IP\". It should be the one above."
+msgstr "Cherchez votre propre adresse, par exemple avec la recherche web « quelle est mon IP ». Ce devrait être celle ci-dessus."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "If it is another one, open Protection → Visitor IP source. Choose Cloudflare, or the header that your host or proxy sends. Your host can tell you which."
+msgstr "Si c’en est une autre, ouvrez le réglage de la source de l’IP dans l’onglet de protection. Choisissez Cloudflare, ou l’en-tête qu’envoie votre hébergeur ou votre proxy. Votre hébergeur peut vous dire lequel."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "If nothing is in front of your site, choose \"No proxy\". A bot can then gain nothing from a made-up header."
+msgstr "Si rien ne se trouve devant votre site, choisissez « Pas de proxy ». Un en-tête inventé ne sert alors à rien à un bot."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "\"Automatic\" knows Cloudflare and proxies in the network of your server by their address. It does not believe a forwarded address from anywhere else, because any visitor can write one."
+msgstr "« Automatique » reconnaît à leur adresse Cloudflare et les proxys du réseau de votre serveur. Il ne croit pas une adresse transmise depuis ailleurs, car tout visiteur peut en écrire une."
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Automatic (recommended)"
+msgstr "Automatique (recommandé)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "No proxy (REMOTE_ADDR)"
+msgstr "Pas de proxy (REMOTE_ADDR)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Automatic finds the visitor behind Cloudflare and most hosting proxies. Choose a header only if that proxy is really in front of your site. Otherwise visitors could fake their address."
+msgstr "Automatique trouve le visiteur derrière Cloudflare et la plupart des proxys d’hébergement. Ne choisissez un en-tête que si ce proxy est vraiment devant votre site. Sinon, les visiteurs pourraient falsifier leur adresse."
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Akamai or Cloudflare Enterprise (True-Client-IP)"
+msgstr "Akamai ou Cloudflare Enterprise (True-Client-IP)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Fastly (Fastly-Client-IP)"
+msgstr "Fastly (Fastly-Client-IP)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Sucuri (X-Sucuri-ClientIP)"
+msgstr "Sucuri (X-Sucuri-ClientIP)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Another header (advanced settings)"
+msgstr "Autre en-tête (réglages avancés)"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Advanced proxy settings"
+msgstr "Réglages avancés du proxy"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Name of the header"
+msgstr "Nom de l’en-tête"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Only used when \"Another header\" is chosen above. Example: X-Client-IP"
+msgstr "Utilisé seulement si « Autre en-tête » est choisi ci-dessus. Exemple : X-Client-IP"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "Trusted proxies"
+msgstr "Proxys de confiance"
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "IP addresses or ranges of your proxy, one per line, such as 203.0.113.0/24. A forwarded address then counts only when it comes from one of them, so nobody can fake it by going around your proxy."
+msgstr "Adresses IP ou plages de votre proxy, une par ligne, par exemple 203.0.113.0/24. Une adresse transmise ne compte alors que si elle vient de l’une d’elles : personne ne peut la falsifier en contournant votre proxy."
+
+#. translators: %s: IP address
+#: admin/partials/siteinel-tab-protection.php
+#, php-format
+msgid "Your own visit to this page came from %s. Behind a proxy, that is an address of the proxy."
+msgstr "Votre propre visite de cette page venait de %s. Derrière un proxy, c’est une adresse du proxy."
+
+#. translators: %s: what was typed, separated by commas
+#: includes/class-siteinel-settings.php
+#, php-format
+msgid "Left out of the trusted proxies, because it is not an IP address or range: %s"
+msgstr "Non ajouté aux proxys de confiance, car ce n’est ni une adresse IP ni une plage : %s"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Under Advanced proxy settings you can name another header and list the addresses of your proxy. With that list, nobody who goes around the proxy can fake an address."
+msgstr "Dans « Réglages avancés du proxy », vous pouvez indiquer un autre en-tête et les adresses de votre proxy. Avec cette liste, personne ne peut falsifier une adresse en contournant le proxy."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Check of your robots.txt"
+msgstr "Vérification de votre robots.txt"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "This is the file on your server. Siteinel only reads it, and never changes it."
+msgstr "C’est le fichier de votre serveur. Siteinel le lit seulement et ne le modifie jamais."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "This is the robots.txt that WordPress and your plugins make."
+msgstr "C’est le robots.txt que créent WordPress et vos extensions."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Nothing to improve."
+msgstr "Rien à améliorer."
+
+#: admin/partials/siteinel-tab-help.php
+#, php-format
+msgid "Line %d"
+msgstr "Ligne %d"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Problem"
+msgstr "Problème"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Suggestion"
+msgstr "Suggestion"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Add the rules for AI bots for me"
+msgstr "Ajouter pour moi les règles pour les bots d’IA"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel adds them to the robots.txt of WordPress, and keeps them up to date with your settings under Protection. Nothing is written to a file."
+msgstr "Siteinel les ajoute au robots.txt de WordPress et les tient à jour selon vos réglages de protection. Aucun fichier n’est écrit."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel adds the rules for AI bots to this robots.txt."
+msgstr "Siteinel ajoute à ce robots.txt les règles pour les bots d’IA."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Stop adding them"
+msgstr "Ne plus les ajouter"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "To fix it, change the file on your server. The text above shows a whole file for this site to start from."
+msgstr "Pour corriger, modifiez le fichier de votre serveur. Le texte ci-dessus montre un fichier complet pour ce site comme point de départ."
+
+#: includes/class-siteinel-robots.php
+msgid "The file is larger than 500 KB. Google reads no further than that."
+msgstr "Le fichier dépasse 500 Ko. Google ne lit pas au-delà."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "This line is not understood, and is skipped: \"%s\". Each line needs a name, a colon and a value, such as \"Disallow: /private/\"."
+msgstr "Cette ligne n’est pas comprise et est ignorée : « %s ». Chaque ligne a besoin d’un nom, de deux-points et d’une valeur, comme « Disallow: /private/ »."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "\"%s\" is not part of robots.txt. Search engines skip this line."
+msgstr "« %s » ne fait pas partie de robots.txt. Les moteurs de recherche ignorent cette ligne."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "A sitemap needs its full address, starting with https://, not \"%s\"."
+msgstr "Un plan du site a besoin de son adresse complète, commençant par https://, et non « %s »."
+
+#: includes/class-siteinel-robots.php
+msgid "This rule comes before the first User-agent line, so no bot follows it."
+msgstr "Cette règle précède la première ligne User-agent : aucun bot ne la suit."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "A path has to start with a slash: \"/%s\"."
+msgstr "Un chemin doit commencer par une barre oblique : « /%s »."
+
+#: includes/class-siteinel-robots.php
+msgid "Every bot is asked to stay away from the whole site, also search engines. If you want to be found, remove \"Disallow: /\" from the group for User-agent: *."
+msgstr "Tous les bots sont priés d’éviter tout le site, y compris les moteurs de recherche. Si vous voulez être trouvé, retirez « Disallow: / » du groupe User-agent: *."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "Your AI honeypot has decoys that this file does not close: %s. Polite bots could open them and count as suspicious. Add a Disallow line for each to the group for User-agent: *."
+msgstr "Votre honeypot IA a des leurres que ce fichier ne ferme pas : %s. Des bots polis pourraient les ouvrir et être jugés suspects. Ajoutez une ligne Disallow pour chacun dans le groupe User-agent: *."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "Disallow does not hide %s. It tells everybody where it is. Protect it with a password, or remove it from the server, and take out this line."
+msgstr "Disallow ne cache pas %s : il indique à tous où il se trouve. Protégez-le par un mot de passe ou retirez-le du serveur, et supprimez cette ligne."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "%s is both allowed and disallowed for the same bots. Allow wins, so the Disallow line does nothing."
+msgstr "%s est à la fois autorisé et interdit pour les mêmes bots. Allow l’emporte : la ligne Disallow ne sert à rien."
+
+#: includes/class-siteinel-robots.php
+msgid "Google ignores Crawl-delay. Some other bots follow it."
+msgstr "Google ignore Crawl-delay. Certains autres bots le respectent."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "%s has more than one group. Google combines them, but other bots may read only the first. Put its rules in one group."
+msgstr "%s a plus d’un groupe. Google les combine, mais d’autres bots ne liront peut-être que le premier. Mettez ses règles dans un seul groupe."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "This file lets these AI bots read pages that you closed to them under Protection: %s. Siteinel blocks them anyway. The lines below tell polite bots before they come."
+msgstr "Ce fichier laisse ces bots d’IA lire des pages que vous leur avez fermées dans la protection : %s. Siteinel les bloque quand même. Les lignes ci-dessous le disent aux bots polis avant qu’ils viennent."
+
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "Your sitemap is not mentioned. Add the line \"Sitemap: %s\" so that search engines find all your pages."
+msgstr "Votre plan du site n’est pas mentionné. Ajoutez la ligne « Sitemap: %s » pour que les moteurs de recherche trouvent toutes vos pages."
+
+#. translators: 1: names of bots, separated by commas, 2: how many more
+#: includes/class-siteinel-robots.php
+#, php-format
+msgid "%1$s and %2$d more"
+msgstr "%1$s et %2$d autres"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "MCP server"
+msgstr "Serveur MCP"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel serves llms.txt for you. No decoy is shown at this address."
+msgstr "Siteinel sert llms.txt pour vous. Aucun leurre n’est affiché à cette adresse."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel can also serve llms.txt itself, and keep it up to date. Delete your file from the server for that."
+msgstr "Siteinel peut aussi servir llms.txt lui-même et le tenir à jour. Pour cela, supprimez votre fichier du serveur."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel serves your llms.txt. It lists your newest pages and posts that AI bots may open, and changes with them and with your protection settings. AI bots may always read it."
+msgstr "Siteinel sert votre llms.txt. Il liste vos pages et articles les plus récents que les bots d’IA peuvent ouvrir, et change avec eux et avec vos réglages de protection. Les bots d’IA peuvent toujours le lire."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel can serve llms.txt for you, kept up to date with your pages and your protection settings. AI bots may then read it, even where the rest of the site is closed to them."
+msgstr "Siteinel peut servir llms.txt pour vous, à jour avec vos pages et vos réglages de protection. Les bots d’IA pourront alors le lire, même si le reste du site leur est fermé."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Serve llms.txt"
+msgstr "Servir llms.txt"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Stop serving it"
+msgstr "Ne plus le servir"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Your llms.txt as it is served now"
+msgstr "Votre llms.txt tel qu’il est servi maintenant"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Your own text, after the name of the site"
+msgstr "Votre propre texte, après le nom du site"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "What your site is about, and which pages matter most, in Markdown. Pages closed to AI bots under Protection are left out of the list."
+msgstr "De quoi parle votre site et quelles pages comptent le plus, en Markdown. Les pages fermées aux bots d’IA dans la protection ne figurent pas dans la liste."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Save the text"
+msgstr "Enregistrer le texte"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Or make a file yourself: say in a few words after each link what the page is about, and take out what AI should not read."
+msgstr "Ou créez vous-même un fichier : dites en quelques mots après chaque lien de quoi parle la page, et retirez ce que l’IA ne doit pas lire."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "An MCP server lets AI assistants do things on your site, such as search it, when you allow them. AI clients find it through a small file, /.well-known/ai-catalog.json, as the MCP standard describes (SEP-2127)."
+msgstr "Un serveur MCP permet aux assistants d’IA d’agir sur votre site, par exemple d’y chercher, si vous l’autorisez. Les clients d’IA le trouvent grâce à un petit fichier, /.well-known/ai-catalog.json, comme le décrit le standard MCP (SEP-2127)."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Your site has no MCP server, so there is nothing to point to, and Siteinel serves no file. The WordPress MCP Adapter plugin adds a server. Your AI honeypot may still show a decoy at /mcp."
+msgstr "Votre site n’a pas de serveur MCP : il n’y a rien vers quoi pointer, et Siteinel ne sert aucun fichier. L’extension WordPress MCP Adapter ajoute un serveur. Votre honeypot IA peut toujours afficher un leurre à /mcp."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "The file has to be at the top of the domain, outside the folder of this WordPress, so Siteinel cannot serve it."
+msgstr "Le fichier doit se trouver à la racine du domaine, hors du dossier de ce WordPress : Siteinel ne peut donc pas le servir."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Siteinel serves the file, which points AI clients to the MCP server of the WordPress MCP Adapter. AI bots may always read it. The server itself decides what they may do."
+msgstr "Siteinel sert le fichier, qui mène les clients d’IA au serveur MCP de WordPress MCP Adapter. Les bots d’IA peuvent toujours le lire. Le serveur décide lui-même de ce qu’ils peuvent faire."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "The WordPress MCP Adapter runs an MCP server on your site. Siteinel can serve the file that lets AI clients find it."
+msgstr "WordPress MCP Adapter fait tourner un serveur MCP sur votre site. Siteinel peut servir le fichier qui permet aux clients d’IA de le trouver."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Serve the file"
+msgstr "Servir le fichier"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "ai-catalog.json as it is served now"
+msgstr "ai-catalog.json tel qu’il est servi maintenant"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Your robots.txt file does not match your settings for AI bots. Siteinel does not change it: copy the new text from the Help tab."
+msgstr "Votre fichier robots.txt ne correspond pas à vos réglages pour les bots d’IA. Siteinel ne le modifie pas : copiez le nouveau texte depuis l’onglet d’aide."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "Show the text"
+msgstr "Afficher le texte"
+
+#: admin/partials/siteinel-tab-help.php
+msgid "AI bots cannot read your llms.txt file: it is closed to them under Protection."
+msgstr "Les bots d’IA ne peuvent pas lire votre fichier llms.txt : il leur est fermé dans la protection."
+
+#: admin/partials/siteinel-tab-help.php
+msgid "The files that Siteinel serves for you, robots.txt and llms.txt, follow the new settings already."
+msgstr "Les fichiers que Siteinel sert pour vous, robots.txt et llms.txt, suivent déjà les nouveaux réglages."
+
+#: includes/class-siteinel-robots.php
+#. translators: %s: paths, separated by spaces
+#, php-format
+msgid "This file tells AI bots to stay away from URLs that you opened to them under Protection: %s. Polite bots will not come. The lines below fit your settings."
+msgstr "Ce fichier demande aux bots d’IA d’éviter des URL que vous leur avez ouvertes dans la protection : %s. Les bots polis ne viendront pas. Les lignes ci-dessous correspondent à vos réglages."
+
+#: admin/partials/siteinel-tab-protection.php:101
+msgid "Countries"
+msgstr "Pays"
+
+#: admin/partials/siteinel-tab-protection.php:103
+#: admin/partials/siteinel-tab-protection.php:106
+msgid "Block countries"
+msgstr "Bloquer des pays"
+
+#: admin/partials/siteinel-tab-protection.php:104
+msgid "Visitors from these countries get 403 Forbidden, also after a captcha. Verified search engines still get in. The country of an address is an estimate, and a VPN hides it."
+msgstr "Les visiteurs de ces pays reçoivent 403 Forbidden, même après un captcha. Les moteurs de recherche vérifiés passent toujours. Le pays d’une adresse est une estimation, et un VPN le masque."
+
+#: admin/partials/siteinel-tab-protection.php:112
+msgid "The country file has not arrived yet. Until then, only a country that your proxy or CDN sends is blocked. It comes with the next run of WP-Cron."
+msgstr "Le fichier des pays n’est pas encore arrivé. D’ici là, seul un pays transmis par votre proxy ou CDN est bloqué. Il arrivera à la prochaine exécution de WP-Cron."
+
+#. translators: %s: name of a country
+#: admin/partials/siteinel-tab-protection.php
+#, php-format
+msgid "Your CDN sends the country of a visitor. For your own visit it says: %s."
+msgstr "Votre CDN transmet le pays des visiteurs. Pour votre propre visite, il indique : %s."
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "No country came with your own visit, so nobody is blocked by country yet. With Cloudflare, turn on \"Add visitor location headers\" under Managed Transforms. For another CDN, enter the name of its header under \"Advanced proxy settings\"."
+msgstr "Votre propre visite est arrivée sans pays, donc personne n’est encore bloqué par pays. Avec Cloudflare, activez \"Add visitor location headers\" dans Managed Transforms. Avec un autre CDN, saisissez le nom de son en-tête dans \"Réglages avancés du proxy\"."
+
+#: admin/partials/siteinel-tab-protection.php
+msgid "On paid plans, Siteinel also sends a file with the countries of all addresses, so this works without a CDN."
+msgstr "Avec les offres payantes, Siteinel envoie aussi un fichier avec les pays de toutes les adresses : cela fonctionne donc sans CDN."
+
+#: admin/partials/siteinel-tab-protection.php:120
+msgid "IP Geolocation by DB-IP"
+msgstr "Géolocalisation IP par DB-IP"
+
+#: admin/partials/siteinel-tab-protection.php:192
+msgid "Header with the country"
+msgstr "En-tête avec le pays"
+
+#: admin/partials/siteinel-tab-protection.php:194
+msgid "If your CDN sends the country of a visitor, such as CloudFront-Viewer-Country. Cloudflare works without this."
+msgstr "Si votre CDN transmet le pays du visiteur, par exemple CloudFront-Viewer-Country. Cloudflare fonctionne sans ce réglage."
+
+#: includes/class-siteinel-activity.php:84
+msgid "Passed at once"
+msgstr "Passées directement"
+
+#: includes/class-siteinel-activity.php:85
+msgid "Passed after a captcha"
+msgstr "Passées après un captcha"
+
+#: includes/class-siteinel-activity.php:86
+msgid "Got a captcha"
+msgstr "Ont reçu un captcha"
+
+#: includes/class-siteinel-activity.php:87
+msgid "Blocked: AI bot by name"
+msgstr "Bloquées : bot d’IA par son nom"
+
+#: includes/class-siteinel-activity.php:88
+msgid "Blocked: confirmed bot"
+msgstr "Bloquées : bot confirmé"
+
+#: includes/class-siteinel-activity.php:89
+msgid "Blocked: country"
+msgstr "Bloquées : pays"
+
+#: includes/class-siteinel-activity.php:90
+msgid "Blocked: five wrong captchas"
+msgstr "Bloquées : cinq captchas incorrects"
+
+#: includes/class-siteinel-activity.php:91
+msgid "Blocked: search engine"
+msgstr "Bloquées : moteur de recherche"
+
+#: admin/partials/siteinel-activity.php:42
+msgid "What became of every request"
+msgstr "Ce qu’est devenue chaque requête"
+
+#: admin/partials/siteinel-activity.php:49
+msgid "All requests"
+msgstr "Toutes les requêtes"

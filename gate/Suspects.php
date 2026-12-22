@@ -26,7 +26,7 @@ final class Suspects
     {
         Config::withLock('suspects', function () use ($ip, $now): void {
             $marks = array_filter($this->all(), static fn (int $until): bool => $until > $now);
-            $key = self::key($ip);
+            $key = AddressKey::of($ip);
             unset($marks[$key]);
             $marks[$key] = $now + self::TTL;
             $this->state->set(self::KEY, array_slice($marks, -self::MAX, null, true));
@@ -35,18 +35,20 @@ final class Suspects
 
     public function has(string $ip, int $now): bool
     {
-        return ($this->all()[self::key($ip)] ?? 0) > $now;
+        return ($this->all()[AddressKey::of($ip)] ?? 0) > $now;
     }
 
-    /**
-     * One mark per IPv6 /64: its owner has endless addresses, and could otherwise leave a mark behind
-     * or push everybody else's out.
-     */
-    private static function key(string $ip): string
+    /** Take the mark off an address, unless it got it after that moment. */
+    public function reset(string $ip, int $at): void
     {
-        $packed = str_contains($ip, ':') ? @inet_pton($ip) : false;
-
-        return $packed !== false && strlen($packed) === 16 ? inet_ntop(substr($packed, 0, 8).str_repeat("\0", 8)).'/64' : $ip;
+        Config::withLock('suspects', function () use ($ip, $at): void {
+            $marks = $this->all();
+            $key = AddressKey::of($ip);
+            if (isset($marks[$key]) && $at + FailedCaptchas::CLOCK_SKEW >= $marks[$key] - self::TTL) {
+                unset($marks[$key]);
+                $this->state->set(self::KEY, $marks);
+            }
+        });
     }
 
     /** @return array<string, int> */

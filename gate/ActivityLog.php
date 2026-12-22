@@ -7,6 +7,7 @@ if (! defined('ABSPATH')) {
 }
 
 use Siteinel\WP\Core\State\StateStore;
+use Siteinel\WP\Core\Stats\Outcome;
 
 /**
  * How many requests got through and how many looked like AI, per hour, for the numbers in wp-admin. Counts only: no address,
@@ -17,12 +18,17 @@ use Siteinel\WP\Core\State\StateStore;
  * - blocked: got 403;
  * - passed: let through, suspected or not. Only with SQLite: in the state file, every page view would
  *   wait for the one before it.
+ *
+ * With SQLite, every request for a page is also counted once by its Outcome, so that those add up to all of them.
  */
 final class ActivityLog
 {
     public const KINDS = ['suspected', 'challenged', 'blocked'];
 
     private const KEEP_HOURS = 744;
+
+    /** In front of an Outcome, in the column `kind`. */
+    private const VISIT = 'visit:';
 
     private const KEY = 'siteinel.activity';
 
@@ -34,14 +40,26 @@ final class ActivityLog
         return $this->db !== null;
     }
 
-    /** @param  'suspected'|'challenged'|'blocked'|'passed'  $outcome */
+    /** One for each request for a page. Not kept without SQLite. */
+    public function visit(Outcome $outcome, int $now): void
+    {
+        if ($this->countsPassed()) {
+            $this->count([self::VISIT.$outcome->value], intdiv($now, 3600), true);
+        }
+    }
+
+    /** @param  'suspected'|'challenged'|'blocked'  $outcome */
     public function add(string $outcome, int $now): void
     {
-        if ($outcome === 'passed' && ! $this->countsPassed()) {
-            return;
-        }
-        $kinds = $outcome === 'passed' ? ['passed'] : array_unique(['suspected', $outcome]);
-        $hour = intdiv($now, 3600);
+        $this->count(array_values(array_unique(['suspected', $outcome])), intdiv($now, 3600), false);
+    }
+
+    /**
+     * @param  list<string>  $kinds
+     * @param  bool  $mayMiss  One visit less in the numbers, rather than a slower page.
+     */
+    private function count(array $kinds, int $hour, bool $mayMiss): void
+    {
         if ($this->db === null) {
             Config::withLock('activity', function () use ($kinds, $hour): void {
                 $hours = $this->stored();
@@ -56,8 +74,8 @@ final class ActivityLog
         try {
             $this->increment($this->db, $kinds, $hour);
         } catch (\Exception $e) {
-            if ($outcome === 'passed' && Database::isBusy($e)) {
-                return; // One visit less in the numbers, rather than a slower page.
+            if ($mayMiss && Database::isBusy($e)) {
+                return;
             }
             try {
                 // A database from before this table existed.
@@ -82,6 +100,45 @@ final class ActivityLog
             ksort($hours);
 
             return $hours;
+        }
+        $hours = [];
+        foreach ($this->rows($first) as $hour => $counts) {
+            foreach ($counts as $kind => $hits) {
+                // Before 1.2.0, what passed was counted as such.
+                $kind = in_array($kind, [self::VISIT.Outcome::Passed->value, self::VISIT.Outcome::PassedCaptcha->value], true) ? 'passed' : $kind;
+                if (! str_starts_with($kind, self::VISIT)) {
+                    $hours[$hour][$kind] = ($hours[$hour][$kind] ?? 0) + $hits;
+                }
+            }
+        }
+
+        return $hours;
+    }
+
+    /**
+     * Requests for pages per hour (Unix time / 3600), by Outcome, oldest first. Empty without SQLite.
+     *
+     * @return array<int, array<string, int>>
+     */
+    public function visits(int $now): array
+    {
+        $hours = [];
+        foreach ($this->rows(intdiv($now, 3600) - self::KEEP_HOURS) as $hour => $counts) {
+            foreach ($counts as $kind => $hits) {
+                if (str_starts_with($kind, self::VISIT)) {
+                    $hours[$hour][substr($kind, strlen(self::VISIT))] = $hits;
+                }
+            }
+        }
+
+        return $hours;
+    }
+
+    /** @return array<int, array<string, int>> */
+    private function rows(int $first): array
+    {
+        if ($this->db === null) {
+            return [];
         }
         $hours = [];
         try {

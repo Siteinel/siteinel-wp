@@ -637,6 +637,100 @@
 	font-weight: 600;
 }
 
+/* Help */
+.siteinel-admin h3 {
+	font-size: 15px;
+}
+
+.siteinel-card > * + h3 {
+	margin-top: 24px;
+}
+
+.siteinel-card > h3 + *,
+.siteinel-split h3 + p {
+	margin-top: 6px;
+}
+
+.siteinel-admin .siteinel-card ol {
+	max-width: 75ch;
+	margin-bottom: 0;
+	margin-inline-start: 20px;
+	color: var(--si-mute);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.siteinel-card[id] {
+	scroll-margin-top: 48px;
+}
+
+.siteinel-jump,
+.siteinel-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 24px;
+}
+
+.siteinel-jump li {
+	margin: 0;
+}
+
+.siteinel-jump a,
+.siteinel-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-weight: 600;
+}
+
+.siteinel-copy {
+	overflow: hidden;
+	border: 1px solid var(--si-line);
+	border-radius: 8px;
+}
+
+.siteinel-copy-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 60px;
+	padding: 8px 8px 8px 16px;
+	background: var(--si-ground);
+}
+
+.siteinel-admin .siteinel-copy-head p {
+	flex: 1 1 200px;
+	color: var(--si-ink);
+	font-weight: 600;
+}
+
+.siteinel-copy pre {
+	overflow: auto;
+	max-height: 320px;
+	margin: 0;
+	padding: 14px 16px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.siteinel-admin .siteinel-copy pre:focus-visible {
+	outline: 2px solid var(--si-orange);
+	outline-offset: -2px;
+}
+
+.siteinel-terms dt {
+	margin-top: 10px;
+}
+
+.siteinel-terms dd {
+	max-width: 75ch;
+	margin: 0;
+	color: var(--si-mute);
+}
+
 /* AI visits: on the overview and in the dashboard box. */
 .siteinel-activity > * + * {
 	margin-top: 16px;
@@ -748,6 +842,40 @@
 	margin-top: 8px;
 }
 
+.siteinel-findings {
+	margin: 8px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.siteinel-findings li {
+	margin: 0 0 8px;
+	padding: 10px 14px;
+	border-inline-start: 4px solid #d98a4b;
+	border-radius: 6px;
+	background: #fff5ec;
+}
+
+.siteinel-findings li.siteinel-finding-advice {
+	border-inline-start-color: var(--si-teal);
+	background: #eef5f4;
+}
+
+.siteinel-advanced {
+	padding-top: 20px;
+}
+
+.siteinel-advanced summary {
+	color: var(--si-teal);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.siteinel-advanced > .siteinel-split {
+	margin-top: 16px;
+	align-items: start;
+}
+
 /* The box has a title bar of its own. */
 #siteinel_activity .siteinel-card-head h2 {
 	display: none;
@@ -781,4 +909,16 @@
 	.siteinel-tiles {
 		display: none;
 	}
+}
+
+/* The list of countries scrolls inside its own box. */
+.siteinel-countries {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+	gap: .35rem 1rem;
+	max-height: 16rem;
+	overflow: auto;
+	padding: .75rem;
+	border: 1px solid #8c8f94;
+	border-radius: 8px;
 }

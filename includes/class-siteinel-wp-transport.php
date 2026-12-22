@@ -31,7 +31,7 @@ class Siteinel_Wp_Transport implements Transport {
 	 */
 	public function send( string $method, string $url, array $headers, string $body, int $timeout_ms ): TransportResponse {
 		if ( ! Siteinel\WP\Gate\Config::isSafeUrl( $url ) ) {
-			throw new TransportException( FailureType::Tls, 'https_required' );
+			throw new TransportException( FailureType::Tls, 'https_required' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output.
 		}
 		$args = array(
 			'method'      => $method,
@@ -47,6 +47,7 @@ class Siteinel_Wp_Transport implements Transport {
 		$response = wp_remote_request( $url, $args );
 
 		if ( is_wp_error( $response ) ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output. Pages escape it where they show it.
 			throw new TransportException( self::failure_type( $response->get_error_message() ), $response->get_error_message() );
 		}
 

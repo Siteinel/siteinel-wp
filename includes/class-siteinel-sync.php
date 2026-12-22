@@ -13,9 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Siteinel\WP\Core\Api\ApiClient;
 use Siteinel\WP\Core\Api\ApiException;
 use Siteinel\WP\Core\Api\ClientConfig;
+use Siteinel\WP\Core\Country\CountryFile;
+use Siteinel\WP\Core\Country\CountryUpdater;
+use Siteinel\WP\Core\Decision\Plan;
 use Siteinel\WP\Core\IpList\ApplyOutcome;
 use Siteinel\WP\Core\IpList\IpListUpdater;
 use Siteinel\WP\Core\Signing\ArrayPublicKeyResolver;
+use Siteinel\WP\Gate\ActivityLog;
+use Siteinel\WP\Gate\Config;
 use Siteinel\WP\Gate\Storage;
 
 /**
@@ -28,6 +33,8 @@ class Siteinel_Sync {
 	const CRON_HOOK = 'siteinel_sync';
 
 	const PULL_NOW_HOOK = 'siteinel_pull_now';
+
+	const COUNTRIES_HOOK = 'siteinel_pull_countries';
 
 	const STATUS_OPTION = 'siteinel_sync_status';
 
@@ -47,6 +54,9 @@ class Siteinel_Sync {
 		add_action( 'siteinel_connected', array( __CLASS__, 'on_connected' ), 20 );
 		add_action( self::CRON_HOOK, array( __CLASS__, 'run_scheduled' ) );
 		add_action( self::PULL_NOW_HOOK, array( __CLASS__, 'pull_now' ) );
+		add_action( self::COUNTRIES_HOOK, array( __CLASS__, 'pull_countries_now' ) );
+		add_action( 'add_option_' . Siteinel_Settings::BLOCKED_COUNTRIES, array( __CLASS__, 'queue_countries' ) );
+		add_action( 'update_option_' . Siteinel_Settings::BLOCKED_COUNTRIES, array( __CLASS__, 'queue_countries' ) );
 		add_action( 'siteinel_activate', array( __CLASS__, 'schedule' ) );
 		add_action( 'admin_init', array( __CLASS__, 'schedule' ) ); // Covers updates of an already-active plugin.
 		add_action( 'siteinel_deactivate', array( __CLASS__, 'unschedule' ) );
@@ -235,6 +245,103 @@ class Siteinel_Sync {
 			self::refresh_account();
 		}
 		self::pull_list();
+		self::pull_countries();
+		self::send_visits( time() );
+	}
+
+	/**
+	 * Do not wait an hour for the country file after the owner chose countries.
+	 *
+	 * @return void
+	 */
+	public static function queue_countries() {
+		if ( ! wp_next_scheduled( self::COUNTRIES_HOOK ) ) {
+			wp_schedule_single_event( time(), self::COUNTRIES_HOOK );
+		}
+	}
+
+	/**
+	 * WP-Cron callback of that.
+	 *
+	 * @return void
+	 */
+	public static function pull_countries_now() {
+		self::pull_countries();
+	}
+
+	/**
+	 * Fetch the file that says which country an address is in, when this site blocks countries.
+	 *
+	 * @return string|null updated|current|failed, or null when it is not needed.
+	 */
+	public static function pull_countries() {
+		$path = Config::countryPath();
+		if ( ! get_option( 'siteinel_connected' ) || ! Siteinel_Settings::has_country_file() ) {
+			if ( is_file( $path ) ) {
+				wp_delete_file( $path ); // It came with a paid plan, and nobody would update it.
+			}
+			return null;
+		}
+		if ( array() === Siteinel_Settings::blocked_countries() || ! Config::ensureDataDir() ) {
+			return null;
+		}
+		$have = CountryFile::open( $path )?->version;
+		if ( null !== $have && (int) filemtime( $path ) > time() - DAY_IN_SECONDS ) {
+			return 'current'; // Asked today.
+		}
+		try {
+			$artifact = self::client()->countries( $have );
+		} catch ( ApiException $e ) {
+			return 'failed';
+		}
+		if ( null === $artifact ) {
+			touch( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_touch -- only sets the time; WP_Filesystem may need FTP details that cron does not have.
+			return 'current';
+		}
+
+		return CountryUpdater::apply( $artifact, new ArrayPublicKeyResolver( self::app_keys() ), $path ) ? 'updated' : 'failed';
+	}
+
+	/**
+	 * Send the numbers of all visits: hourly on paid plans, else once a day. No addresses.
+	 *
+	 * @param int              $now Unix time.
+	 * @param ActivityLog|null $log Test seam.
+	 * @return string|null sent|failed, or null when it was not due.
+	 */
+	public static function send_visits( $now, ?ActivityLog $log = null ) {
+		$log = $log ?? Storage::activity();
+		if ( ! $log->countsPassed() ) {
+			return null; // Without all visits, the numbers would not add up.
+		}
+		$status = self::status();
+		$sent   = (int) ( $status['visits_sent_at'] ?? 0 );
+		$plan   = Plan::tryFrom( (string) get_option( 'siteinel_plan', 'no_account' ) ) ?? Plan::NoAccount;
+		// A minute less than an hour: WP-Cron is not exact.
+		if ( max( $sent, (int) ( $status['visits_tried_at'] ?? 0 ) ) > $now - 3540 || ( $plan->batchesReportsDaily() && $sent > $now - DAY_IN_SECONDS ) ) {
+			return null;
+		}
+		$hours = array();
+		foreach ( $log->visits( $now ) as $hour => $counts ) {
+			// The hour of the last report again: it was not over.
+			if ( $hour >= max( intdiv( $sent, 3600 ), intdiv( $now, 3600 ) - 47 ) ) {
+				$hours[] = array(
+					'hour'   => gmdate( 'Y-m-d\TH:00:00\Z', $hour * 3600 ),
+					'counts' => $counts,
+				);
+			}
+		}
+		if ( array() !== $hours ) {
+			try {
+				self::client()->visits( $hours );
+			} catch ( ApiException $e ) {
+				self::record( array( 'visits_tried_at' => $now ) );
+				return 'failed';
+			}
+		}
+		self::record( array( 'visits_sent_at' => $now ) );
+
+		return 'sent';
 	}
 
 	/**
@@ -251,6 +358,7 @@ class Siteinel_Sync {
 	 */
 	public static function unschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
+		wp_clear_scheduled_hook( self::COUNTRIES_HOOK );
 	}
 
 	/**

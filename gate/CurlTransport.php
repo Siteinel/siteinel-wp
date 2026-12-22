@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.Security.EscapeOutput.ExceptionNotEscaped -- This runs before WordPress has loaded, when its own functions do not exist yet. Exceptions are caught, not printed.
+
 use Siteinel\WP\Core\Api\FailureType;
 use Siteinel\WP\Core\Api\Transport;
 use Siteinel\WP\Core\Api\TransportException;

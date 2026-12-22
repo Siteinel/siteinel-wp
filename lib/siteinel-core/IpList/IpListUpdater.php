@@ -45,9 +45,9 @@ final class IpListUpdater
             if ($current === null || $parsed['base_version'] !== $current->version || $parsed['scope'] !== $current->scope) {
                 return ApplyOutcome::NeedsFullList;
             }
-            $next = $current->withDelta($parsed['version'], $parsed['generated_at'], $parsed['block'], $parsed['remove'], $parsed['allow'], $parsed['policy'], $parsed['ai_agents'], $parsed['search_agents']);
+            $next = $current->withDelta($parsed['version'], $parsed['generated_at'], $parsed['block'], $parsed['remove'], $parsed['allow'], $parsed['policy'], $parsed['ai_agents'], $parsed['search_agents'], $parsed['challenge_agents']);
         } else {
-            $next = new IpList($parsed['version'], $parsed['generated_at'], $parsed['scope'], $parsed['block'], $parsed['allow'] ?? [], $parsed['policy'] ?? Policy::defaults(), $parsed['ai_agents'] ?? [], $parsed['search_agents'] ?? []);
+            $next = new IpList($parsed['version'], $parsed['generated_at'], $parsed['scope'], $parsed['block'], $parsed['allow'] ?? [], $parsed['policy'] ?? Policy::defaults(), $parsed['ai_agents'] ?? [], $parsed['search_agents'] ?? [], $parsed['challenge_agents'] ?? []);
         }
 
         $this->store->save($next->toArray());

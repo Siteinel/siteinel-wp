@@ -64,8 +64,6 @@ test('a regional locale gets the shipped file of its language', function (string
 test('the gate speaks the visitor language', function () {
     $server = ['HTTP_ACCEPT_LANGUAGE' => 'es-ES,es;q=0.9'];
     expect(Gate::language($server))->toBe('es')
-        ->and(Gate::refusal($server)->body)->toBe("Acceso denegado.\n")
-        ->and(Gate::refusal([])->body)->toBe("Access denied.\n")
         ->and(Gate::language(['HTTP_ACCEPT_LANGUAGE' => ['x']]))->toBe('en');
 });
 

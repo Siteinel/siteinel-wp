@@ -137,9 +137,12 @@ class Siteinel {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-escalation.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-admin-tools.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-honeypot.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-help.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-ajax-guard.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-content-guard.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-challenge-preview.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-robots.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-files.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-activity.php';
 
 		/**
@@ -186,6 +189,8 @@ class Siteinel {
 		Siteinel_Ajax_Guard::register();
 		Siteinel_Content_Guard::register();
 		Siteinel_Challenge_Preview::register();
+		Siteinel_Robots::register();
+		Siteinel_Files::register();
 		Siteinel_Activity::register();
 
 	}
@@ -220,6 +225,8 @@ class Siteinel {
 		$plugin_public = new Siteinel_Public( $this->get_siteinel(), $this->get_version() );
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+		// Signing in, signing up and lost passwords are not pages of the theme.
+		$this->loader->add_action( 'login_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
 	}
 

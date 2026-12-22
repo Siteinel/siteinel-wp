@@ -89,6 +89,7 @@ class Siteinel_Admin {
 		wp_enqueue_script( $this->siteinel, plugin_dir_url( __FILE__ ) . 'js/siteinel-activity.js', array(), $this->version, true );
 		if ( 'settings_page_siteinel' === $hook_suffix ) {
 			wp_enqueue_script( $this->siteinel . '-settings', plugin_dir_url( __FILE__ ) . 'js/siteinel-settings.js', array(), $this->version, true );
+			wp_enqueue_script( $this->siteinel . '-help', plugin_dir_url( __FILE__ ) . 'js/siteinel-help.js', array(), $this->version, true );
 		}
 	}
 
@@ -127,6 +128,7 @@ class Siteinel_Admin {
 			'overview'   => __( 'Overview', 'siteinel' ),
 			'protection' => __( 'Protection', 'siteinel' ),
 			'connection' => __( 'Connection', 'siteinel' ),
+			'help'       => __( 'Help', 'siteinel' ),
 		);
 	}
 
@@ -181,6 +183,29 @@ class Siteinel_Admin {
 	}
 
 	/**
+	 * Files of the owner's own that no longer match the protection settings. What Siteinel serves itself
+	 * follows the settings by itself.
+	 *
+	 * @return list<array{text: string, url: string, label: string}>
+	 */
+	public static function files_out_of_date() {
+		$rows   = array();
+		$robots = Siteinel_Robots::current();
+		if ( 'file' === $robots['source'] ) {
+			$codes = array_map( static fn ( $finding ): string => $finding->code, Siteinel_Robots::findings( $robots['text'] ) );
+			if ( array() !== array_intersect( array( 'decoys_open', 'ai_open', 'ai_closed' ), $codes ) ) {
+				$rows[] = array( 'text' => __( 'Your robots.txt file does not match your settings for AI bots. Siteinel does not change it: copy the new text from the Help tab.', 'siteinel' ), 'url' => self::url( 'help', 'siteinel-robots' ), 'label' => __( 'Show the text', 'siteinel' ) );
+			}
+		}
+		$llms = Siteinel_Help::subfolder() . '/llms.txt';
+		if ( is_file( Siteinel_Help::home_dir() . 'llms.txt' ) && ! Siteinel_Settings::ai_may_open( $llms ) ) {
+			$rows[] = array( 'text' => __( 'AI bots cannot read your llms.txt file: it is closed to them under Protection.', 'siteinel' ), 'url' => self::url( 'help', 'siteinel-llms' ), 'label' => __( 'Details', 'siteinel' ) );
+		}
+
+		return $rows;
+	}
+
+	/**
 	 * What the owner should look at, as rows for the overview.
 	 *
 	 * @param array<string, mixed> $sync  Sync status.
@@ -198,9 +223,7 @@ class Siteinel_Admin {
 				$rows[] = array( 'text' => __( 'Your Siteinel plan is not active.', 'siteinel' ), 'url' => self::url( 'connection' ), 'label' => $details );
 			}
 		}
-		if ( '' !== Siteinel_Honeypot::missing_robots_lines() ) {
-			$rows[] = array( 'text' => __( 'Your site has its own robots.txt file, so Siteinel cannot add the decoys to it. Add a few lines yourself.', 'siteinel' ), 'url' => self::url( 'protection', 'siteinel-honeypot' ), 'label' => __( 'Show the lines', 'siteinel' ) );
-		}
+		$rows = array_merge( $rows, self::files_out_of_date() );
 		if ( '' !== $cache ) {
 			$rows[] = array( 'text' => $cache, 'url' => self::url( 'connection', 'siteinel-cache' ), 'label' => $details );
 		}
@@ -243,7 +266,9 @@ class Siteinel_Admin {
 	 * @return bool Whether the site is connected with the new code.
 	 */
 	private function handle_connect_submit() {
-		$code = isset( $_POST['siteinel_setup_code'] ) ? strtoupper( (string) preg_replace( '/[^A-Za-z0-9]/', '', (string) wp_unslash( $_POST['siteinel_setup_code'] ) ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- render_settings_page() has checked it.
+		$code = isset( $_POST['siteinel_setup_code'] ) ? sanitize_text_field( wp_unslash( $_POST['siteinel_setup_code'] ) ) : '';
+		$code = strtoupper( (string) preg_replace( '/[^A-Za-z0-9]/', '', $code ) );
 		if ( $code === '' ) {
 			add_settings_error( 'siteinel', 'siteinel_code_missing', __( 'Enter a setup code to connect.', 'siteinel' ), 'error' );
 			return false;

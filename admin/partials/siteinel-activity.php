@@ -9,6 +9,7 @@
  * @var array<string, string> $names
  * @var array<string, string> $all   Empty when passed visits cannot be counted here.
  * @var int|null $since
+ * @var array<string, array{total: int, rows: array<string, int>}> $outcomes
  */
 
 if ( ! defined( 'WPINC' ) ) {
@@ -36,6 +37,19 @@ if ( ! defined( 'WPINC' ) ) {
 					<div><dt><span class="siteinel-key siteinel-key-<?php echo esc_attr( $siteinel_kind ); ?>" aria-hidden="true"></span><?php echo esc_html( $siteinel_label ); ?></dt><dd><?php echo esc_html( number_format_i18n( $data[ $siteinel_period ]['totals'][ $siteinel_kind ] ) ); ?></dd></div>
 				<?php endforeach; ?>
 			</dl>
+			<?php if ( $outcomes[ $siteinel_period ]['total'] > 0 ) : ?>
+				<details class="siteinel-activity-more">
+					<summary><?php esc_html_e( 'What became of every request', 'siteinel' ); ?></summary>
+					<table class="siteinel-table">
+						<tbody>
+							<?php foreach ( $outcomes[ $siteinel_period ]['rows'] as $siteinel_label => $siteinel_count ) : ?>
+								<tr><th scope="row"><?php echo esc_html( $siteinel_label ); ?></th><td><?php echo esc_html( number_format_i18n( $siteinel_count ) ); ?></td></tr>
+							<?php endforeach; ?>
+						</tbody>
+						<tfoot><tr><th scope="row"><?php esc_html_e( 'All requests', 'siteinel' ); ?></th><td><?php echo esc_html( number_format_i18n( $outcomes[ $siteinel_period ]['total'] ) ); ?></td></tr></tfoot>
+					</table>
+				</details>
+			<?php endif; ?>
 		</div>
 	<?php endforeach; ?>
 	<?php if ( 0 === $data['month']['totals']['suspected'] ) : ?>

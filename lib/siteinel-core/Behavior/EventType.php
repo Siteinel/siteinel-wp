@@ -14,6 +14,8 @@ enum EventType: string
     case PathBurst = 'path_burst';
     case AssetScrape = 'asset_scrape';
     case UaAnomaly = 'ua_anomaly';
+    /** Several different tools came from one address within an hour. */
+    case AgentMix = 'agent_mix';
     case HoneypotHit = 'honeypot_hit';
     /** Says it is a browser but does not send what that browser always sends. */
     case HeaderMismatch = 'header_mismatch';
@@ -34,6 +36,6 @@ enum EventType: string
     /** Signals that make an unlisted IP suspicious enough for the escalation check. */
     public function isSuspicious(): bool
     {
-        return in_array($this, [self::PathBurst, self::AssetScrape, self::UaAnomaly, self::HoneypotHit, self::HeaderMismatch, self::NoScript, self::Automation, self::AiAgent, self::ChallengeFail], true);
+        return in_array($this, [self::PathBurst, self::AssetScrape, self::UaAnomaly, self::AgentMix, self::HoneypotHit, self::HeaderMismatch, self::NoScript, self::Automation, self::AiAgent, self::ChallengeFail], true);
     }
 }

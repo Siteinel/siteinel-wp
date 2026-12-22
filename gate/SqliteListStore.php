@@ -78,7 +78,7 @@ final class SqliteListStore implements ListStore
                 Database::run($this->db, 'INSERT OR REPLACE INTO list VALUES (1, ?)', [[self::json($header), SQLITE3_TEXT]]);
             });
         } catch (\Throwable $e) {
-            throw new \RuntimeException('siteinel_list_not_saved', 0, $e);
+            throw new \RuntimeException('siteinel_list_not_saved', 0, $e); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output.
         }
     }
 

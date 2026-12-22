@@ -35,14 +35,26 @@ class Siteinel_Gate_Sync {
 		add_action( 'add_option_' . Siteinel_Settings::BLOCK_SEARCH_ENGINES, array( __CLASS__, 'sync' ) );
 		add_action( 'update_option_' . Siteinel_Settings::BEHAVIOR_CHECK, array( __CLASS__, 'sync' ) );
 		add_action( 'add_option_' . Siteinel_Settings::BEHAVIOR_CHECK, array( __CLASS__, 'sync' ) );
+		add_action( 'update_option_' . Siteinel_Settings::BLOCK_FAILED_CAPTCHAS, array( __CLASS__, 'sync' ) );
+		add_action( 'add_option_' . Siteinel_Settings::BLOCK_FAILED_CAPTCHAS, array( __CLASS__, 'sync' ) );
+		add_action( 'update_option_' . Siteinel_Settings::BLOCKED_PAGE, array( __CLASS__, 'sync' ) );
+		add_action( 'add_option_' . Siteinel_Settings::BLOCKED_PAGE, array( __CLASS__, 'sync' ) );
 		add_action( 'update_option_siteinel_plan', array( __CLASS__, 'sync' ) );
 		add_action( 'add_option_siteinel_plan', array( __CLASS__, 'sync' ) );
 		add_action( 'update_option_' . Siteinel_Settings::IP_HEADER, array( __CLASS__, 'sync' ) );
 		add_action( 'add_option_' . Siteinel_Settings::IP_HEADER, array( __CLASS__, 'sync' ) );
+		add_action( 'update_option_' . Siteinel_Settings::IP_HEADER_NAME, array( __CLASS__, 'sync' ) );
+		add_action( 'add_option_' . Siteinel_Settings::IP_HEADER_NAME, array( __CLASS__, 'sync' ) );
+		add_action( 'update_option_' . Siteinel_Settings::TRUSTED_PROXIES, array( __CLASS__, 'sync' ) );
+		add_action( 'add_option_' . Siteinel_Settings::TRUSTED_PROXIES, array( __CLASS__, 'sync' ) );
 		add_action( 'update_option_' . Siteinel_Settings::AI_DISALLOWED_PATHS, array( __CLASS__, 'sync' ) );
 		add_action( 'add_option_' . Siteinel_Settings::AI_DISALLOWED_PATHS, array( __CLASS__, 'sync' ) );
 		add_action( 'update_option_' . Siteinel_Settings::AI_ALLOWED_PATHS, array( __CLASS__, 'sync' ) );
 		add_action( 'add_option_' . Siteinel_Settings::AI_ALLOWED_PATHS, array( __CLASS__, 'sync' ) );
+		foreach ( array( Siteinel_Settings::BLOCKED_COUNTRIES, Siteinel_Settings::COUNTRY_HEADER ) as $option ) {
+			add_action( 'update_option_' . $option, array( __CLASS__, 'sync' ) );
+			add_action( 'add_option_' . $option, array( __CLASS__, 'sync' ) );
+		}
 		add_action( 'update_option_siteinel_domain', array( __CLASS__, 'sync' ) );
 		add_action( 'siteinel_deactivate', array( __CLASS__, 'disable' ) );
 	}
@@ -110,16 +122,21 @@ class Siteinel_Gate_Sync {
 	public static function sync() {
 		Config::write(
 			array(
-				'plan'                 => (string) get_option( 'siteinel_plan', 'no_account' ),
-				'block_confirmed'      => Siteinel_Settings::block_confirmed(),
-				'block_search_engines' => Siteinel_Settings::block_search_engines(),
-				'behavior_check'       => Siteinel_Settings::behavior_check(),
-				'ip_header'            => Siteinel_Settings::ip_header(),
-				'ai_disallowed_paths'  => Siteinel_Settings::ai_disallowed_paths(),
-				'ai_allowed_paths'     => Siteinel_Settings::ai_allowed_paths(),
-				'enabled'              => true,
-				'domain'               => (string) get_option( 'siteinel_domain', '' ),
-				'plugin_version'       => SITEINEL_VERSION,
+				'plan'                  => (string) get_option( 'siteinel_plan', 'no_account' ),
+				'block_confirmed'       => Siteinel_Settings::block_confirmed(),
+				'block_search_engines'  => Siteinel_Settings::block_search_engines(),
+				'behavior_check'        => Siteinel_Settings::behavior_check(),
+				'block_failed_captchas' => Siteinel_Settings::block_failed_captchas(),
+				'blocked_page'          => Siteinel_Settings::blocked_page(),
+				'ip_header'             => Siteinel_Settings::visitor_header(),
+				'trusted_proxies'       => Siteinel_Settings::trusted_proxies(),
+				'ai_disallowed_paths'   => Siteinel_Settings::ai_disallowed_paths(),
+				'ai_allowed_paths'      => Siteinel_Settings::ai_open_paths(),
+				'blocked_countries'     => Siteinel_Settings::blocked_countries(),
+				'country_header'        => Siteinel_Settings::country_header(),
+				'enabled'               => true,
+				'domain'                => (string) get_option( 'siteinel_domain', '' ),
+				'plugin_version'        => SITEINEL_VERSION,
 			)
 		);
 	}

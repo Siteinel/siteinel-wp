@@ -7,7 +7,10 @@ use Siteinel\WP\Core\Signing\Ed25519;
 use Siteinel\WP\Core\Signing\InMemoryNonceStore;
 use Siteinel\WP\Core\Signing\PushSigner;
 use Siteinel\WP\Gate\Config;
+use Siteinel\WP\Gate\FailedCaptchas;
 use Siteinel\WP\Gate\FileListStore;
+use Siteinel\WP\Gate\Storage;
+use Siteinel\WP\Gate\Suspects;
 
 const PUSH_PATH = '/wp-json/siteinel/v1/push';
 
@@ -168,4 +171,25 @@ test('a list that cannot be stored answers 500 so the App retries the push', fun
     }
 
     expect($result)->toBe(['status' => 500, 'body' => ['error' => 'storage_failed']]);
+});
+
+test('a captcha pass opens the site to an address, and a past time takes it back', function (): void {
+    $captchas = new FailedCaptchas(Storage::state());
+    foreach (range(1, 5) as $i) {
+        $captchas->failed('8.8.4.4', time());
+    }
+    $suspects = new Suspects(Storage::state());
+    $suspects->mark('8.8.4.4', time());
+    $send = fn (array $data, string $type = 'captcha_reset'): array => Siteinel_Push_Receiver::handle('POST', PUSH_PATH, ...push($this->sec, $type, $data));
+
+    expect($captchas->blockedUntil('8.8.4.4', time()))->not->toBeNull()
+        ->and($send(['ip' => '8.8.4.4', 'at' => time() - 4000])['status'])->toBe(200)
+        ->and($captchas->blockedUntil('8.8.4.4', time()))->not->toBeNull()
+        ->and($suspects->has('8.8.4.4', time()))->toBeTrue()
+        ->and($send(['ip' => '8.8.4.4', 'at' => time()])['status'])->toBe(200)
+        ->and($captchas->blockedUntil('8.8.4.4', time()))->toBeNull()
+        ->and($suspects->has('8.8.4.4', time()))->toBeFalse()
+        ->and($send(['ip' => 'x', 'at' => time()])['status'])->toBe(400)
+        ->and($send(['ip' => '8.8.4.4'])['status'])->toBe(400)
+        ->and($send(['ip' => '8.8.4.4', 'until' => time() + 100], 'captcha_pass'))->toBe(['status' => 400, 'body' => ['error' => 'unknown_type']]);
 });

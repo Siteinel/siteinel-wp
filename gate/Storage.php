@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This runs before WordPress has loaded, when its own functions do not exist yet.
+
 use Siteinel\WP\Core\Behavior\Detection;
 use Siteinel\WP\Core\IpList\ListStore;
 use Siteinel\WP\Core\IpList\Policy;

@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.WP.AlternativeFunctions -- This also runs before WordPress has loaded, when its own functions do not exist yet.
+
 /**
  * A set of URL rules written like robots.txt Allow / Disallow values: a rule matches from the
  * start of the path, `*` matches anything and a final `$` marks the end.

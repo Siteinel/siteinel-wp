@@ -21,20 +21,24 @@ use Siteinel\WP\Core\Challenge\AppChallengeRenderer;
 use Siteinel\WP\Core\Challenge\L0ChallengeService;
 use Siteinel\WP\Core\Challenge\L0Renderer;
 use Siteinel\WP\Core\Challenge\ResponseHeaders;
+use Siteinel\WP\Core\Country\CountryFile;
+use Siteinel\WP\Core\Country\VisitorCountry;
 use Siteinel\WP\Core\Decision\Action;
 use Siteinel\WP\Core\Decision\ChallengeSource;
 use Siteinel\WP\Core\Decision\Context;
 use Siteinel\WP\Core\Decision\Decision;
 use Siteinel\WP\Core\Decision\DecisionEngine;
 use Siteinel\WP\Core\Decision\Plan;
+use Siteinel\WP\Core\Ip\VisitorAddress;
 use Siteinel\WP\Core\IpList\IpList;
 use Siteinel\WP\Core\IpList\ListStore;
+use Siteinel\WP\Core\Stats\Outcome;
 use Siteinel\WP\Core\Support\VisitorText;
 
 /**
  * The early request gate (Design.md Q3: local-first). Runs before WordPress and any page cache
  * serve the request, with plain PHP only. Order comes from siteinel/core's DecisionEngine:
- * AI user agent on a URL closed to AI → search engine (allowed, or blocked if the owner chose so) → allow cookie → local list → default allow.
+ * AI user agent on a URL closed to AI → search engine (allowed, or blocked if the owner chose so) → country the owner closed the site to → allow cookie → local list → default allow.
  *
  * Never gated: wp-admin (except admin-ajax.php and admin-post.php for logged-out visitors), wp-login.php, wp-cron.php and the App push route (owners must never be
  * locked out; WordPress auth protects those). CLI never runs the gate.
@@ -55,6 +59,12 @@ final class Gate
     /** Marks a report from the page script, in the URL and in the form data. */
     public const REPORT_FIELD = 'siteinel_signal';
 
+    /** Reasons of a Decision made here: see FailedCaptchas. */
+    private const FAILED_CAPTCHAS = 'failed_captchas';
+
+    /** Decisions that wrong captchas do not change: refused by name, or let in for who they are. */
+    private const SETTLED = ['ai_user_agent', 'search_engine_blocked', 'search_engine', 'invalid_ip', 'allow_token', 'ai_allowed_url', 'country_blocked'];
+
     private const PUSH_ROUTE = '/siteinel/v1/push';
 
     /** WordPress shows what these name, from the query string or a form, whatever the path says. */
@@ -68,6 +78,7 @@ final class Gate
         private ?ApiClient $app = null,
         private ?Suspects $suspects = null,
         private ?ActivityLog $activity = null,
+        private ?FailedCaptchas $captchas = null,
     ) {}
 
     /**
@@ -84,7 +95,7 @@ final class Gate
         if (($redirect = $this->toHttps($server)) !== null) {
             return $redirect;
         }
-        $ip = self::clientIp($server, $this->config->values['ip_header'] ?? '');
+        $ip = $this->address($server)->address;
         $now = intdiv($nowMs, 1000);
         $userAgent = self::userAgent($server);
         $decision = $this->decide($server, $cookies, $ip, $now, $post);
@@ -105,7 +116,7 @@ final class Gate
             }
 
             if (! $isReport) {
-                $this->activity?->add('passed', $now);
+                $this->activity?->visit(Outcome::of($decision), $now);
             }
 
             return $isReport ? new Response(204, ResponseHeaders::noStore()) : null;
@@ -116,15 +127,21 @@ final class Gate
             } elseif ($decision->reason === 'listed_confirmed') {
                 // Not for a verdict of the App (escalation_…): it counted that one when it answered.
                 $this->behavior?->refused(EventType::ListBlock, $ip, $userAgent, self::path($server), $now);
+            } elseif ($decision->reason === self::FAILED_CAPTCHAS) {
+                $this->reportFailedCaptchas($ip, $server, $now, $this->captchas?->blockedUntil($ip, $now, $this->claimed($server)) ?? $now);
             }
             if ($decision->reason !== 'search_engine_blocked') {
                 $this->activity?->add('blocked', $now);
             }
+            if (! self::isReport($server, $post)) {
+                $this->activity?->visit(Outcome::of($decision), $now);
+            }
 
             // Decided before any answer is looked at: a blocked IP can never earn an allow cookie.
-            return $this->block($server);
+            return $this->refuse($server, $decision->reason, $now);
         }
-        $isPost = strtoupper((string) ($server['REQUEST_METHOD'] ?? 'GET')) === 'POST';
+        // The answer comes from our own page. Another site must not be able to answer wrongly for its visitors.
+        $isPost = strtoupper((string) ($server['REQUEST_METHOD'] ?? 'GET')) === 'POST' && ($server['HTTP_SEC_FETCH_SITE'] ?? '') !== 'cross-site';
         if ($isPost && is_string($post[AppChallengeRenderer::FIELD_ID] ?? null) && $this->app !== null) {
             return $this->verifyApp($ip, $post[AppChallengeRenderer::FIELD_ID], AppChallengeRenderer::answerFrom($post, $this->config->values['site_secret']), $decision, $server, $nowMs, $now);
         }
@@ -139,6 +156,9 @@ final class Gate
         }
 
         $this->activity?->add('challenged', $now);
+        if (! self::isReport($server, $post)) {
+            $this->activity?->visit(Outcome::of($decision), $now);
+        }
 
         return $this->challengeFor($decision, $ip, $server, $nowMs);
     }
@@ -159,7 +179,7 @@ final class Gate
         if ($decision->monitor) {
             $this->escalation?->queue($ip, $userAgent, $events, $now);
         }
-        if (($this->config->values['behavior_check'] ?? true) && $this->behavior?->isLikelyBot($ip, $events, $now)) {
+        if (($this->config->values['behavior_check'] ?? true) && $this->behavior?->isLikelyBot($ip, $events, $now, $decision->reason === 'listed_mid')) {
             $this->suspects?->mark($ip, $now);
         }
 
@@ -201,6 +221,7 @@ final class Gate
         $secret = $this->config->values['site_secret'];
         $plan = Plan::tryFrom($this->config->values['plan']) ?? Plan::NoAccount;
         $verdict = $plan->hasEscalation() ? $this->escalation?->verdict($ip, $now) : null;
+        $blockedCountries = $this->config->values['blocked_countries'] ?? [];
         $context = new Context(
             ip: $ip,
             userAgent: self::userAgent($server),
@@ -215,6 +236,8 @@ final class Gate
             requestMethod: is_string($server['REQUEST_METHOD'] ?? null) ? $server['REQUEST_METHOD'] : 'GET',
             aliases: self::aliases($server, $post),
             suspiciousBehavior: ($this->config->values['behavior_check'] ?? true) && ($this->suspects?->has($ip, $now) ?? false),
+            country: $blockedCountries === [] ? null : $this->country($server),
+            blockedCountries: $blockedCountries,
         );
         $list = $this->list($ip);
         $this->behavior?->tune($list?->policy->detection() ?? new Detection);
@@ -227,8 +250,70 @@ final class Gate
                 ? new Decision(Action::Block, 'escalation_'.$verdict['level'])
                 : new Decision(Action::Challenge, 'escalation_'.$verdict['level'], null, null, ChallengeSource::App, 'medium');
         }
+        if (in_array($decision->reason, self::SETTLED, true) || $this->captchas === null) {
+            return $decision;
+        }
 
-        return $decision;
+        return $decision->action !== Action::Block && $this->countsCaptchas($ip) && $this->captchas->blockedUntil($ip, $now, $this->claimed($server)) !== null
+            ? new Decision(Action::Block, self::FAILED_CAPTCHAS)
+            : $decision;
+    }
+
+    /**
+     * The country of this visitor: from a CDN, or else from the country file, which comes with paid plans.
+     *
+     * @param  array<string, mixed>  $server
+     */
+    public function country(array $server): ?string
+    {
+        $header = $this->config->values['country_header'] ?? '';
+        if ($header === '' && ($this->config->values['ip_header'] ?? '') === 'cf-connecting-ip') {
+            $header = 'cf-ipcountry'; // The owner says that Cloudflare is in front, also when another proxy is between.
+        }
+
+        return VisitorCountry::find(
+            $this->address($server),
+            $server['HTTP_CF_IPCOUNTRY'] ?? null,
+            $header === '' ? null : $server['HTTP_'.strtoupper(str_replace('-', '_', $header))] ?? null,
+            CountryFile::open(Config::countryPath()),
+        );
+    }
+
+    /**
+     * Whether wrong captchas may close the site to this address. Not to one of the server's own network:
+     * that is a proxy which does not say who called it, and every visitor would share it.
+     */
+    private function countsCaptchas(string $ip): bool
+    {
+        return ($this->config->values['block_failed_captchas'] ?? true)
+            && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+    }
+
+    /**
+     * Count a wrong answer. One that came too late, or was sent twice, says nothing about the visitor.
+     *
+     * @param  array<string, mixed>  $server
+     * @return Response|null The refusal, when it was one too many.
+     */
+    private function wrongAnswer(string $reason, string $ip, array $server, int $now): ?Response
+    {
+        if (! in_array($reason, ['wrong_answer', 'too_fast'], true) || ! $this->countsCaptchas($ip)) {
+            return null;
+        }
+        $until = $this->captchas?->failed($ip, $now, $this->claimed($server));
+        if ($until === null) {
+            return null;
+        }
+        $this->reportFailedCaptchas($ip, $server, $now, $until);
+        $this->activity?->add('blocked', $now);
+
+        return $this->refuse($server, self::FAILED_CAPTCHAS, $now);
+    }
+
+    /** @param  array<string, mixed>  $server */
+    private function reportFailedCaptchas(string $ip, array $server, int $now, int $until): void
+    {
+        $this->behavior?->refused(EventType::ListBlock, $ip, self::userAgent($server), self::path($server), $now, ['failed_captchas' => FailedCaptchas::LIMIT, 'until' => $until]);
     }
 
     /**
@@ -270,7 +355,7 @@ final class Gate
     /** Whether this visitor calls itself an AI agent. A claim, only ever used to refuse. @param  array<string, mixed>  $server */
     public function claimsAi(array $server): bool
     {
-        return AiAgents::matches(self::userAgent($server), $this->list(self::clientIp($server, $this->config->values['ip_header'] ?? ''))->aiAgents ?? [])
+        return AiAgents::matches(self::userAgent($server), $this->list($this->address($server)->address)->aiAgents ?? [])
             || AiAgents::signs(is_string($server['HTTP_SIGNATURE_AGENT'] ?? null) ? $server['HTTP_SIGNATURE_AGENT'] : '');
     }
 
@@ -293,12 +378,19 @@ final class Gate
     }
 
     /**
-     * The answer for an AI agent on a closed URL, in the language the visitor asked for.
+     * The answer for a visitor who does not get in, in the language they asked for.
      *
      * @param  array<string, mixed>  $server
+     * @param  string  $reason  Reason of the Decision.
      */
-    public static function refusal(array $server = []): Response
+    public function refuse(array $server, string $reason, int $now): Response
     {
+        if ($this->config->values['blocked_page'] ?? false) {
+            $ip = $this->address($server)->address;
+
+            return BlockedPage::response($server, $this->config->values['domain'] ?? '', $ip, BlockedPage::why($reason), $reason === self::FAILED_CAPTCHAS ? $this->captchas?->blockedUntil($ip, $now, $this->claimed($server)) : null);
+        }
+
         return new Response(403, ResponseHeaders::noStore() + ['Content-Type' => 'text/plain; charset=utf-8', self::HEADER => 'block'], VisitorText::get('Access denied.', self::language($server))."\n");
     }
 
@@ -326,7 +418,7 @@ final class Gate
         if (BrowserSignals::isLedByPage($server)) {
             return false;
         }
-        $ip = self::clientIp($server, $this->config->values['ip_header'] ?? '');
+        $ip = $this->address($server)->address;
         $decision = $this->decide($server, $cookies, $ip, $now);
         if ($decision->reason === 'search_engine') {
             return false;
@@ -441,12 +533,6 @@ final class Gate
         return $data === null ? null : IpList::fromArray($data);
     }
 
-    /** @param  array<string, mixed>  $server */
-    private function block(array $server): Response
-    {
-        return self::refusal($server);
-    }
-
     /**
      * Paid plans: an App-minted challenge at the decision's level (the only visitor-time App
      * call). Anything that goes wrong (no client, App slow or down, unknown renderer) falls
@@ -493,8 +579,10 @@ final class Gate
             return $e->isUnreachable() ? $this->challenge($ip, $server, $nowMs) : $this->challengeFor($decision, $ip, $server, $nowMs, 'Please try again.');
         }
         if (($result['passed'] ?? false) !== true) {
-            return $this->challengeFor($decision, $ip, $server, $nowMs, 'That was not right. Please try again.');
+            return $this->wrongAnswer(is_string($result['reason'] ?? null) ? $result['reason'] : '', $ip, $server, $now)
+                ?? $this->challengeFor($decision, $ip, $server, $nowMs, 'That was not right. Please try again.');
         }
+        $this->captchas?->passed($ip, $this->claimed($server));
         $ttl = max(60, min(86400, (int) ($result['allow_ttl'] ?? AllowToken::DEFAULT_TTL)));
 
         return new Response(303, ResponseHeaders::noStore() + ['Location' => $this->selfUrl($server), self::HEADER => 'pass'], '', [
@@ -526,8 +614,9 @@ final class Gate
         if (! $result->passed || $result->allowToken === null || ! $isFirst) {
             $this->behavior?->challenge(EventType::ChallengeFail, $ip, self::userAgent($server), self::path($server), $now);
 
-            return $this->challenge($ip, $server, $nowMs, 'That was not right. Please try again.', $sound);
+            return $this->wrongAnswer($result->reason, $ip, $server, $now) ?? $this->challenge($ip, $server, $nowMs, 'That was not right. Please try again.', $sound);
         }
+        $this->captchas?->passed($ip, $this->claimed($server));
         $this->behavior?->challenge(EventType::ChallengePass, $ip, self::userAgent($server), self::path($server), $now);
 
         return new Response(303, ResponseHeaders::noStore() + ['Location' => $this->selfUrl($server), self::HEADER => 'pass'], '', [
@@ -536,26 +625,37 @@ final class Gate
     }
 
     /**
-     * The visitor IP: REMOTE_ADDR, or the header the admin picked because the site sits behind a
-     * CDN or proxy. For X-Forwarded-For the right-most address is used (the one the proxy
-     * appended); a missing or malformed header falls back to REMOTE_ADDR.
+     * The visitor's address, by the settings under "Visitor IP source": found out, REMOTE_ADDR ("none"),
+     * or in the header of the proxy. With trusted proxies, a header counts only when it comes from one of them.
+     *
+     * @param  array<string, mixed>  $server
+     * @param  list<string>  $trusted
+     */
+    public static function visitor(array $server, string $header, array $trusted = []): VisitorAddress
+    {
+        $remote = is_string($server['REMOTE_ADDR'] ?? null) ? $server['REMOTE_ADDR'] : '';
+
+        return match ($header) {
+            '' => VisitorAddress::detect($remote, $server['HTTP_CF_CONNECTING_IP'] ?? null, $server['HTTP_X_FORWARDED_FOR'] ?? null, $server['HTTP_X_REAL_IP'] ?? null, $trusted),
+            'none' => VisitorAddress::detect($remote, null, null, null),
+            default => VisitorAddress::fromHeader($remote, $server['HTTP_'.strtoupper(str_replace('-', '_', $header))] ?? null, $trusted),
+        };
+    }
+
+    /** @param  array<string, mixed>  $server */
+    private function address(array $server): VisitorAddress
+    {
+        return self::visitor($server, $this->config->values['ip_header'] ?? '', $this->config->values['trusted_proxies'] ?? []);
+    }
+
+    /**
+     * Whom an unknown proxy says it speaks for. Wrong captchas are counted for each of these apart.
      *
      * @param  array<string, mixed>  $server
      */
-    public static function clientIp(array $server, string $header): string
+    private function claimed(array $server): ?string
     {
-        $remote = is_string($server['REMOTE_ADDR'] ?? null) ? $server['REMOTE_ADDR'] : '';
-        if ($header === '') {
-            return $remote;
-        }
-        $value = $server['HTTP_'.strtoupper(str_replace('-', '_', $header))] ?? null;
-        if (! is_string($value) || $value === '') {
-            return $remote;
-        }
-        $parts = array_map('trim', explode(',', $value));
-        $candidate = (string) end($parts);
-
-        return filter_var($candidate, FILTER_VALIDATE_IP) !== false ? $candidate : $remote;
+        return $this->address($server)->claimed;
     }
 
     /** @param  array<string, mixed>  $server */
@@ -585,7 +685,7 @@ final class Gate
     {
         $config = Config::load();
 
-        return $config === null ? null : new self($config, Storage::ipList(baseline: true), BehaviorRecorder::forPlan($config->values['plan']), new EscalationStore(Storage::state()), self::appClient($config), new Suspects(Storage::state()), Storage::activity());
+        return $config === null ? null : new self($config, Storage::ipList(baseline: true), BehaviorRecorder::forPlan($config->values['plan']), new EscalationStore(Storage::state()), self::appClient($config), new Suspects(Storage::state()), Storage::activity(), new FailedCaptchas(Storage::state()));
     }
 
     /**
@@ -665,7 +765,7 @@ final class Gate
                 setcookie($name, $cookie['value'], ['expires' => $cookie['expires'], 'path' => '/', 'secure' => $secure || self::isHttps($_SERVER), 'httponly' => true, 'samesite' => 'Lax']);
             }
         }
-        echo $response->body;
+        echo $response->body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a finished page, escaped where it was made.
         exit;
     }
 }

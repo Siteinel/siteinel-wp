@@ -31,6 +31,12 @@ enum Plan: string
         return in_array($this, [self::Guardian, self::Sentinel], true);
     }
 
+    /** The App's file with the countries of addresses. Blocking by a country that a CDN sends needs no plan. */
+    public function hasCountryFile(): bool
+    {
+        return $this->hasAppChallenge();
+    }
+
     public function canCallApi(): bool
     {
         return $this !== self::NoAccount;

@@ -4,6 +4,7 @@ use Brain\Monkey\Functions;
 use Siteinel\WP\Core\IpList\BlockEntry;
 use Siteinel\WP\Core\IpList\IpList;
 use Siteinel\WP\Core\IpList\Policy;
+use Siteinel\WP\Core\Stats\Outcome;
 use Siteinel\WP\Gate\ActivityLog;
 use Siteinel\WP\Gate\BehaviorRecorder;
 use Siteinel\WP\Gate\Config;
@@ -94,8 +95,8 @@ test('a date says since when passed visits are counted, after an update only', f
 
 test('passed visits are not counted in files, where each would wait for the one before', function (): void {
     $log = activityLog('files');
-    $log->add('passed', 3_600_000);
-    expect($log->countsPassed())->toBeFalse()->and($log->hours(3_600_000))->toBe([])
+    $log->visit(Outcome::Passed, 3_600_000);
+    expect($log->countsPassed())->toBeFalse()->and($log->hours(3_600_000))->toBe([])->and($log->visits(3_600_000))->toBe([])
         ->and(activityLog('sqlite')->countsPassed())->toBeTrue();
 });
 
