@@ -28,8 +28,25 @@ final class DataDir
 
     private const TEMPORARY = ['counters/*.php', 'nonces/*.php', 'nonces/.pruned', 'sites/*.php*', 'lock-*.php', 'index.php', '.htaccess'];
 
-    /** This site's uploads/siteinel, from WordPress. */
+    /** Before and after WordPress has loaded. */
+    public static function isNetwork(): bool
+    {
+        return defined('MULTISITE') && (bool) constant('MULTISITE');
+    }
+
+    /** What holds this site's data folder. */
     public static function root(): string
+    {
+        if (self::isNetwork() && defined('SITEINEL_DATA_DIR')) {
+            // One folder that the owner chose, for all sites: each gets its own in there.
+            return rtrim((string) constant('SITEINEL_DATA_DIR'), '/\\').'/site-'.get_current_blog_id();
+        }
+
+        return self::inUploads();
+    }
+
+    /** This site's uploads/siteinel, from WordPress. */
+    public static function inUploads(): string
     {
         return rtrim(wp_upload_dir(null, false)['basedir'], '/\\').'/siteinel';
     }
@@ -49,17 +66,25 @@ final class DataDir
         $host = is_string($server['HTTP_HOST'] ?? null) ? $server['HTTP_HOST'] : '';
         $uri = is_string($server['REQUEST_URI'] ?? null) ? $server['REQUEST_URI'] : '/';
         $folders = array_slice(array_values(array_filter(explode('/', explode('?', $uri)[0]), static fn (string $part): bool => $part !== '')), 0, 3);
-        // The longest path wins, as in WordPress: example.com/shop/ before example.com/.
+        // The longest path wins, as in WordPress: example.com/shop/ before example.com/. Also as in WordPress,
+        // www.example.com means example.com when the network has no site with www.
         for ($n = count($folders); $n >= 0; $n--) {
-            $file = self::siteFile($dir, $host, $n === 0 ? '/' : '/'.implode('/', array_slice($folders, 0, $n)).'/');
-            if (is_file($file)) {
-                $found = include $file;
+            foreach (array_unique([$host, (string) preg_replace('/^www\./i', '', $host)]) as $name) {
+                $file = self::siteFile($dir, $name, $n === 0 ? '/' : '/'.implode('/', array_slice($folders, 0, $n)).'/');
+                if (is_file($file)) {
+                    $found = include $file;
 
-                return is_string($found) ? $found : '';
+                    return is_string($found) ? $found : '';
+                }
             }
         }
 
         return '';
+    }
+
+    public static function isNoted(string $mainDir, string $host, string $path): bool
+    {
+        return is_file(self::siteFile($mainDir, $host, $path));
     }
 
     /** Note in the main site's folder where the data of the site at this address is. */
@@ -124,7 +149,7 @@ final class DataDir
     /** Whether the parent of this folder is Siteinel's too, so that it needs protection as well. */
     public static function hasOwnParent(string $dir): bool
     {
-        return preg_match(self::KEY, basename($dir)) === 1 && basename(dirname($dir)) === 'siteinel';
+        return preg_match(self::KEY, basename($dir)) === 1;
     }
 
     private static function siteFile(string $dir, string $host, string $path): string

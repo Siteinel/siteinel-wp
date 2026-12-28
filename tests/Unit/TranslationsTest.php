@@ -4,46 +4,6 @@ use Siteinel\WP\Core\Challenge\AppChallengeRenderer;
 use Siteinel\WP\Core\Support\VisitorText;
 use Siteinel\WP\Gate\Gate;
 
-/** @return array<string, string> msgid => msgstr (first form), from a .po file */
-function poEntries(string $file): array
-{
-    $entries = [];
-    $text = (string) file_get_contents($file);
-    preg_match_all('/^(?:msgctxt "(?:[^"\\\\]|\\\\.)*"\n)?msgid ((?:"(?:[^"\\\\]|\\\\.)*"\n)+)(?:msgid_plural (?:"(?:[^"\\\\]|\\\\.)*"\n)+)?msgstr(?:\[0\])? ((?:"(?:[^"\\\\]|\\\\.)*"\n)+)/m', $text, $m, PREG_SET_ORDER);
-    $join = fn (string $lines): string => stripcslashes(implode('', array_map(fn ($l) => substr($l, 1, -1), array_filter(explode("\n", $lines)))));
-    foreach ($m as $entry) {
-        $entries[$join($entry[1])] = $join($entry[2]);
-    }
-    unset($entries['']);
-
-    return $entries;
-}
-
-/** @return list<string> */
-function printfTokens(string $text): array
-{
-    preg_match_all('/%(?:\d+\$)?[sd]/', $text, $m);
-    $tokens = array_map(fn (string $t): string => preg_replace('/^%\d+\$/', '%', $t), $m[0]);
-    sort($tokens);
-
-    return $tokens;
-}
-
-test('every shipped language translates every string, with the same placeholders', function (string $locale) {
-    $dir = dirname(__DIR__, 2).'/languages';
-    $template = poEntries($dir.'/siteinel.pot');
-    $po = poEntries($dir."/siteinel-{$locale}.po");
-
-    expect($template)->not->toBeEmpty()
-        ->and(array_values(array_diff(array_keys($template), array_keys($po))))->toBe([])
-        ->and($dir."/siteinel-{$locale}.mo")->toBeFile()
-        ->and(filemtime($dir."/siteinel-{$locale}.mo"))->toBeGreaterThanOrEqual(filemtime($dir."/siteinel-{$locale}.po") - 5);
-    foreach ($template as $english => $_) {
-        expect($po[$english])->not->toBe('', $english)
-            ->and(printfTokens($po[$english]))->toBe(printfTokens($english), "{$locale}: {$english}");
-    }
-})->with(['es_ES', 'fr_FR', 'de_DE', 'pt_BR', 'it_IT', 'ja']);
-
 test('the gate speaks the visitor language', function () {
     $server = ['HTTP_ACCEPT_LANGUAGE' => 'es-ES,es;q=0.9'];
     expect(Gate::language($server))->toBe('es')

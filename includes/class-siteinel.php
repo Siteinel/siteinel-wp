@@ -119,6 +119,7 @@ class Siteinel {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-settings.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-notices.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-old-data.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-network.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-core-bridge.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-gate-sync.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-early-loader.php';
@@ -166,6 +167,7 @@ class Siteinel {
 		// Static entry points: hooked directly (the loader expects object components).
 		add_action( 'plugins_loaded', array( 'Siteinel_Core_Bridge', 'boot' ), 0 );
 		add_action( 'admin_init', array( 'Siteinel_Settings', 'register' ) );
+		Siteinel_Network::register();
 		Siteinel_Gate_Sync::register();
 		Siteinel_Https::register();
 		Siteinel_Early_Loader::register();

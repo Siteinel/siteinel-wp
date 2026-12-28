@@ -36,12 +36,16 @@ test('before WordPress has loaded, each site of a network finds its own folder',
     DataDir::noteSite($this->dir, 'example.com', '/', '/data/main');
     DataDir::noteSite($this->dir, 'example.com', '/shop/', '/data/shop');
     DataDir::noteSite($this->dir, 'blog.example.com', '/', '/data/blog');
+    DataDir::noteSite($this->dir, 'example.com', '/plain/', '');   // A site where Siteinel is not active.
     $find = fn (string $host, string $uri): string => DataDir::early($this->dir, $server($host, $uri), true);
 
     expect($find('example.com', '/about/?x=/shop/'))->toBe('/data/main')
         ->and($find('example.com', '/shop/cart/1/2/3/?a=b'))->toBe('/data/shop')
         ->and($find('EXAMPLE.com:443', '/Shop'))->toBe('/data/shop')
+        ->and($find('example.com', '/plain/page'))->toBe('')
+        ->and(DataDir::isNoted($this->dir, 'example.com', '/plain/'))->toBeTrue()
         ->and($find('blog.example.com', '/shop/'))->toBe('/data/blog')
+        ->and($find('www.example.com', '/shop/'))->toBe('/data/shop')
         ->and($find('other.test', '/'))->toBe('')
         ->and($find('../../etc', '/../../'))->toBe('')
         ->and(DataDir::early($this->dir, [], true))->toBe('')

@@ -21,12 +21,12 @@ use Siteinel\WP\Gate\DataDir;
 class Siteinel_Old_Data {
 
 	/**
-	 * The old folder. The only place that names it.
+	 * The old folder. The only place that names it. Networks also shared a folder that the owner chose.
 	 *
 	 * @return string
 	 */
 	public static function dir() {
-		return WP_CONTENT_DIR . '/siteinel';
+		return defined( 'SITEINEL_DATA_DIR' ) && DataDir::isNetwork() ? rtrim( SITEINEL_DATA_DIR, '/' ) : WP_CONTENT_DIR . '/siteinel';
 	}
 
 	/**
@@ -35,7 +35,7 @@ class Siteinel_Old_Data {
 	 * @return bool Whether it was moved.
 	 */
 	public static function move() {
-		$old = defined( 'SITEINEL_DATA_DIR' ) ? null : Config::load( self::dir() . '/config.php' );
+		$old = defined( 'SITEINEL_DATA_DIR' ) && ! DataDir::isNetwork() ? null : Config::load( self::dir() . '/config.php' );
 		if ( null === $old ) {
 			return false;
 		}

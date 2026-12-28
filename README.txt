@@ -149,7 +149,15 @@ The quick check and the page for blocked visitors that visitors see follow the l
 
 In your uploads folder, under `siteinel` and a random name that nobody can guess, for example `wp-content/uploads/siteinel/3f9c…/`. It is not in the WordPress database, because Siteinel checks visitors before WordPress connects to its database. The IP list, AI agent names and recent visit data are in a small SQLite database there. Settings the early check needs are in `config.php` in the same folder. Web servers are told not to serve the folder. In a network of sites, each site has its own.
 
-If your server has no SQLite support, Siteinel uses files in that folder instead. If the uploads folder is on a network drive shared by several servers, add `define( 'SITEINEL_STORAGE', 'files' );` to `wp-config.php`: SQLite needs a local disk. To keep the data outside your website's folder, or when another plugin keeps uploads on a remote store such as S3, name a folder on your server with `define( 'SITEINEL_DATA_DIR', '/path/to/folder' );`. Not in a network of sites: they would share it. Deleting the plugin deletes the folder's Siteinel files.
+If your server has no SQLite support, Siteinel uses files in that folder instead. If the uploads folder is on a network drive shared by several servers, add `define( 'SITEINEL_STORAGE', 'files' );` to `wp-config.php`: SQLite needs a local disk. To keep the data outside your website's folder, or when another plugin keeps uploads on a remote store such as S3, name a folder on your server with `define( 'SITEINEL_DATA_DIR', '/path/to/folder' );`. In a network of sites, each site gets its own folder in it. Deleting the plugin deletes the folder's Siteinel files.
+
+= Does it work in a network of sites (multisite)? =
+
+Yes, with sites in folders, on subdomains or on their own domains. Each site has its own settings, list and visitor data, in its own uploads folder. No site sees or uses those of another.
+
+An account counts for one domain only. Every site where Siteinel is active has the protection without an account. A site gets the updates and features of a plan, also of the free one, when its own domain is added at [siteinel.app](https://siteinel.app) and that site is connected with its own setup code. Connecting one site changes nothing for the others. Sites in folders of the same domain share that domain, so only one of them can be connected.
+
+When a site is copied within the network, the copy on another domain starts without an account.
 
 = Can I lock myself out? =
 
@@ -164,6 +172,7 @@ No. `wp-admin`, `wp-login.php` and `wp-cron.php` are never gated (`admin-ajax.ph
 == Changelog ==
 
 = 1.2.0 =
+* In a network of sites, an account counts only for the site it was connected for. All others have the protection without an account until they are connected themselves.
 * Siteinel keeps its data in the uploads folder now, under a random name, and separately for each site of a network. The data of older versions is moved there by itself, and `wp-content/siteinel` is deleted.
 * Notices no longer appear all over wp-admin. Only when Siteinel cannot protect the site, the dashboard and the list of plugins say so too. Everything else is on Siteinel's own screen.
 * Translations of the settings screens come from WordPress.org now, not with the plugin.

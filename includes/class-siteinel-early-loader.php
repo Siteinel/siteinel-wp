@@ -72,10 +72,8 @@ class Siteinel_Early_Loader {
 	 * @return self
 	 */
 	public static function for_site() {
-		$content = defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR : ABSPATH . 'wp-content';
-		$mu      = defined( 'WPMU_PLUGIN_DIR' ) ? WPMU_PLUGIN_DIR : $content . '/mu-plugins';
-
-		return new self( $content, $mu, dirname( __DIR__ ) . '/gate/bootstrap.php', self::main_data_dir() );
+		// WordPress always defines both, and has no function for them.
+		return new self( WP_CONTENT_DIR, WPMU_PLUGIN_DIR, plugin_dir_path( __DIR__ ) . 'gate/bootstrap.php', self::main_data_dir() );
 	}
 
 	/**
@@ -98,6 +96,7 @@ class Siteinel_Early_Loader {
 			$site = get_site();
 			if ( null !== $site ) {
 				DataDir::noteSite( self::main_data_dir(), $site->domain, $site->path, Config::dataDir() );
+				Siteinel_Network::note_folder_sites( self::main_data_dir() );
 			}
 		}
 	}
@@ -107,7 +106,7 @@ class Siteinel_Early_Loader {
 	 *
 	 * @return string
 	 */
-	private static function main_data_dir() {
+	public static function main_data_dir() {
 		if ( ! is_multisite() || is_main_site() ) {
 			return Config::dataDir();
 		}

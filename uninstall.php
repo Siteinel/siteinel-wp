@@ -71,6 +71,7 @@ $siteinel_delete_options = static function ( array $options ): void {
 		delete_option( $state );
 	}
 	DataDir::deleteRoot( DataDir::root() );
+	DataDir::deleteRoot( DataDir::inUploads() ); // From before the owner chose another folder.
 };
 
 if ( is_multisite() ) {

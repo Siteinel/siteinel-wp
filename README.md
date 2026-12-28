@@ -11,7 +11,7 @@ Keeps AI bots away from your content, and lets people and search engines through
 
 ## What it does
 
-Every visitor is checked before WordPress and your page cache answer:
+Every request that reaches PHP is checked before WordPress and page cache plugins answer it. A CDN or server cache can answer earlier: see [README.txt](README.txt).
 
 - **By name.** Bots that say who they are, such as GPTBot and ClaudeBot, get 403 on the URLs you close to them.
 - **By address.** Visitors from the published addresses of AI companies get a captcha, or 403 if you choose.
@@ -28,6 +28,12 @@ You need WordPress 6.5 and PHP 8.4, or newer.
 1. Download `siteinel.zip` from the [releases](https://github.com/Siteinel/siteinel-wp/releases).
 2. In WordPress, open **Plugins → Add New → Upload Plugin**, choose the file and activate it. Protection starts at once.
 3. Optional: add your site at [siteinel.app](https://siteinel.app) and enter its setup code under **Settings → Siteinel**.
+
+**Networks of sites (multisite):** each site has its own settings and data. An account counts for one domain: every site has the protection without an account until it is connected with its own setup code.
+
+**Your data** is in the uploads folder of the site, under `siteinel` and a random name. Deleting the plugin deletes it.
+
+**Languages** come from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/siteinel/).
 
 Page caches, CDNs, proxies and common questions: [README.txt](README.txt).
 

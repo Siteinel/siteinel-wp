@@ -301,11 +301,11 @@ class Siteinel_Honeypot {
 	 * Lines the owner must add by hand: a robots.txt file at the site root is served by the web
 	 * server, so WordPress's own robots.txt is never used. The file is only read, never changed.
 	 *
-	 * @param string|null $file robots.txt to check. Default: the one in the WordPress folder.
+	 * @param string|null $file robots.txt to check. Default: the one at the top of the site.
 	 * @return string Empty when nothing is missing.
 	 */
 	public static function missing_robots_lines( $file = null ) {
-		$file  = $file ?? ABSPATH . 'robots.txt';
+		$file  = $file ?? Siteinel_Help::home_dir() . 'robots.txt';
 		$paths = self::active();
 		// In a subfolder, the robots.txt that counts is at the domain root, outside this site.
 		if ( array() === $paths || '' !== trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' ) || ! is_readable( $file ) ) {

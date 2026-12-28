@@ -48,7 +48,8 @@ class Siteinel_Behavior {
 	public static function add_schedule( $schedules ) {
 		$schedules[ self::SCHEDULE ] = array(
 			'interval' => 60,
-			'display'  => __( 'Every minute (Siteinel)', 'siteinel' ),
+			// Some plugins ask for the schedules before WordPress can load translations.
+			'display'  => did_action( 'init' ) ? __( 'Every minute (Siteinel)', 'siteinel' ) : 'Every minute (Siteinel)',
 		);
 
 		return $schedules;

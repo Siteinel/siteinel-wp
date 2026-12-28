@@ -45,18 +45,18 @@ final class Config
 
     /**
      * This site's data directory, see DataDir. An owner can choose another one with SITEINEL_DATA_DIR in
-     * wp-config.php. '' when WordPress has not loaded and the early loader does not know the site.
+     * wp-config.php; in a network, each site has its own folder in it. '' when WordPress has not loaded and the early loader does not know the site.
      */
     public static function dataDir(): string
     {
-        if (defined('SITEINEL_DATA_DIR')) {
+        if (defined('SITEINEL_DATA_DIR') && ! DataDir::isNetwork()) {
             return rtrim((string) constant('SITEINEL_DATA_DIR'), '/');
         }
         if (function_exists('did_action') && did_action('muplugins_loaded') && function_exists('wp_upload_dir')) {
             return DataDir::ofSite();
         }
 
-        return DataDir::early(defined('SITEINEL_EARLY_DIR') ? (string) constant('SITEINEL_EARLY_DIR') : '', $_SERVER, defined('MULTISITE') && constant('MULTISITE'));
+        return DataDir::early(defined('SITEINEL_EARLY_DIR') ? (string) constant('SITEINEL_EARLY_DIR') : '', $_SERVER, DataDir::isNetwork());
     }
 
     public static function path(): string
