@@ -10,6 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Siteinel\WP\Gate\Config;
+use Siteinel\WP\Gate\DataDir;
+
 /**
  * Boot method injection (Design.md, "page caching / CDN").
  *
@@ -46,14 +49,21 @@ class Siteinel_Early_Loader {
 	private $gate_file;
 
 	/**
-	 * @param string $content_dir WP_CONTENT_DIR.
+	 * @var string
+	 */
+	private $data_dir;
+
+	/**
+	 * @param string $content_dir WP_CONTENT_DIR, where WordPress looks for advanced-cache.php.
 	 * @param string $mu_dir      WPMU_PLUGIN_DIR.
 	 * @param string $gate_file   Absolute path to gate/bootstrap.php.
+	 * @param string $data_dir    Data folder of this site (in a network: of the main site), from wp_upload_dir().
 	 */
-	public function __construct( $content_dir, $mu_dir, $gate_file ) {
+	public function __construct( $content_dir, $mu_dir, $gate_file, $data_dir ) {
 		$this->content_dir = rtrim( $content_dir, '/\\' );
 		$this->mu_dir      = rtrim( $mu_dir, '/\\' );
 		$this->gate_file   = $gate_file;
+		$this->data_dir    = $data_dir;
 	}
 
 	/**
@@ -65,7 +75,7 @@ class Siteinel_Early_Loader {
 		$content = defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR : ABSPATH . 'wp-content';
 		$mu      = defined( 'WPMU_PLUGIN_DIR' ) ? WPMU_PLUGIN_DIR : $content . '/mu-plugins';
 
-		return new self( $content, $mu, dirname( __DIR__ ) . '/gate/bootstrap.php' );
+		return new self( $content, $mu, dirname( __DIR__ ) . '/gate/bootstrap.php', self::main_data_dir() );
 	}
 
 	/**
@@ -77,7 +87,6 @@ class Siteinel_Early_Loader {
 		add_action( 'siteinel_activate', array( __CLASS__, 'install_for_site' ) );
 		add_action( 'siteinel_deactivate', array( __CLASS__, 'uninstall_for_site' ) );
 		add_action( 'admin_init', array( __CLASS__, 'install_for_site' ) );
-		add_action( 'admin_notices', array( __CLASS__, 'render_notices' ) );
 	}
 
 	/**
@@ -85,6 +94,28 @@ class Siteinel_Early_Loader {
 	 */
 	public static function install_for_site() {
 		self::for_site()->install();
+		if ( is_multisite() ) {
+			$site = get_site();
+			if ( null !== $site ) {
+				DataDir::noteSite( self::main_data_dir(), $site->domain, $site->path, Config::dataDir() );
+			}
+		}
+	}
+
+	/**
+	 * The data folder that the loader files name: they are shared by all sites of a network.
+	 *
+	 * @return string
+	 */
+	private static function main_data_dir() {
+		if ( ! is_multisite() || is_main_site() ) {
+			return Config::dataDir();
+		}
+		switch_to_blog( get_main_site_id() );
+		$dir = Config::dataDir();
+		restore_current_blog();
+
+		return $dir;
 	}
 
 	/**
@@ -198,22 +229,8 @@ class Siteinel_Early_Loader {
 	}
 
 	/**
-	 * Admin notices when the gate cannot run before the page cache.
+	 * What the settings screen says when the gate cannot run before the page cache.
 	 *
-	 * @return void
-	 */
-	public static function render_notices() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-		$status = self::for_site()->status();
-		$notice = self::notice_for( $status );
-		if ( '' !== $notice ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html( $notice ) . '</p></div>';
-		}
-	}
-
-	/**
 	 * @param array{mu: bool, advanced_cache: string, cache_plugin: string, wp_cache: bool} $status Status.
 	 * @return string Notice text, or '' when all is well.
 	 */
@@ -267,7 +284,7 @@ class Siteinel_Early_Loader {
 		}
 		$fresh = $this->strip_block( $code );
 		// Insert right after the opening tag so the gate runs before the cache plugin's code.
-		$updated = (string) preg_replace( '/^<\?php[ \t]*\R?/', "<?php\n" . $block . "\n", $fresh, 1 );
+		$updated = (string) preg_replace_callback( '/^<\?php[ \t]*\R?/', static fn (): string => "<?php\n" . $block . "\n", $fresh, 1 );
 		if ( $updated === $fresh ) {
 			return 'unwritable'; // Not a plain PHP file we can safely chain into.
 		}
@@ -290,7 +307,7 @@ class Siteinel_Early_Loader {
 	 * @return bool
 	 */
 	private static function write( $file, $content ) {
-		return Siteinel\WP\Gate\Config::atomicWrite( $file, $content );
+		return Config::atomicWrite( $file, $content );
 	}
 
 	/**
@@ -307,6 +324,15 @@ class Siteinel_Early_Loader {
 	 * @return string
 	 */
 	private function include_line() {
-		return "if ( is_readable( '" . addslashes( $this->gate_file ) . "' ) ) { require_once '" . addslashes( $this->gate_file ) . "'; }";
+		return "if ( ! defined( 'SITEINEL_EARLY_DIR' ) ) { define( 'SITEINEL_EARLY_DIR', " . self::quote( $this->data_dir ) . ' ); } '
+			. 'if ( is_readable( ' . self::quote( $this->gate_file ) . ' ) ) { require_once ' . self::quote( $this->gate_file ) . '; }';
+	}
+
+	/**
+	 * @param string $text Text.
+	 * @return string The text as a PHP string.
+	 */
+	private static function quote( $text ) {
+		return "'" . addcslashes( $text, "'\\" ) . "'";
 	}
 }

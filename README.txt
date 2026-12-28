@@ -12,7 +12,9 @@ Block and challenge AI bots before they read your site.
 
 == Description ==
 
-Siteinel checks every visitor before WordPress and your page cache answer.
+Siteinel checks every request that reaches PHP on your server, before WordPress and page cache plugins answer it.
+
+Pages that a CDN or the web server itself answers from its own cache never reach PHP, so no plugin can check those requests. If you use Cloudflare, another CDN or LiteSpeed's server cache, set it up as described in the FAQ.
 
 * **By name.** AI bots that say who they are (GPTBot, ClaudeBot, PerplexityBot and others) get 403 Forbidden on the URLs you close to them. The default is the whole site, and you can open any part of it.
 * **By address.** Visitors from the published addresses of AI companies get a captcha, or 403 if you choose, even behind the name of a normal browser.
@@ -67,7 +69,7 @@ Behavior reports improve the shared lists and are deleted after 90 days. Mention
 
 = Does Siteinel work with page caching plugins? =
 
-Yes. Siteinel runs its IP check before WordPress and before full-page cache plugins serve a cached copy. On activation it installs a small must-use plugin. If a cache plugin (WP Rocket, W3 Total Cache, WP Super Cache, LiteSpeed Cache) uses `wp-content/advanced-cache.php`, Siteinel also adds one marked line at the top of that file, and puts it back the next time you open wp-admin if the cache plugin regenerates it. It does not matter which plugin you install first. You do not need to turn caching off. If the file is not writable, Siteinel shows a notice in wp-admin.
+Yes, with cache plugins that answer from PHP. Siteinel runs its check before WordPress and before they serve a cached copy. Caches in front of PHP are different: see the next questions about CDNs and LiteSpeed. Some cache plugins can also write rules into `.htaccess` that let the web server answer without PHP (WP Super Cache calls this "Expert", W3 Total Cache "Disk: Enhanced"): choose their PHP mode instead. On activation it installs a small must-use plugin. If a cache plugin (WP Rocket, W3 Total Cache, WP Super Cache, LiteSpeed Cache) uses `wp-content/advanced-cache.php`, Siteinel also adds one marked line at the top of that file, and puts it back the next time you open wp-admin if the cache plugin regenerates it. It does not matter which plugin you install first. You do not need to turn caching off. If the file is not writable, the overview under Settings → Siteinel says so.
 
 Challenge and block responses are sent with `Cache-Control: no-store, private` so they are never cached or shown to other visitors.
 
@@ -133,21 +135,21 @@ It is off by default. When on, your site answers at `/llms.txt`, `/openapi.json`
 
 = Does my site need https? =
 
-Yes. Siteinel sends visitors who come over http to the same address on https. It starts doing so after an administrator has opened wp-admin over https, so a site without a working certificate is never redirected. Login, wp-admin and certificate checks (`/.well-known/acme-challenge/`) are left alone. Without https, bots are still blocked, but no decoys are served, and wp-admin shows a notice.
+Yes. Siteinel sends visitors who come over http to the same address on https. It starts doing so after an administrator has opened wp-admin over https, so a site without a working certificate is never redirected. Login, wp-admin and certificate checks (`/.well-known/acme-challenge/`) are left alone. Without https, bots are still blocked, but no decoys are served, and Siteinel's settings screen says so.
 
 If your site is behind a proxy or CDN, it must send the `X-Forwarded-Proto` header. Pages that your web server or CDN answers from its own cache never reach Siteinel: turn on the redirect to https there too.
 
 = Which languages does Siteinel speak? =
 
-The settings screens come in English, Spanish, French, German, Brazilian Portuguese, Italian and Japanese, following your WordPress language. A regional variant without its own file, such as Mexican Spanish, gets its language's file.
+The settings screens follow your WordPress language, with the translations from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/siteinel/). Everybody can add or improve one there.
 
-The quick check and the page for blocked visitors that visitors see follow the language of the visitor's browser, in the same languages. The question in the picture stays in English, so that it can be drawn.
+The quick check and the page for blocked visitors that visitors see follow the language of the visitor's browser: English, Spanish, French, German, Brazilian Portuguese, Italian or Japanese. The question in the picture stays in English, so that it can be drawn.
 
 = Where does Siteinel keep its data? =
 
-In `wp-content/siteinel`, not in the WordPress database, because it checks visitors before WordPress connects to its database. The IP list, AI agent names and recent visit data are in a small SQLite database there. Its file name is random, so it cannot be downloaded by guessing. Settings the early check needs are in `config.php` in the same folder.
+In your uploads folder, under `siteinel` and a random name that nobody can guess, for example `wp-content/uploads/siteinel/3f9c…/`. It is not in the WordPress database, because Siteinel checks visitors before WordPress connects to its database. The IP list, AI agent names and recent visit data are in a small SQLite database there. Settings the early check needs are in `config.php` in the same folder. Web servers are told not to serve the folder. In a network of sites, each site has its own.
 
-If your server has no SQLite support, Siteinel uses files in that folder instead. If `wp-content` is on a network drive shared by several servers, add `define( 'SITEINEL_STORAGE', 'files' );` to `wp-config.php`: SQLite needs a local disk. Deleting the plugin deletes the folder's Siteinel files.
+If your server has no SQLite support, Siteinel uses files in that folder instead. If the uploads folder is on a network drive shared by several servers, add `define( 'SITEINEL_STORAGE', 'files' );` to `wp-config.php`: SQLite needs a local disk. To keep the data outside your website's folder, or when another plugin keeps uploads on a remote store such as S3, name a folder on your server with `define( 'SITEINEL_DATA_DIR', '/path/to/folder' );`. Not in a network of sites: they would share it. Deleting the plugin deletes the folder's Siteinel files.
 
 = Can I lock myself out? =
 
@@ -162,6 +164,10 @@ No. `wp-admin`, `wp-login.php` and `wp-cron.php` are never gated (`admin-ajax.ph
 == Changelog ==
 
 = 1.2.0 =
+* Siteinel keeps its data in the uploads folder now, under a random name, and separately for each site of a network. The data of older versions is moved there by itself, and `wp-content/siteinel` is deleted.
+* Notices no longer appear all over wp-admin. Only when Siteinel cannot protect the site, the dashboard and the list of plugins say so too. Everything else is on Siteinel's own screen.
+* Translations of the settings screens come from WordPress.org now, not with the plugin.
+* The readme says more clearly which caches answer before Siteinel can check a visitor.
 * An address that gets five captchas wrong within 24 hours, and none right, is blocked for 24 hours. It only counts on your site, and you can turn it off under Protection.
 * With an account, the Siteinel team can end such a block early when it is a person who is bad at captchas. The address is then checked like any other.
 * New page for blocked visitors, if you want it: why they were blocked, that Siteinel protects the site, and a link to appeal. It is off until you turn it on under Protection.

@@ -12,6 +12,8 @@ uses()
             'home_url' => fn (string $path = ''): string => 'https://example.com'.$path,
             'untrailingslashit' => fn (string $s): string => rtrim($s, '/\\'),
             'wp_json_encode' => fn ($data) => json_encode($data),
+            'is_multisite' => fn (): bool => false,
+            'get_current_screen' => fn () => (object) ['id' => 'settings_page_siteinel'],
             'is_wp_error' => fn ($thing): bool => $thing instanceof WP_Error,
             'wp_delete_file' => fn (string $file) => @unlink($file),
             'wp_is_writable' => fn (string $path): bool => is_writable($path),

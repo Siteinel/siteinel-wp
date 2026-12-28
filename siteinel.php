@@ -69,7 +69,17 @@ Siteinel_Autoloader::register( plugin_dir_path( __FILE__ ) . 'lib/siteinel-core'
  * Request gate. Normally already run by the MU-plugin loader or advanced-cache drop-in;
  * this late fallback covers sites where neither is installed (it is a no-op if it ran).
  */
-require_once plugin_dir_path( __FILE__ ) . 'gate/bootstrap.php';
+require plugin_dir_path( __FILE__ ) . 'gate/bootstrap.php';
+if ( ! defined( 'SITEINEL_GATE_RAN' ) && ! did_action( 'muplugins_loaded' ) ) {
+	// Active for a whole network: this file is loaded before WordPress can name the site's uploads folder.
+	add_action(
+		'muplugins_loaded',
+		static function () {
+			require plugin_dir_path( __FILE__ ) . 'gate/bootstrap.php';
+		},
+		0
+	);
+}
 
 /**
  * The core plugin class that is used to define internationalization,

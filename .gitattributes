@@ -9,3 +9,6 @@
 /phpunit.xml export-ignore
 /pint.json export-ignore
 /includes/class-siteinel-demo-seed.php export-ignore
+# WordPress.org delivers the translations: these are the source for translate.wordpress.org.
+/languages/*.po export-ignore
+/languages/*.mo export-ignore

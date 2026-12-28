@@ -14,7 +14,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/includes/class-siteinel-autoloader.php';
+require_once __DIR__ . '/includes/class-siteinel-old-data.php';
+Siteinel_Autoloader::register( __DIR__ . '/lib/siteinel-core' );
+
+use Siteinel\WP\Gate\DataDir;
+
 $siteinel_options = array(
+	DataDir::KEY_OPTION,
 	'siteinel_api_base',
 	'siteinel_connected',
 	'siteinel_domain',
@@ -48,7 +55,7 @@ $siteinel_options = array(
 );
 
 /**
- * Delete handshake options for the current blog.
+ * Delete the options and the data folder (settings, database or files, with visitor addresses) of the current blog.
  *
  * @param array<int, string> $options Option names.
  */
@@ -63,6 +70,7 @@ $siteinel_delete_options = static function ( array $options ): void {
 	foreach ( $states as $state ) {
 		delete_option( $state );
 	}
+	DataDir::deleteRoot( DataDir::root() );
 };
 
 if ( is_multisite() ) {
@@ -82,19 +90,8 @@ if ( is_multisite() ) {
 	$siteinel_delete_options( $siteinel_options );
 }
 
-// The gate's own data (config, database or files, with visitor addresses) in wp-content/siteinel.
-$siteinel_data_dir = defined( 'SITEINEL_DATA_DIR' ) ? rtrim( SITEINEL_DATA_DIR, '/' ) : WP_CONTENT_DIR . '/siteinel';
-if ( is_dir( $siteinel_data_dir ) ) {
-	foreach ( array( 'siteinel-*.sqlite*', 'counters/*.php', 'nonces/*.php', 'nonces/.pruned', 'lock-*.php', 'config.php*', 'list.php*', 'state.php', 'countries.bin*', 'index.php', '.htaccess' ) as $siteinel_pattern ) {
-		foreach ( glob( $siteinel_data_dir . '/' . $siteinel_pattern ) ?: array() as $siteinel_file ) {
-			wp_delete_file( $siteinel_file );
-		}
-	}
-	// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- WP_Filesystem can ask for FTP details, which nobody could enter here.
-	foreach ( array( 'counters', 'nonces' ) as $siteinel_folder ) {
-		if ( is_dir( $siteinel_data_dir . '/' . $siteinel_folder ) ) {
-			rmdir( $siteinel_data_dir . '/' . $siteinel_folder );
-		}
-	}
-	@rmdir( $siteinel_data_dir ); // Stays when the owner keeps other files there.
+// The folder of older versions, and one the owner chose.
+if ( defined( 'SITEINEL_DATA_DIR' ) ) {
+	DataDir::delete( rtrim( SITEINEL_DATA_DIR, '/' ) );
 }
+DataDir::delete( Siteinel_Old_Data::dir() );

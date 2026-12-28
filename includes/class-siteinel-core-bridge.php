@@ -50,6 +50,9 @@ class Siteinel_Core_Bridge {
 		add_action(
 			'admin_notices',
 			static function () {
+				if ( ! Siteinel_Notices::fit_here() ) {
+					return;
+				}
 				echo '<div class="notice notice-error"><p>' . esc_html__( 'Siteinel: the bundled core library is missing. Reinstall the plugin.', 'siteinel' ) . '</p></div>';
 			}
 		);

@@ -44,7 +44,9 @@ final class FileCounterStore extends WindowCounters
         if (! is_dir($dir) && ! @mkdir($dir, 0755, true)) {
             return 0; // Cannot count: never report on guesswork.
         }
-        $handle = @fopen($dir.'/'.sha1($ip).'.php', 'c+');
+        // Named with the site secret: from the address alone nobody can tell the file.
+        $name = hash_hmac('sha256', $ip, (string) (Config::load()?->values['site_secret'] ?? ''));
+        $handle = @fopen($dir.'/'.$name.'.php', 'c+');
         if ($handle === false) {
             return 0;
         }

@@ -20,7 +20,7 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * The core plugin class.
  *
- * This is used to define internationalization, admin-specific hooks, and
+ * This is used to define admin-specific hooks, and
  * public-facing site hooks.
  *
  * Also maintains the unique identifier of this plugin as well as the current
@@ -65,7 +65,7 @@ class Siteinel {
 	 * Define the core functionality of the plugin.
 	 *
 	 * Set the plugin name and the plugin version that can be used throughout the plugin.
-	 * Load the dependencies, define the locale, and set the hooks for the admin area and
+	 * Load the dependencies, register the components, and set the hooks for the admin area and
 	 * the public-facing side of the site.
 	 *
 	 * @since    1.0.0
@@ -79,7 +79,7 @@ class Siteinel {
 		$this->siteinel = 'siteinel';
 
 		$this->load_dependencies();
-		$this->set_locale();
+		$this->register_components();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 
@@ -91,7 +91,6 @@ class Siteinel {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Siteinel_Loader. Orchestrates the hooks of the plugin.
-	 * - Siteinel_i18n. Defines internationalization functionality.
 	 * - Siteinel_Admin. Defines all hooks for the admin area.
 	 * - Siteinel_Public. Defines all hooks for the public side of the site.
 	 *
@@ -110,12 +109,6 @@ class Siteinel {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-loader.php';
 
 		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-i18n.php';
-
-		/**
 		 * HTTP client for App API handshake / authenticated calls.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-api-client.php';
@@ -124,6 +117,8 @@ class Siteinel {
 		 * Settings with defaults, and the bridge into the bundled siteinel/core.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-settings.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-notices.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-old-data.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-core-bridge.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-gate-sync.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-siteinel-early-loader.php';
@@ -161,19 +156,13 @@ class Siteinel {
 	}
 
 	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Siteinel_i18n class in order to set the domain and to register the hook
-	 * with WordPress.
+	 * Register the components that hook themselves into WordPress.
 	 *
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function set_locale() {
+	private function register_components() {
 
-		$plugin_i18n = new Siteinel_i18n();
-
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 		// Static entry points: hooked directly (the loader expects object components).
 		add_action( 'plugins_loaded', array( 'Siteinel_Core_Bridge', 'boot' ), 0 );
 		add_action( 'admin_init', array( 'Siteinel_Settings', 'register' ) );

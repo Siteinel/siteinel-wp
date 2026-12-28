@@ -14,7 +14,7 @@ use Siteinel\WP\Gate\Config;
 use Siteinel\WP\Gate\Storage;
 
 /**
- * The gate runs before the database is available, so it reads wp-content/siteinel/config.php.
+ * The gate runs before the database is available, so it reads config.php in the data folder (DataDir).
  * This class writes that file from the plugin's options.
  */
 class Siteinel_Gate_Sync {
@@ -62,7 +62,7 @@ class Siteinel_Gate_Sync {
 	/**
 	 * Create the config and the database when they are missing. WordPress runs activation hooks
 	 * only on activation, not when an active plugin is updated, copied to a new server or restored
-	 * without wp-content/siteinel, and without a config the gate lets every request through.
+	 * without its data folder, and without a config the gate lets every request through.
 	 *
 	 * @return void
 	 */
@@ -79,12 +79,14 @@ class Siteinel_Gate_Sync {
 					return;
 				}
 				if ( null === Config::load() ) {
+					Siteinel_Old_Data::move();
 					self::sync();
 				}
 				if ( null === Config::load() ) {
 					return; // Not writable: render_notice() tells the owner.
 				}
 				Storage::setUp( SITEINEL_VERSION );
+				Siteinel_Early_Loader::install_for_site(); // It names the data folder.
 				// The App's list did not survive: do not wait for the plan's next scheduled one.
 				if ( get_option( 'siteinel_connected' ) && null === Storage::ipList()->load() ) {
 					Siteinel_Sync::queue_pull();
@@ -108,7 +110,7 @@ class Siteinel_Gate_Sync {
 	 * @return void
 	 */
 	public static function render_notice() {
-		if ( current_user_can( 'manage_options' ) && null === Config::load() ) {
+		if ( Siteinel_Notices::fit_here() && null === Config::load() ) {
 			/* translators: %s: directory path */
 			echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Siteinel is not protecting this site: it cannot write to %s. Make that folder writable.', 'siteinel' ), Config::dataDir() ) ) . '</p></div>';
 		}

@@ -43,11 +43,20 @@ final class Config
         };
     }
 
+    /**
+     * This site's data directory, see DataDir. An owner can choose another one with SITEINEL_DATA_DIR in
+     * wp-config.php. '' when WordPress has not loaded and the early loader does not know the site.
+     */
     public static function dataDir(): string
     {
-        $base = defined('SITEINEL_DATA_DIR') ? (string) constant('SITEINEL_DATA_DIR') : (defined('WP_CONTENT_DIR') ? WP_CONTENT_DIR.'/siteinel' : '');
+        if (defined('SITEINEL_DATA_DIR')) {
+            return rtrim((string) constant('SITEINEL_DATA_DIR'), '/');
+        }
+        if (function_exists('did_action') && did_action('muplugins_loaded') && function_exists('wp_upload_dir')) {
+            return DataDir::ofSite();
+        }
 
-        return rtrim($base, '/');
+        return DataDir::early(defined('SITEINEL_EARLY_DIR') ? (string) constant('SITEINEL_EARLY_DIR') : '', $_SERVER, defined('MULTISITE') && constant('MULTISITE'));
     }
 
     public static function path(): string
@@ -62,9 +71,9 @@ final class Config
     }
 
     /** The stored config, or null when the plugin has not written one yet (gate stays open). */
-    public static function load(): ?self
+    public static function load(?string $file = null): ?self
     {
-        $file = self::path();
+        $file ??= self::path();
         if ($file === '/config.php' || ! is_readable($file)) {
             return null;
         }
@@ -122,14 +131,21 @@ final class Config
 
     public static function ensureDataDir(): bool
     {
-        $dir = self::dataDir();
-        if ($dir === '' || (! is_dir($dir) && ! @mkdir($dir, 0755, true))) {
+        return self::protect(self::dataDir());
+    }
+
+    /** Create a data directory that is unlisted, and unreadable from the web on Apache-like servers. */
+    public static function protect(string $dir): bool
+    {
+        // Some plugins put uploads on a remote store (s3://…), where files cannot be locked or included.
+        if ($dir === '' || str_contains($dir, '://') || (! is_dir($dir) && ! @mkdir($dir, 0755, true))) {
             return false;
         }
-        // Keep the directory unlisted and unreadable from the web on Apache-like servers.
-        foreach (['index.php' => "<?php\n// Silence is golden.\n", '.htaccess' => "Require all denied\nDeny from all\n"] as $name => $content) {
-            if (! file_exists($dir.'/'.$name)) {
-                @file_put_contents($dir.'/'.$name, $content);
+        foreach (DataDir::hasOwnParent($dir) ? [dirname($dir), $dir] : [$dir] as $folder) {
+            foreach (['index.php' => "<?php\n// Silence is golden.\n", '.htaccess' => "Require all denied\nDeny from all\n"] as $name => $content) {
+                if (! file_exists($folder.'/'.$name)) {
+                    @file_put_contents($folder.'/'.$name, $content);
+                }
             }
         }
 

@@ -63,10 +63,12 @@ class Siteinel_Https {
 	}
 
 	/**
+	 * Only on Siteinel's own screen: the site is protected, and nothing here is urgent.
+	 *
 	 * @return void
 	 */
 	public static function render_notice() {
-		if ( ! current_user_can( 'manage_options' ) || ( self::site_uses_https() && Gate::isHttps( $_SERVER ) ) ) {
+		if ( ! Siteinel_Notices::on_own_screen() || ( self::site_uses_https() && Gate::isHttps( $_SERVER ) ) ) {
 			return;
 		}
 		$text = self::site_uses_https()

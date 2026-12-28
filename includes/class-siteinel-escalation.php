@@ -51,6 +51,9 @@ class Siteinel_Escalation {
 	 * @return void
 	 */
 	public static function on_shutdown() {
+		if ( ! class_exists( EscalationStore::class ) ) {
+			return; // The plugin was deleted during this request.
+		}
 		$store = new EscalationStore( Storage::state() );
 		if ( array() === $store->pending( time(), 1 ) ) {
 			return; // Nearly every request: one small read, no App call.

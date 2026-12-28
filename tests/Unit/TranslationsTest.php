@@ -42,24 +42,7 @@ test('every shipped language translates every string, with the same placeholders
         expect($po[$english])->not->toBe('', $english)
             ->and(printfTokens($po[$english]))->toBe(printfTokens($english), "{$locale}: {$english}");
     }
-})->with(array_values(Siteinel_i18n::SHIPPED));
-
-test('a regional locale gets the shipped file of its language', function (string $locale, ?string $file) {
-    $dir = dirname(__DIR__, 2).'/languages';
-    expect(Siteinel_i18n::fallback_file($locale, $dir))->toBe($file === null ? null : $dir.'/'.$file);
-})->with([
-    ['es_MX', 'siteinel-es_ES.mo'],
-    ['de_DE_formal', 'siteinel-de_DE.mo'],
-    ['de_CH', 'siteinel-de_DE.mo'],
-    ['fr_CA', 'siteinel-fr_FR.mo'],
-    ['pt_PT', 'siteinel-pt_BR.mo'],
-    ['it_IT', null],   // Has its own file: WordPress loads it.
-    ['ja', null],
-    ['en_US', null],
-    ['nl_NL', null],
-    ['../../etc', null],
-    ['', null],
-]);
+})->with(['es_ES', 'fr_FR', 'de_DE', 'pt_BR', 'it_IT', 'ja']);
 
 test('the gate speaks the visitor language', function () {
     $server = ['HTTP_ACCEPT_LANGUAGE' => 'es-ES,es;q=0.9'];

@@ -9,6 +9,8 @@ use Siteinel\WP\Gate\Gate;
 beforeEach(function (): void {
     Functions\when('get_option')->alias(fn (string $name, $default = false) => $default);
     Functions\when('current_user_can')->justReturn(true);
+    Functions\when('get_current_screen')->alias(fn () => (object) ['id' => $this->screen]);
+    $this->screen = 'dashboard';
     if (file_exists(Config::path())) {
         unlink(Config::path());
     }
@@ -54,6 +56,12 @@ test('the owner is told when the config is missing, and only then', function ():
     Siteinel_Gate_Sync::render_notice();
     expect((string) ob_get_clean())->toContain('not protecting this site')->toContain(Config::dataDir());
 
+    $this->screen = 'edit-post';
+    ob_start();
+    Siteinel_Gate_Sync::render_notice();
+    expect((string) ob_get_clean())->toBe('');
+
+    $this->screen = 'dashboard';
     Siteinel_Gate_Sync::ensure();
     ob_start();
     Siteinel_Gate_Sync::render_notice();

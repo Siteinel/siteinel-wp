@@ -3,7 +3,7 @@
 beforeEach(function (): void {
     $this->dir = sys_get_temp_dir().'/siteinel-loader-'.uniqid();
     mkdir($this->dir.'/wp-content', 0755, true);
-    $this->loader = new Siteinel_Early_Loader($this->dir.'/wp-content', $this->dir.'/wp-content/mu-plugins', '/srv/www/wp-content/plugins/siteinel/gate/bootstrap.php');
+    $this->loader = new Siteinel_Early_Loader($this->dir.'/wp-content', $this->dir.'/wp-content/mu-plugins', '/srv/www/wp-content/plugins/siteinel/gate/bootstrap.php', "/srv/www/o'brien/uploads/siteinel/abc");
 });
 
 afterEach(function (): void {
@@ -19,6 +19,7 @@ test('on a site without a page cache it installs only the MU loader', function (
 
     $mu = (string) file_get_contents($this->loader->mu_path());
     expect($mu)->toContain("require_once '/srv/www/wp-content/plugins/siteinel/gate/bootstrap.php'")
+        ->toContain("define( 'SITEINEL_EARLY_DIR', '/srv/www/o\\'brien/uploads/siteinel/abc' )")
         ->and(file_exists($this->loader->advanced_cache_path()))->toBeFalse()
         ->and(shell_exec('php -l '.escapeshellarg($this->loader->mu_path()).' 2>&1'))->toContain('No syntax errors');
 });
@@ -101,7 +102,7 @@ test('the gate behind the hook still answers a flagged visitor on a cache-hit pa
     $content = $this->dir.'/wp-content';
     $gate = $content.'/gate.php';
     file_put_contents($gate, "<?php\n\$GLOBALS['siteinel_ran'] = true;\n");
-    $loader = new Siteinel_Early_Loader($content, $content.'/mu-plugins', $gate);
+    $loader = new Siteinel_Early_Loader($content, $content.'/mu-plugins', $gate, $content);
     file_put_contents($loader->advanced_cache_path(), "<?php\n// WP Rocket\n\$GLOBALS['cache_served'] = empty(\$GLOBALS['siteinel_ran']) ? 'before-gate' : 'after-gate';\n");
     $loader->install();
 

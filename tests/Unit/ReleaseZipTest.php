@@ -15,6 +15,12 @@ test('every file the plugin loads without a check is in the released zip', funct
     expect($always[1])->not->toBeEmpty()->and(array_intersect($always[1], $ignored))->toBe([]);
 });
 
+test('translation files stay out of the released zip: WordPress.org delivers them', function (): void {
+    $lines = file(dirname(__DIR__, 2).'/.gitattributes', FILE_IGNORE_NEW_LINES);
+
+    expect($lines)->toContain('/languages/*.po export-ignore', '/languages/*.mo export-ignore')->not->toContain('/languages export-ignore');
+});
+
 test('the version is the same everywhere it is written', function (): void {
     $root = dirname(__DIR__, 2);
     $plugin = (string) file_get_contents($root.'/siteinel.php');
